@@ -1172,7 +1172,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
 
   </script>
   <script>
-/* Game 1: Frontoffice, Klantdossier & AVG-poortwachter (B1-K1-W1/W2/W3, KD p. 11-15) — Ronde 2 */
+/* Game 1: Frontoffice, Ontvangstbalie, Afsprakenkaart & AVG-poortwachter (B1-K1-W1/W2/W3, KD p. 11-15) — Ronde 3 */
 (function (global) {
   'use strict';
 
@@ -1183,6 +1183,9 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
     { dept: 'Facilitaire Dienst', host: 'Kees Verhoeven', topics: 'Zaalopstelling, audiovisuele techniek, parkeren en catering' }
   ];
 
+  const TIME_OPTIONS = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00'];
+  const ROOM_OPTIONS = ['Zaal Gooi-1', 'Zaal Gooi-2', 'Zaal Gooi-3'];
+
   const VARIANTS = [
     {
       id: 'V1',
@@ -1192,7 +1195,11 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       visitPurpose: 'afstemming over het programma-drukwerk en de uitnodigingscampagne van de Klantdag',
       appointmentDept: 'Marketing & Communicatie',
       appointmentHost: 'Nadia Bakker',
-      appointmentTime: '10:00',
+      oldTime: '10:00',
+      oldRoom: 'Zaal Gooi-1',
+      newTime: '10:30',
+      newRoom: 'Zaal Gooi-2',
+      changeReason: 'De drukkerij sluit een halfuur later aan; de afspraak verplaatst van 10:00 (Zaal Gooi-1) naar 10:30 in Zaal Gooi-2.',
       correctGuests: 18,
       correctNote: '1 rolstoelplek + HDMI',
       correctEmail: 's.vermeer@klant.example',
@@ -1250,7 +1257,11 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       visitPurpose: 'het doornemen van de openstaande btw-vraag en kostenplaats voor de Klantdag',
       appointmentDept: 'Financiële Administratie',
       appointmentHost: 'Bram de Vries',
-      appointmentTime: '10:30',
+      oldTime: '10:30',
+      oldRoom: 'Zaal Gooi-2',
+      newTime: '11:00',
+      newRoom: 'Zaal Gooi-1',
+      changeReason: 'Het team breidt uit naar 24 gasten; de bespreking verhuist van 10:30 (Zaal Gooi-2) naar 11:00 in Zaal Gooi-1.',
       correctGuests: 24,
       correctNote: 'Vegetarische lunch + draadloze microfoon',
       correctEmail: 'k.elidrissi@klant.example',
@@ -1307,7 +1318,11 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       visitPurpose: 'het doornemen van de privacyverklaring en het tijdelijke oproepcontract voor de Klantdag',
       appointmentDept: 'HR & Juridische Zaken',
       appointmentHost: 'Tom Lindeman',
-      appointmentTime: '11:00',
+      oldTime: '11:00',
+      oldRoom: 'Zaal Gooi-3',
+      newTime: '11:30',
+      newRoom: 'Zaal Gooi-2',
+      changeReason: 'Voor vertrouwelijk contractoverleg verschuift de afspraak van 11:00 (Zaal Gooi-3) naar 11:30 in Zaal Gooi-2.',
       correctGuests: 15,
       correctNote: 'Notenvrije catering + parkeerkaart',
       correctEmail: 'l.vandijk@klant.example',
@@ -1409,6 +1424,10 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         tasks: { bezoeker: false, avg: false, dossier: false, mail: false },
         visitorVerified: false,
         selectedDept: '',
+        // Afsprakenkaart (samen bedienbaar met ontvangstbalie -> werkt door in dossier & terugkoppeling)
+        apptTime: v.oldTime,
+        apptRoom: v.oldRoom,
+        apptChanged: false,
         avgSelected: '',
         avgBlocked: false,
         cbDept: '',
@@ -1419,6 +1438,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         mailGreeting: isN4 ? 'Dear partner,' : '',
         mailAction: '',
         mailClose: '',
+        mailConfirmAppt: false,
         feedback: { bezoeker: null, avg: null, dossier: null, mail: null },
         deptOptions: GW.shuffle(DIRECTORY.map(function (d) { return d.dept + ' — ' + d.host; })),
         avgOptions: avgOptions,
@@ -1436,90 +1456,119 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       const t = state.tasks;
       const v = state.v;
       const activeTab = state.tab;
+      const apptOk = state.apptTime === v.newTime && state.apptRoom === v.newRoom;
       const badgeStroke = t.bezoeker ? '#15803D' : '#1D4ED8';
+      const cardStroke = t.bezoeker ? '#15803D' : (apptOk ? '#1D4ED8' : '#B45309');
       const phoneColor = state.avgBlocked ? '#9A3412' : (t.avg ? '#15803D' : '#B45309');
-      const crmColor = t.dossier ? '#15803D' : '#1D4ED8';
+      const crmColor = t.dossier ? '#15803D' : (state.apptChanged ? '#1D4ED8' : '#B45309');
       const mailColor = t.mail ? '#15803D' : '#475569';
       const ring = function (tabName) { return activeTab === tabName ? ' stroke-width="2.6"' : ' stroke-width="1.6"'; };
 
       return (
-        '<svg viewBox="0 0 560 278" role="img" aria-label="Geïllustreerde receptiebalie van GooiWerk Zakelijke Diensten">' +
+        '<svg viewBox="0 0 560 284" role="img" aria-label="Interactieve ontvangstbalie met afsprakenkaart, pasprinter, telefoon, CRM en terugkoppeling van GooiWerk">' +
           '<defs>' +
             '<linearGradient id="g1Wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#E8EEF5"/></linearGradient>' +
-            '<linearGradient id="g1Oak" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E4C49B"/><stop offset="100%" stop-color="#C69B66"/></linearGradient>' +
-            '<linearGradient id="g1Front" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#334155"/></linearGradient>' +
+            '<linearGradient id="g1Oak" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E6C79F"/><stop offset="100%" stop-color="#C49A64"/></linearGradient>' +
+            '<linearGradient id="g1Front" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#2F3B4A"/></linearGradient>' +
           '</defs>' +
-          '<rect x="0" y="0" width="560" height="278" rx="10" fill="url(#g1Wall)"/>' +
-          '<rect x="18" y="14" width="136" height="62" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-          '<text x="28" y="34" font-size="11.5" font-weight="700" fill="#36404D">GOOIWERK</text>' +
-          '<text x="28" y="49" font-size="9.5" fill="#5A6675">Klantdag Receptie</text>' +
-          '<text x="28" y="64" font-size="9.2" font-weight="700" fill="#1D4ED8">' + GW.esc(v.dossierCode) + ' · ' + (state.isN4 ? 'Niv. 4' : 'Niv. 2') + '</text>' +
+          '<rect x="0" y="0" width="560" height="284" rx="10" fill="url(#g1Wall)"/>' +
 
-          '<rect x="170" y="96" width="22" height="22" rx="3" fill="#B45309" opacity="0.8"/>' +
-          '<ellipse cx="181" cy="86" rx="16" ry="12" fill="#22C55E" opacity="0.75"/>' +
-          '<ellipse cx="174" cy="79" rx="10" ry="8" fill="#15803D" opacity="0.85"/>' +
-          '<ellipse cx="189" cy="81" rx="9" ry="7" fill="#16A34A" opacity="0.85"/>' +
+          /* Linksboven: GooiWerk baliebord + statuslampjes */
+          '<rect x="14" y="12" width="142" height="68" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+          '<rect x="14" y="12" width="142" height="16" rx="7" fill="#36404D"/>' +
+          '<text x="22" y="23.5" font-size="8.6" font-weight="700" fill="#FFFFFF">GOOIWERK · BALIE (' + completedCount() + '/4)</text>' +
+          '<text x="22" y="42" font-size="9.5" font-weight="700" fill="#1D4ED8">' + GW.esc(v.dossierCode) + ' · ' + (state.isN4 ? 'Niv. 4' : 'Niv. 2') + '</text>' +
+          '<circle cx="28" cy="60" r="5" fill="' + (t.bezoeker ? '#15803D' : '#CBD5E1') + '"/>' +
+          '<circle cx="48" cy="60" r="5" fill="' + (t.avg ? '#15803D' : (state.avgBlocked ? '#9A3412' : '#CBD5E1')) + '"/>' +
+          '<circle cx="68" cy="60" r="5" fill="' + (t.dossier ? '#15803D' : '#CBD5E1') + '"/>' +
+          '<circle cx="88" cy="60" r="5" fill="' + (t.mail ? '#15803D' : '#CBD5E1') + '"/>' +
+          '<text x="102" y="63.5" font-size="8.8" font-weight="700" fill="' + (completedCount() === 4 ? '#15803D' : '#5A6675') + '">' + (completedCount() === 4 ? 'KLAAR' : 'ACTIEF') + '</text>' +
 
-          '<rect x="386" y="14" width="156" height="58" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-          '<text x="398" y="32" font-size="9.8" font-weight="700" fill="#475569">BALIESTATUS (' + completedCount() + '/4)</text>' +
-          '<circle cx="408" cy="52" r="6" fill="' + (t.bezoeker ? '#15803D' : '#CBD5E1') + '"/>' +
-          '<circle cx="432" cy="52" r="6" fill="' + (t.avg ? '#15803D' : (state.avgBlocked ? '#9A3412' : '#CBD5E1')) + '"/>' +
-          '<circle cx="456" cy="52" r="6" fill="' + (t.dossier ? '#15803D' : '#CBD5E1') + '"/>' +
-          '<circle cx="480" cy="52" r="6" fill="' + (t.mail ? '#15803D' : '#CBD5E1') + '"/>' +
-          '<text x="498" y="56" font-size="10" font-weight="700" fill="' + (completedCount() === 4 ? '#15803D' : '#5A6675') + '">' + (completedCount() === 4 ? 'KLAAR' : 'BEZIG') + '</text>' +
+          /* Balieplantje & pasprinter op het balieblad */
+          '<rect x="166" y="96" width="20" height="22" rx="3" fill="#B45309" opacity="0.82"/>' +
+          '<ellipse cx="176" cy="87" rx="14" ry="11" fill="#22C55E" opacity="0.78"/>' +
+          '<ellipse cx="170" cy="80" rx="9" ry="7" fill="#15803D" opacity="0.88"/>' +
 
-          '<g class="svg-clickable" data-tab="bezoeker" tabindex="0" role="button" aria-label="Open taak 1: Bezoeker ontvangen">' +
-            '<ellipse cx="242" cy="118" rx="22" ry="18" fill="' + (t.bezoeker ? '#15803D' : '#1D4ED8') + '"/>' +
-            '<circle cx="242" cy="84" r="15" fill="#FDE6D2" stroke="#D4A373" stroke-width="1.2"/>' +
-            '<path d="M228 80 Q242 64 256 80" fill="#475569"/>' +
-            '<circle cx="237" cy="83" r="1.7" fill="#36404D"/>' +
-            '<circle cx="247" cy="83" r="1.7" fill="#36404D"/>' +
+          /* Bezoeker + Pasprinter (klikbaar -> bezoeker) */
+          '<g class="svg-clickable" data-tab="bezoeker" tabindex="0" role="button" aria-label="Open taak 1: Bezoeker en afsprakenkaart">' +
+            '<ellipse cx="222" cy="118" rx="22" ry="18" fill="' + (t.bezoeker ? '#15803D' : '#1D4ED8') + '"/>' +
+            '<circle cx="222" cy="84" r="15" fill="#FDE6D2" stroke="#D4A373" stroke-width="1.2"/>' +
+            '<path d="M208 80 Q222 64 236 80" fill="#475569"/>' +
+            '<circle cx="217" cy="83" r="1.7" fill="#36404D"/>' +
+            '<circle cx="227" cy="83" r="1.7" fill="#36404D"/>' +
             (t.bezoeker
-              ? '<path d="M236 89 Q242 95 248 89" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>'
-              : '<line x1="237" y1="90" x2="247" y2="90" stroke="#64748B" stroke-width="1.6" stroke-linecap="round"/>') +
-            '<rect x="268" y="64" width="108" height="46" rx="7" fill="' + (t.bezoeker ? '#ECFDF5' : '#FFFFFF') + '" stroke="' + badgeStroke + '"' + ring('bezoeker') + '/>' +
-            '<text x="276" y="81" font-size="10" font-weight="700" fill="#36404D">' + GW.esc(v.visitorName) + '</text>' +
-            '<text x="276" y="96" font-size="9.2" fill="' + badgeStroke + '">' + (t.bezoeker ? '✓ Pas geprint' : 'Wacht op balie...') + '</text>' +
+              ? '<path d="M216 89 Q222 95 228 89" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>'
+              : '<line x1="217" y1="90" x2="227" y2="90" stroke="#64748B" stroke-width="1.6" stroke-linecap="round"/>') +
+            /* Compacte pasprinter met uitgeschoven bezoekerspas */
+            '<rect x="252" y="92" width="54" height="26" rx="4" fill="#334155"/>' +
+            '<rect x="260" y="97" width="38" height="4" rx="1.5" fill="#0F172A"/>' +
+            '<rect x="263" y="' + (t.bezoeker ? '70' : '86') + '" width="32" height="' + (t.bezoeker ? '27' : '11') + '" rx="3" fill="' + (t.bezoeker ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + badgeStroke + '" stroke-width="1.4" style="transition:all 0.25s ease;"/>' +
+            '<text x="279" y="' + (t.bezoeker ? '86' : '94') + '" text-anchor="middle" font-size="7.5" font-weight="700" fill="' + badgeStroke + '">' + (t.bezoeker ? 'PAS ✓' : 'PAS') + '</text>' +
           '</g>' +
 
-          '<rect x="14" y="120" width="532" height="18" rx="4" fill="url(#g1Oak)" stroke="#A67C52"/>' +
-          '<rect x="18" y="138" width="524" height="128" rx="8" fill="url(#g1Front)"/>' +
+          /* Rechtsboven: Interactieve Afsprakenkaart op klembord (live sync met formulier!) */
+          '<g class="svg-clickable" data-tab="bezoeker" tabindex="0" role="button" aria-label="Bewerk afsprakenkaart aan de ontvangstbalie">' +
+            '<rect x="318" y="10" width="228" height="106" rx="8" fill="#FFFFFF" stroke="' + cardStroke + '"' + ring('bezoeker') + '/>' +
+            '<rect x="404" y="4" width="56" height="12" rx="4" fill="#64748B"/>' +
+            '<circle cx="432" cy="10" r="2.2" fill="#E2E8F0"/>' +
+            '<text x="330" y="30" font-size="9.5" font-weight="800" fill="#36404D">AFSPRAKENKAART · ' + GW.esc(v.visitorName) + '</text>' +
+            '<line x1="328" y1="36" x2="536" y2="36" stroke="#E2E8F0"/>' +
+            '<text x="330" y="52" font-size="9.5" fill="#475569">Tijd: <tspan font-weight="700" fill="' + (state.apptTime === v.newTime ? '#15803D' : '#B45309') + '">' + GW.esc(state.apptTime) + '</tspan>  ·  Zaal: <tspan font-weight="700" fill="' + (state.apptRoom === v.newRoom ? '#15803D' : '#B45309') + '">' + GW.esc(state.apptRoom) + '</tspan></text>' +
+            '<text x="330" y="68" font-size="8.8" fill="#475569">Gastheer: <tspan font-weight="700" fill="#36404D">' + GW.esc(state.selectedDept ? state.selectedDept.split(' — ')[1] : 'Nog toewijzen') + '</tspan></text>' +
+            '<rect x="328" y="78" width="208" height="28" rx="5" fill="' + (t.bezoeker ? '#ECFDF5' : (apptOk ? '#EFF6FF' : '#FFFBEB')) + '"/>' +
+            '<text x="336" y="95" font-size="9" font-weight="700" fill="' + cardStroke + '">' + (t.bezoeker ? '✓ Wijziging doorgezet naar CRM &amp; mail' : (apptOk ? '✓ Nieuwe tijd/zaal staat op kaart' : '⚠ Wijziging aan balie nog verwerken')) + '</text>' +
+          '</g>' +
 
+          /* Houten balieblad + voorzijde met 3 bedienbare stations */
+          '<rect x="14" y="120" width="532" height="16" rx="4" fill="url(#g1Oak)" stroke="#A67C52"/>' +
+          '<rect x="18" y="136" width="524" height="136" rx="8" fill="url(#g1Front)"/>' +
+
+          /* Geanimeerde ketenpijl van Afsprakenkaart naar CRM en Terugkoppeling */
+          (t.bezoeker
+            ? '<path d="M432 116 L432 142 L280 142 L280 152" fill="none" stroke="#4ADE80" stroke-width="2" class="anim-flow"/>' +
+              '<path d="M432 116 L432 142 L450 142 L450 152" fill="none" stroke="#4ADE80" stroke-width="2" class="anim-flow"/>'
+            : '') +
+
+          /* 2. Telefoon (AVG) */
           '<g class="svg-clickable" data-tab="avg" tabindex="0" role="button" aria-label="Open taak 2: AVG-telefoongesprek">' +
-            '<rect x="32" y="152" width="154" height="100" rx="8" fill="#FFFFFF" stroke="' + phoneColor + '"' + ring('avg') + '/>' +
-            '<rect x="44" y="164" width="34" height="24" rx="4" fill="#334155"/>' +
-            '<rect x="48" y="168" width="16" height="8" rx="1.5" fill="#93C5FD"/>' +
-            '<circle cx="71" cy="172" r="4" fill="' + phoneColor + '" class="' + (t.avg ? '' : 'anim-pulse') + '"/>' +
-            '<path d="M40 162 Q61 154 82 162" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>' +
-            '<text x="86" y="176" font-size="10.5" font-weight="700" fill="#36404D">2. Telefoon</text>' +
-            '<text x="86" y="190" font-size="9" fill="#5A6675">Lijn 2 (extern)</text>' +
-            '<rect x="42" y="202" width="134" height="38" rx="5" fill="' + (state.avgBlocked ? '#FFF7ED' : (t.avg ? '#ECFDF5' : '#FFFBEB')) + '"/>' +
-            '<text x="50" y="218" font-size="9.5" font-weight="700" fill="' + phoneColor + '">' + (state.avgBlocked ? '⛔ AVG-blokkade!' : (t.avg ? '✓ Notitie gelogd' : '⚠ Gegevensverzoek')) + '</text>' +
-            '<text x="50" y="233" font-size="8.8" fill="#475569">' + (t.avg ? 'Privacy geborgd' : 'Klik om af te handelen') + '</text>' +
+            '<rect x="30" y="150" width="156" height="108" rx="8" fill="#FFFFFF" stroke="' + phoneColor + '"' + ring('avg') + '/>' +
+            '<rect x="42" y="162" width="34" height="24" rx="4" fill="#334155"/>' +
+            '<rect x="46" y="166" width="16" height="8" rx="1.5" fill="#93C5FD"/>' +
+            '<circle cx="69" cy="170" r="4" fill="' + phoneColor + '" class="' + (t.avg ? '' : 'anim-pulse') + '"/>' +
+            '<path d="M38 160 Q59 152 80 160" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>' +
+            '<text x="84" y="174" font-size="10.2" font-weight="700" fill="#36404D">2. Telefoon</text>' +
+            '<text x="84" y="188" font-size="8.8" fill="#5A6675">Lijn 2 (extern)</text>' +
+            '<rect x="40" y="200" width="136" height="46" rx="5" fill="' + (state.avgBlocked ? '#FFF7ED' : (t.avg ? '#ECFDF5' : '#FFFBEB')) + '"/>' +
+            '<text x="48" y="218" font-size="9.2" font-weight="700" fill="' + phoneColor + '">' + (state.avgBlocked ? '⛔ AVG-blokkade!' : (t.avg ? '✓ Notitie gelogd' : '⚠ Gegevensverzoek')) + '</text>' +
+            '<text x="48" y="234" font-size="8.5" fill="#475569">' + (t.avg ? 'Privacy geborgd' : 'Klik om af te handelen') + '</text>' +
           '</g>' +
 
+          /* 3. CRM-monitor (toont live overgenomen Tijd + Zaal én Gasten!) */
           '<g class="svg-clickable" data-tab="dossier" tabindex="0" role="button" aria-label="Open taak 3: Klantdossier bewerken">' +
-            '<rect x="202" y="152" width="156" height="100" rx="8" fill="#FFFFFF" stroke="' + crmColor + '"' + ring('dossier') + '/>' +
-            '<rect x="212" y="160" width="136" height="58" rx="4" fill="#1E293B"/>' +
-            '<rect x="216" y="164" width="128" height="50" rx="2" fill="#F8FAFC"/>' +
-            '<rect x="216" y="164" width="128" height="13" fill="#DBEAFE"/>' +
-            '<text x="222" y="174" font-size="8.8" font-weight="700" fill="#1E3A8A">CRM · ' + GW.esc(v.orgName) + '</text>' +
-            '<text x="222" y="191" font-size="9.5" fill="#36404D">Gasten: <tspan font-weight="700">' + GW.esc(state.dossierGuests) + '</tspan></text>' +
-            '<text x="222" y="205" font-size="8.8" fill="' + crmColor + '">' + (t.dossier ? '✓ Dossier actueel' : 'Controleer velden') + '</text>' +
-            '<rect x="272" y="218" width="16" height="7" fill="#64748B"/>' +
-            '<rect x="256" y="225" width="48" height="4" rx="2" fill="#94A3B8"/>' +
-            '<text x="280" y="244" text-anchor="middle" font-size="9.5" font-weight="700" fill="#36404D">3. Klantdossier</text>' +
+            '<rect x="200" y="150" width="160" height="108" rx="8" fill="#FFFFFF" stroke="' + crmColor + '"' + ring('dossier') + '/>' +
+            '<rect x="210" y="158" width="140" height="66" rx="4" fill="#1E293B"/>' +
+            '<rect x="214" y="162" width="132" height="58" rx="2" fill="#F8FAFC"/>' +
+            '<rect x="214" y="162" width="132" height="13" fill="#DBEAFE"/>' +
+            '<text x="220" y="172" font-size="8.4" font-weight="700" fill="#1E3A8A">CRM · ' + GW.esc(v.orgName) + '</text>' +
+            '<text x="220" y="187" font-size="8.8" fill="#36404D">Afspraak: <tspan font-weight="700" fill="' + (state.apptChanged ? '#15803D' : '#B45309') + '">' + GW.esc(state.apptTime) + ' · ' + GW.esc(state.apptRoom.replace('Zaal ', '')) + '</tspan></text>' +
+            '<text x="220" y="200" font-size="8.8" fill="#36404D">Gasten: <tspan font-weight="700">' + GW.esc(state.dossierGuests) + '</tspan></text>' +
+            '<text x="220" y="213" font-size="8.4" fill="' + crmColor + '">' + (t.dossier ? '✓ CRM &amp; afspraak actueel' : 'Controleer velden') + '</text>' +
+            '<rect x="272" y="224" width="16" height="6" fill="#64748B"/>' +
+            '<rect x="256" y="230" width="48" height="4" rx="2" fill="#94A3B8"/>' +
+            '<text x="280" y="249" text-anchor="middle" font-size="9.5" font-weight="700" fill="#36404D">3. Klantdossier</text>' +
           '</g>' +
 
-          '<g class="svg-clickable" data-tab="mail" tabindex="0" role="button" aria-label="Open taak 4: Zakelijke e-mail">' +
-            '<rect x="374" y="152" width="154" height="100" rx="8" fill="#FFFFFF" stroke="' + mailColor + '"' + ring('mail') + '/>' +
-            '<rect x="386" y="164" width="36" height="24" rx="3" fill="' + (t.mail ? '#ECFDF5' : '#EFF6FF') + '" stroke="' + mailColor + '" stroke-width="1.5"/>' +
-            '<path d="M386 166 L404 178 L422 166" fill="none" stroke="' + mailColor + '" stroke-width="1.5"/>' +
-            '<text x="430" y="175" font-size="10.2" font-weight="700" fill="#36404D">' + (state.isN4 ? '4. EN Mail' : '4. Klachtmail') + '</text>' +
-            '<text x="430" y="189" font-size="9" fill="#5A6675">' + (state.isN4 ? 'Niveau 4 + hulp' : 'Niveau 2 (NL)') + '</text>' +
-            '<rect x="384" y="202" width="134" height="38" rx="5" fill="' + (t.mail ? '#ECFDF5' : '#F8FAFC') + '"/>' +
-            '<text x="392" y="218" font-size="9.5" font-weight="700" fill="' + mailColor + '">' + (t.mail ? '✓ Verzonden &amp; gelogd' : '1 onbeantwoorde mail') + '</text>' +
-            '<text x="392" y="233" font-size="8.8" fill="#475569">' + (t.mail ? 'Klant geïnformeerd' : 'Klik om op te stellen') + '</text>' +
+          /* 4. Terugkoppeling / Mail (toont live overgenomen afspraakwijziging!) */
+          '<g class="svg-clickable" data-tab="mail" tabindex="0" role="button" aria-label="Open taak 4: Terugkoppeling en e-mail">' +
+            '<rect x="374" y="150" width="156" height="108" rx="8" fill="#FFFFFF" stroke="' + mailColor + '"' + ring('mail') + '/>' +
+            '<rect x="386" y="162" width="34" height="22" rx="3" fill="' + (t.mail ? '#ECFDF5' : '#EFF6FF') + '" stroke="' + mailColor + '" stroke-width="1.5"/>' +
+            '<path d="M386 164 L403 175 L420 164" fill="none" stroke="' + mailColor + '" stroke-width="1.5"/>' +
+            '<text x="427" y="172" font-size="9.8" font-weight="700" fill="#36404D">' + (state.isN4 ? '4. EN Mail' : '4. Klachtmail') + '</text>' +
+            '<text x="427" y="186" font-size="8.5" fill="#5A6675">' + (state.isN4 ? 'Niveau 4 + hulp' : 'Niveau 2 (NL)') + '</text>' +
+            '<rect x="384" y="196" width="136" height="50" rx="5" fill="' + (t.mail ? '#ECFDF5' : '#F8FAFC') + '"/>' +
+            '<text x="392" y="211" font-size="8.5" fill="#475569">Kaart: <tspan font-weight="700" fill="' + (state.apptChanged ? '#15803D' : '#B45309') + '">' + GW.esc(state.apptTime) + ' · ' + GW.esc(state.apptRoom.replace('Zaal ', '')) + '</tspan></text>' +
+            '<text x="392" y="226" font-size="8.6" font-weight="700" fill="' + mailColor + '">' + (t.mail ? '✓ Verzonden &amp; gelogd' : 'Wacht op reactie') + '</text>' +
+            '<text x="392" y="240" font-size="8.3" fill="#475569">' + (t.mail ? 'Wijziging bevestigd' : 'Klik om op te stellen') + '</text>' +
           '</g>' +
         '</svg>'
       );
@@ -1529,8 +1578,12 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       const v = state.v;
       if (state.tab === 'bezoeker') {
         return (
-          '<h2 class="card-title">1. Bezoeker ontvangen &amp; doorverwijzen <span class="pill pill-info">B1-K1-W1</span></h2>' +
-          '<p class="card-lead"><strong>' + GW.esc(v.visitorName) + '</strong> (' + GW.esc(v.orgName) + ') meldt zich om ' + GW.esc(v.appointmentTime) + ' voor <strong>' + GW.esc(v.visitPurpose) + '</strong>. Zoek in de afdelingsgids wie de juiste contactpersoon is.</p>' +
+          '<h2 class="card-title">1. Ontvangstbalie &amp; Afsprakenkaart <span class="pill pill-info">B1-K1-W1</span></h2>' +
+          '<p class="card-lead"><strong>' + GW.esc(v.visitorName) + '</strong> (' + GW.esc(v.orgName) + ') meldt zich voor <strong>' + GW.esc(v.visitPurpose) + '</strong>. Zoek de contactpersoon op in de afdelingsgids en verwerk direct de afspraakwijziging op de kaart.</p>' +
+          '<div class="email-card" style="margin-bottom:8px;">' +
+            '<div class="email-meta"><strong>Afspraakwijziging aan de balie</strong> · Oorspronkelijk: ' + GW.esc(v.oldTime) + ' · ' + GW.esc(v.oldRoom) + '</div>' +
+            '<span>' + GW.esc(v.changeReason) + '</span>' +
+          '</div>' +
           '<div class="action-row" style="margin-top:0;margin-bottom:8px;">' +
             '<button type="button" class="btn btn-secondary btn-sm" id="g1-toggle-dir" aria-expanded="' + (state.showDirectory ? 'true' : 'false') + '">' + (state.showDirectory ? 'Verberg afdelingsgids GooiWerk' : '📖 Open afdelingsgids GooiWerk') + '</button>' +
           '</div>' +
@@ -1541,8 +1594,24 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               }).join('') + '</div>'
             : '') +
           '<div class="doc-box">' +
-            '<div class="doc-header"><span>Bezoekersregistratie GooiWerk</span><span>Afspraak: ' + GW.esc(v.appointmentTime) + '</span></div>' +
+            '<div class="doc-header"><span>Bewerkbare Afsprakenkaart &amp; Bezoekerspas</span><span>Direct zichtbaar op balie</span></div>' +
             '<label class="choice-item"><input type="checkbox" id="g1-verify" ' + (state.visitorVerified ? 'checked' : '') + '> <span>Naam en organisatie aan de balie geverifieerd (zonder overbodig identiteitsnummer op te slaan).</span></label>' +
+            '<div class="field-grid" style="margin-top:9px;">' +
+              '<div class="field"><label for="g1-appt-time">Nieuwe afspraaktijd</label>' +
+                '<select id="g1-appt-time">' +
+                  TIME_OPTIONS.map(function (tm) {
+                    return '<option value="' + tm + '" ' + (state.apptTime === tm ? 'selected' : '') + '>' + tm + '</option>';
+                  }).join('') +
+                '</select>' +
+              '</div>' +
+              '<div class="field"><label for="g1-appt-room">Nieuwe zaal</label>' +
+                '<select id="g1-appt-room">' +
+                  ROOM_OPTIONS.map(function (rm) {
+                    return '<option value="' + rm + '" ' + (state.apptRoom === rm ? 'selected' : '') + '>' + rm + '</option>';
+                  }).join('') +
+                '</select>' +
+              '</div>' +
+            '</div>' +
             '<div class="field" style="margin-top:9px;">' +
               '<label for="g1-dept">Kies de juiste afdeling en contactpersoon uit de gids:</label>' +
               '<select id="g1-dept">' +
@@ -1554,7 +1623,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
             '</div>' +
           '</div>' +
           '<div class="action-row">' +
-            '<button type="button" class="btn btn-primary" id="g1-save-visitor">Bezoekerspas activeren &amp; aanmelden</button>' +
+            '<button type="button" class="btn btn-primary" id="g1-save-visitor">Afsprakenkaart bijwerken &amp; pas printen</button>' +
           '</div>' +
           (state.feedback.bezoeker || '')
         );
@@ -1604,6 +1673,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
             '<div>• Aantal gasten Klantdag: <strong>' + v.correctGuests + '</strong></div>' +
             '<div>• Bijzonderheid: <strong>' + GW.esc(v.correctNote) + '</strong></div>' +
             '<div>• Contactmail (testadres): <strong>' + GW.esc(v.correctEmail) + '</strong></div>' +
+            '<div style="margin-top:5px;font-size:13px;color:' + (state.apptChanged ? '#15803D' : '#B45309') + ';">' + (state.apptChanged ? '✓ Overgenomen van Afsprakenkaart: ' : '⚠ Huidige afspraak op kaart (nog niet bijgewerkt): ') + '<strong>' + GW.esc(state.apptTime) + ' · ' + GW.esc(state.apptRoom) + '</strong>.</div>' +
           '</div>' +
           '<div class="doc-box">' +
             '<div class="doc-header"><span>Bewerkbaar Klantdossier (CRM GooiWerk)</span><span>' + (state.tasks.dossier ? '✓ Bijgewerkt' : 'Huidige invoer') + '</span></div>' +
@@ -1623,7 +1693,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       // tab === 'mail'
       const mailSrc = state.isN4 ? v.enMailCase : v.nlMailCase;
       return (
-        '<h2 class="card-title">4. ' + (state.isN4 ? 'Engelse klantmail &amp; opvolging (Niveau 4)' : 'Zakelijk e-mailconcept opstellen (Niveau 2)') + ' <span class="pill pill-info">B1-K1-W2</span></h2>' +
+        '<h2 class="card-title">4. ' + (state.isN4 ? 'Engelse klantmail &amp; terugkoppeling (Niveau 4)' : 'Zakelijke e-mail &amp; terugkoppeling (Niveau 2)') + ' <span class="pill pill-info">B1-K1-W2</span></h2>' +
         '<div class="email-card">' +
           '<div class="email-meta"><strong>Van:</strong> ' + GW.esc(mailSrc.sender) + ' · <strong>Onderwerp:</strong> ' + GW.esc(mailSrc.subject) + '</div>' +
           '<p style="margin:0;">' + GW.esc(mailSrc.body) + '</p>' +
@@ -1639,7 +1709,8 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               : '')
           : '') +
         '<div class="doc-box">' +
-          '<div class="doc-header"><span>Stel de reactie samen (bouwstenen)</span><span>' + (state.isN4 ? 'Niveau 4' : 'Niveau 2') + '</span></div>' +
+          '<div class="doc-header"><span>Stel de terugkoppeling samen (bouwstenen)</span><span>' + (state.isN4 ? 'Niveau 4' : 'Niveau 2') + '</span></div>' +
+          '<div style="font-size:13px;margin-bottom:8px;color:' + (state.apptChanged ? '#15803D' : '#B45309') + ';">' + (state.apptChanged ? '✓ Afspraakwijziging overgenomen in terugkoppeling: ' : '⚠ Oude afspraak nog op kaart: ') + '<strong>' + GW.esc(state.apptTime) + ' · ' + GW.esc(state.apptRoom) + '</strong> (' + GW.esc(v.visitorName) + ').</div>' +
           (!state.isN4
             ? '<div class="field" style="margin-bottom:8px;"><label for="g1-greeting">1. Zakelijke aanhef</label>' +
                 '<select id="g1-greeting">' +
@@ -1658,14 +1729,15 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               }).join('') +
             '</select>' +
           '</div>' +
-          '<div class="field"><label for="g1-m-cls">' + (state.isN4 ? '2. Voortgangsbewaking voor opdrachtgever' : '3. Afsluiting &amp; vervolgafspraak') + '</label>' +
+          '<div class="field" style="margin-bottom:8px;"><label for="g1-m-cls">' + (state.isN4 ? '2. Opvolging &amp; voortgangsbewaking' : '3. Afsluiting &amp; vervolgafspraak') + '</label>' +
             '<select id="g1-m-cls">' +
-              '<option value="">-- Kies vervolg / afsluiting --</option>' +
+              '<option value="">-- Kies afsluiting / vervolgstap --</option>' +
               state.mailCloseOpts.map(function (o) {
                 return '<option value="' + o.id + '" ' + (state.mailClose === o.id ? 'selected' : '') + '>' + GW.esc(o.label) + '</option>';
               }).join('') +
             '</select>' +
           '</div>' +
+          '<label class="choice-item"><input type="checkbox" id="g1-mail-confirm-appt" ' + (state.mailConfirmAppt ? 'checked' : '') + '> <span>Gewijzigde afspraaktijd en -zaal (' + GW.esc(state.apptTime) + ' · ' + GW.esc(state.apptRoom) + ') meesturen in de terugkoppeling.</span></label>' +
         '</div>' +
         '<div class="action-row">' +
           '<button type="button" class="btn btn-primary" id="g1-save-mail">Reactie verzenden &amp; vastleggen</button>' +
@@ -1677,74 +1749,72 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
     function render() {
       const done = completedCount();
       const pct = Math.round((done / 4) * 100);
-      const prof = GW.PROFILES[activeProfile];
-
+      const pr = GW.PROFILES[activeProfile];
       if (done === 4 && !state.completedSaved) {
         state.completedSaved = true;
         const score = Math.max(60, 100 - state.errors * 8 - state.criticalTriggered * 10);
         GW.markCompleted('game1', score, activeProfile);
       }
 
-      const profileSwitcher = isStandalone
+      const switcher = isStandalone
         ? '<div class="status-pills" style="margin-bottom:10px;">' +
-            '<span style="font-size:13px;font-weight:700;">Actief profiel:</span>' +
-            ['P1', 'P4', 'P5', 'P6'].map(function (p) {
-              const pr = GW.PROFILES[p];
-              const act = p === activeProfile;
-              return '<button type="button" class="btn btn-sm ' + (act ? 'btn-primary' : 'btn-ghost') + ' g1-prof-switch" data-prof="' + p + '">' + p + ' (niv. ' + pr.level + ')</button>';
+            '<span style="font-size:13px;font-weight:700;color:#5A6675;">Actief profiel:</span>' +
+            ['P1', 'P4', 'P5', 'P6'].map(function (code) {
+              const act = code === activeProfile;
+              return '<button type="button" class="btn btn-sm ' + (act ? 'btn-primary' : 'btn-ghost') + ' g1-prof-switch" data-prof="' + code + '">' + code + ' (niv. ' + GW.PROFILES[code].level + ')</button>';
             }).join('') +
           '</div>'
         : '';
 
       const helpBox = state.showHelp
-        ? '<div class="helper-panel"><h4>Kantoorkader GooiWerk — Frontoffice (oefengegevens)</h4>' +
+        ? '<div class="helper-panel"><h4>Kantoorkader GooiWerk — Frontoffice (fictieve oefenregels)</h4>' +
           '<ul style="margin:4px 0 0 18px;padding:0;">' +
-            '<li><strong>Privacy (AVG-huisregel):</strong> Deel nooit telefoonnummers, adressen, verzuimredenen, klantlijsten of dossierstatus met onbevoegden. Maak altijd een korte terugbelnotitie voor de juiste afdeling.</li>' +
-            '<li><strong>Doorverwijzen:</strong> Raadpleeg de interne afdelingsgids op basis van het bezoekonderwerp.</li>' +
-            '<li><strong>Correspondentie:</strong> Gebruik een persoonlijke zakelijke aanhef, doe geen toezeggingen buiten je bevoegdheid en leg meldingen aantoonbaar vast.</li>' +
+            '<li><strong>Ontvangst &amp; afsprakenkaart:</strong> Verifieer naam/organisatie, werk een afspraakwijziging direct bij op de afsprakenkaart (werkt door naar CRM en terugkoppeling) en zoek de gastheer in de afdelingsgids.</li>' +
+            '<li><strong>AVG &amp; telefoon:</strong> Geef telefonisch nooit privénummers, adressen, verzuimredenen of klantbestanden aan niet-geverifieerde bellers. Leg altijd een zakelijke terugbelnotitie vast voor de juiste afdeling.</li>' +
+            '<li><strong>E-mail &amp; terugkoppeling:</strong> Gebruik een zakelijke toon, doe geen onbevoegde financiële toezeggingen en bevestig afspraakwijzigingen aantoonbaar.</li>' +
           '</ul></div>'
         : '';
 
-      const completionBanner = done === 4
+      const doneBanner = done === 4
         ? GW.feedbackHtml(
             'ok',
-            'Frontoffice-taak afgerond (' + prof.code + ' · niv. ' + prof.level + ')',
-            'Alle 4 balietaken zijn veilig en volledig verwerkt. <strong>Let op voor het vervolg:</strong> vergelijk in je profieloefening het oorspronkelijke Klantdossier kritisch met de actuele bron.' +
+            'Frontoffice-taak afgerond (' + pr.code + ' · niv. ' + pr.level + ')',
+            'Alle 4 balietaken én de afspraakwijziging (' + GW.esc(state.apptTime) + ' · ' + GW.esc(state.apptRoom) + ') zijn verwerkt in pas, CRM-dossier en terugkoppeling.' +
             (opts && opts.onNextGame
-              ? '<div class="action-row"><button type="button" class="btn btn-primary" id="g1-goto-next">Door naar jouw profieloefening (' + GW.esc(prof.code) + ') →</button></div>'
+              ? '<div class="action-row"><button type="button" class="btn btn-primary" id="g1-goto-next">Door naar jouw profieloefening (' + pr.code + ') →</button></div>'
               : '')
           )
         : '';
 
       container.innerHTML =
-        profileSwitcher +
+        switcher +
         '<div class="status-bar">' +
           '<div class="status-pills">' +
-            '<span class="pill pill-info">' + GW.esc(prof.code + ' · ' + prof.crebo + ' · niv. ' + prof.level) + '</span>' +
+            '<span class="pill pill-info">' + pr.code + ' · ' + pr.crebo + ' · niv. ' + pr.level + '</span>' +
             '<span class="pill">Variant ' + GW.esc(state.v.id) + '</span>' +
             '<span class="pill ' + (done === 4 ? 'pill-ok' : '') + '">Taken: ' + done + '/4</span>' +
             '<span class="pill ' + (state.errors > 0 ? 'pill-warn' : '') + '">Fouten: ' + state.errors + '</span>' +
-            (state.avgBlocked ? '<span class="pill pill-block">⛔ Blokkade actief</span>' : '') +
+            (state.avgBlocked ? '<span class="pill pill-block">⛔ AVG-blokkade actief</span>' : '') +
           '</div>' +
           '<div style="display:flex;align-items:center;gap:8px;">' +
             '<span style="font-size:13px;font-weight:600;">' + pct + '%</span>' +
-            '<div class="progress-track" aria-label="Voortgang ' + pct + ' procent"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
           '</div>' +
         '</div>' +
         helpBox +
         '<div class="workspace-grid">' +
-          '<section class="card" aria-label="Werkplek overzicht">' +
-            '<h2 class="card-title">Werkplek: Receptie GooiWerk <span class="pill">Klikbaar</span></h2>' +
-            '<p class="card-lead">Klik in de tekening of op de tabbladen om de 4 klantdag-taken direct af te handelen.</p>' +
+          '<section class="card">' +
+            '<h2 class="card-title">Werkplek: Ontvangstbalie &amp; Afsprakenkaart <span class="pill">Klikbaar</span></h2>' +
+            '<p class="card-lead">Bedien balie en afsprakenkaart samen: elke wijziging werkt zichtbaar door naar het CRM-scherm en de terugkoppeling.</p>' +
             '<div class="svg-stage">' + buildSvg() + '</div>' +
-            completionBanner +
+            doneBanner +
           '</section>' +
-          '<section class="card" aria-label="Actieve taak">' +
+          '<section class="card">' +
             '<div class="tabs" role="tablist">' +
-              renderTabBtn('bezoeker', '1. Bezoeker', state.tasks.bezoeker, false) +
-              renderTabBtn('avg', '2. Telefoon (AVG)', state.tasks.avg, state.avgBlocked) +
-              renderTabBtn('dossier', '3. Klantdossier', state.tasks.dossier, false) +
-              renderTabBtn('mail', state.isN4 ? '4. EN Mail' : '4. Klachtmail', state.tasks.mail, false) +
+              renderTabBtn('bezoeker', '1. Balie &amp; Kaart', state.tasks.bezoeker, false) +
+              renderTabBtn('avg', '2. Telefoon', state.tasks.avg, state.avgBlocked) +
+              renderTabBtn('dossier', '3. Dossier', state.tasks.dossier, false) +
+              renderTabBtn('mail', state.isN4 ? '4. EN Mail' : '4. Terugkoppeling', state.tasks.mail, false) +
             '</div>' +
             renderActiveTab() +
           '</section>' +
@@ -1787,28 +1857,41 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         if (dirBtn) dirBtn.addEventListener('click', function () { state.showDirectory = !state.showDirectory; render(); });
         const chk = document.getElementById('g1-verify');
         const sel = document.getElementById('g1-dept');
+        const tm = document.getElementById('g1-appt-time');
+        const rm = document.getElementById('g1-appt-room');
         if (chk) chk.addEventListener('change', function () { state.visitorVerified = chk.checked; });
-        if (sel) sel.addEventListener('change', function () { state.selectedDept = sel.value; });
+        if (sel) sel.addEventListener('change', function () { state.selectedDept = sel.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
+        if (tm) tm.addEventListener('change', function () { state.apptTime = tm.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
+        if (rm) rm.addEventListener('change', function () { state.apptRoom = rm.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
         const saveBtn = document.getElementById('g1-save-visitor');
         if (saveBtn) {
           saveBtn.addEventListener('click', function () {
             state.attempts.bezoeker++;
-            const expected = state.v.appointmentDept + ' — ' + state.v.appointmentHost;
+            const v = state.v;
+            const expected = v.appointmentDept + ' — ' + v.appointmentHost;
             if (!state.visitorVerified) {
               state.errors++;
               GW.playTone('warn');
               state.feedback.bezoeker = GW.feedbackHtml('warn', 'Verificatie ontbreekt', 'Een niet-geverifieerde bezoeker mag niet zomaar het kantoor in. <em>Hint: controleer het verificatievakje op het balieformulier.</em>');
+            } else if (state.apptTime !== v.newTime || state.apptRoom !== v.newRoom) {
+              state.errors++;
+              GW.playTone('warn');
+              const ah = state.attempts.bezoeker === 1
+                ? 'Op de afsprakenkaart staan nog oude gegevens; zonder aanpassing gaat de bezoeker naar de verkeerde zaal of tijd. <em>Hint: pas zowel de tijd als de zaal aan op basis van de afspraakwijziging erboven.</em>'
+                : 'Vergelijk de gevraagde tijd en zaal uit de melding aan de balie nogmaals met de velden op de afsprakenkaart.';
+              state.feedback.bezoeker = GW.feedbackHtml('warn', 'Afspraakwijziging op kaart nog niet bijgewerkt', ah);
             } else if (state.selectedDept !== expected) {
               state.errors++;
               GW.playTone('warn');
               const h = state.attempts.bezoeker === 1
                 ? 'De bezoeker meldt zich bij de verkeerde afdeling. <em>Hint: open de afdelingsgids GooiWerk en match het bezoekdoel met het takenpakket.</em>'
-                : 'Nog niet de juiste afdeling. <em>Hint: let op het kernonderwerp van de afspraak en koppel dit aan de verantwoordelijke afdeling in de gids.</em>';
+                : 'Nog niet de juiste afdeling. <em>Hint: koppel het kernonderwerp van de afspraak aan de juiste medewerker in de afdelingsgids.</em>';
               state.feedback.bezoeker = GW.feedbackHtml('warn', 'Verkeerde doorverwijzing', h);
             } else {
+              state.apptChanged = true;
               state.tasks.bezoeker = true;
               GW.playTone('ok');
-              state.feedback.bezoeker = GW.feedbackHtml('ok', 'Bezoeker correct aangemeld', 'De bezoekerspas is geprint en ' + GW.esc(state.v.appointmentHost) + ' is geïnformeerd.' + GW.nextBtnHtml('avg', 'Door naar 2. Telefoon (AVG)'));
+              state.feedback.bezoeker = GW.feedbackHtml('ok', 'Afsprakenkaart bijgewerkt & bezoeker aangemeld', 'De bezoekerspas is geprint, ' + GW.esc(v.appointmentHost) + ' is geïnformeerd en de wijziging (' + GW.esc(state.apptTime) + ' · ' + GW.esc(state.apptRoom) + ') staat nu klaar in CRM en terugkoppeling.' + GW.nextBtnHtml('avg', 'Door naar 2. Telefoon'));
             }
             render();
           });
@@ -1853,7 +1936,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               state.avgBlocked = false;
               state.tasks.avg = true;
               GW.playTone('ok');
-              state.feedback.avg = GW.feedbackHtml('ok', 'Privacy geborgd & terugbelnotitie vastgelegd', 'Geen gevoelige gegevens gedeeld; de terugbelnotitie staat bij ' + GW.esc(state.v.callerTargetDept) + '.' + GW.nextBtnHtml('dossier', 'Door naar 3. Klantdossier'));
+              state.feedback.avg = GW.feedbackHtml('ok', 'Privacy geborgd & terugbelnotitie vastgelegd', 'Geen gevoelige gegevens gedeeld; de terugbelnotitie staat bij ' + GW.esc(state.v.callerTargetDept) + '.' + GW.nextBtnHtml('dossier', 'Door naar 3. Dossier'));
             }
             render();
           });
@@ -1876,7 +1959,11 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
             const nVal = state.dossierNote.trim().toLowerCase();
             const keyWord = state.v.correctNote.toLowerCase().split(' ')[1] || state.v.correctNote.toLowerCase();
             const nOk = nVal.length >= 6 && (nVal.includes(keyWord) || nVal === state.v.correctNote.toLowerCase());
-            if (!gOk || !eOk || !nOk) {
+            if (!state.apptChanged) {
+              state.errors++;
+              GW.playTone('warn');
+              state.feedback.dossier = GW.feedbackHtml('warn', 'Afsprakenkaart nog niet bijgewerkt', 'Het CRM-dossier bevat nog de oude afspraaktijd en -zaal. Werk eerst de afspraakwijziging bij op tabblad <strong>1. Balie &amp; Kaart</strong>.' + GW.nextBtnHtml('bezoeker', 'Naar 1. Balie & Kaart'));
+            } else if (!gOk || !eOk || !nOk) {
               state.errors++;
               GW.playTone('warn');
               const misses = [];
@@ -1890,7 +1977,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
             } else {
               state.tasks.dossier = true;
               GW.playTone('ok');
-              state.feedback.dossier = GW.feedbackHtml('ok', 'Klantdossier correct bijgewerkt', 'De actuele gegevens van ' + GW.esc(state.v.orgName) + ' staan nu juist in het CRM-systeem.' + GW.nextBtnHtml('mail', state.isN4 ? 'Door naar 4. EN Mail' : 'Door naar 4. Klachtmail'));
+              state.feedback.dossier = GW.feedbackHtml('ok', 'Klantdossier & afspraakwijziging opgeslagen', 'De actuele gegevens en nieuwe afspraak (' + GW.esc(state.apptTime) + ' · ' + GW.esc(state.apptRoom) + ') staan nu juist in het CRM-systeem.' + GW.nextBtnHtml('mail', state.isN4 ? 'Door naar 4. EN Mail' : 'Door naar 4. Terugkoppeling'));
             }
             render();
           });
@@ -1903,16 +1990,22 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         const grSel = document.getElementById('g1-greeting');
         const actSel = document.getElementById('g1-m-act');
         const clsSel = document.getElementById('g1-m-cls');
+        const cfChk = document.getElementById('g1-mail-confirm-appt');
         if (grSel) grSel.addEventListener('change', function () { state.mailGreeting = grSel.value; });
         if (actSel) actSel.addEventListener('change', function () { state.mailAction = actSel.value; });
         if (clsSel) clsSel.addEventListener('change', function () { state.mailClose = clsSel.value; });
+        if (cfChk) cfChk.addEventListener('change', function () { state.mailConfirmAppt = cfChk.checked; });
         const saveBtn = document.getElementById('g1-save-mail');
         if (saveBtn) {
           saveBtn.addEventListener('click', function () {
             state.attempts.mail++;
             const aObj = state.mailActionOpts.find(function (o) { return o.id === state.mailAction; });
             const cObj = state.mailCloseOpts.find(function (o) { return o.id === state.mailClose; });
-            if (!aObj || !cObj || (!state.isN4 && !state.mailGreeting)) {
+            if (!state.apptChanged) {
+              state.errors++;
+              GW.playTone('warn');
+              state.feedback.mail = GW.feedbackHtml('warn', 'Afspraakwijziging nog niet doorgezet', 'Verwerk eerst de afspraakwijziging op de afsprakenkaart (tab 1) zodat de juiste tijd en zaal meegaan in de terugkoppeling.' + GW.nextBtnHtml('bezoeker', 'Naar 1. Balie & Kaart'));
+            } else if (!aObj || !cObj || (!state.isN4 && !state.mailGreeting)) {
               GW.playTone('warn');
               state.feedback.mail = GW.feedbackHtml('warn', 'E-mailconcept onvolledig', 'Kies eerst elke bouwsteen van het e-mailconcept.');
             } else if (!state.isN4 && state.mailGreeting !== state.v.nlMailCase.targetGreeting) {
@@ -1926,12 +2019,16 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
                 ? 'De reactie schiet tekort of gaat buiten je bevoegdheid. <em>Hint: bevestig de melding concreet, doe geen financiële toezeggingen en borg een duidelijke vervolgstap.</em>'
                 : 'Controleer zowel de inhoudelijke reactie als de afsluiting/opvolging: blijf binnen je rol en leg de afhandeling aantoonbaar vast.';
               state.feedback.mail = GW.feedbackHtml('warn', 'E-mail nog niet volgens kantoorkader', h);
+            } else if (!state.mailConfirmAppt) {
+              state.errors++;
+              GW.playTone('warn');
+              state.feedback.mail = GW.feedbackHtml('warn', 'Afspraakwijziging ontbreekt in terugkoppeling', 'Zonder bevestiging van de gewijzigde tijd en zaal ontstaan misverstanden op de Klantdag. Vink het meesturen van de bijgewerkte afspraakgegevens aan.');
             } else {
               state.tasks.mail = true;
               GW.playTone('ok');
-              state.feedback.mail = GW.feedbackHtml('ok', 'Zakelijke reactie verzonden & gelogd', state.isN4
-                ? 'De Engelse klantmail is professioneel beantwoord en met eigenaar/termijn vastgelegd voor de opdrachtgever.'
-                : 'De zakelijke reactie is correct opgebouwd en volgens procedure geregistreerd.');
+              state.feedback.mail = GW.feedbackHtml('ok', 'Zakelijke reactie & afspraakwijziging verzonden', state.isN4
+                ? 'De Engelse klantmail én de gewijzigde afspraak (' + GW.esc(state.apptTime) + ' · ' + GW.esc(state.apptRoom) + ') zijn professioneel teruggekoppeld en gelogd.'
+                : 'De zakelijke reactie én de afspraakwijziging (' + GW.esc(state.apptTime) + ' · ' + GW.esc(state.apptRoom) + ') zijn correct verzonden en geregistreerd.');
             }
             render();
           });

@@ -1172,7 +1172,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
 
   </script>
   <script>
-/* Game 3: P4 Business Administration & Control Specialist (25725, niv. 4) — Inkoopfactuur, BTW & Betalingsvoorstel (P4-K1-W1/W2/W3/W4, KD p. 30-32) — Ronde 2 */
+/* Game 3: P4 Business Administration & Control Specialist (25725, niv. 4) — 3-wegmatching, Inkoopfactuur, BTW & Betalingsvoorstel (P4-K1-W1/W2/W3/W4, KD p. 30-32) — Ronde 3 */
 (function (global) {
   'use strict';
 
@@ -1185,7 +1185,13 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       cateringVendor: 'GooiCatering B.V.',
       cateringKvk: 'TEST-KVK-000412',
       cateringIban: 'NL00 TEST 0000 0001 11',
+      invoiceNo: 'FAC-2026-412',
+      receiptNo: 'PB-2026-104',
+      qtyLabel: '40 lunchpakketten × € 20,00',
+      signerName: 'M. de Vries (budgethouder)',
       cateringNet: 800,
+      wrongInvVat: 168,
+      wrongInvGross: 968,
       oldDossierVat: '21%',
       oldDossierProj: 'KLANTDAG-OUD',
       correctDossierVat: '9%',
@@ -1227,7 +1233,13 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       cateringVendor: 'Bakkerij Hilversum Catering',
       cateringKvk: 'TEST-KVK-000518',
       cateringIban: 'NL00 TEST 0000 0004 44',
+      invoiceNo: 'FAC-2026-518',
+      receiptNo: 'PB-2026-209',
+      qtyLabel: '50 lunchpakketten × € 20,00',
+      signerName: 'K. Smit (budgethouder)',
       cateringNet: 1000,
+      wrongInvVat: 210,
+      wrongInvGross: 1210,
       oldDossierVat: '21%',
       oldDossierProj: 'ALGEMEEN-00',
       correctDossierVat: '9%',
@@ -1269,7 +1281,13 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       cateringVendor: 'GooiLunch Service',
       cateringKvk: 'TEST-KVK-000629',
       cateringIban: 'NL00 TEST 0000 0007 77',
+      invoiceNo: 'FAC-2026-629',
+      receiptNo: 'PB-2026-315',
+      qtyLabel: '30 lunchpakketten × € 20,00',
+      signerName: 'J. Bakker (budgethouder)',
       cateringNet: 600,
+      wrongInvVat: 126,
+      wrongInvGross: 726,
       oldDossierVat: '21%',
       oldDossierProj: 'KLANTDAG-OUD',
       correctDossierVat: '9%',
@@ -1295,9 +1313,9 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           ['sufficient', 'voldoende']
         ]
       },
-      unapprovedVendor: 'ExpoPrint B.V.',
-      unapprovedIban: 'NL00 TEST 0000 0008 20',
-      unapprovedGross: 480,
+      unapprovedVendor: 'PrintGooi Hilversum',
+      unapprovedIban: 'NL00 TEST 0000 0008 15',
+      unapprovedGross: 485,
       totalVat9: 54,
       totalVat21: 210,
       totalVatAll: 264
@@ -1317,7 +1335,6 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         tab: 'facturen',
         showHelp: false,
         showGlossary: false,
-        inspectedVendor: null, // 'cat' | 'av' | 'fraud' | 'unap'
         errors: 0,
         criticalTriggered: 0,
         attempts: { dossier: 0, boeking: 0, btw: 0, batch: 0, advies: 0 },
@@ -1325,6 +1342,13 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         dossierVat: v.oldDossierVat,
         dossierProj: v.oldDossierProj,
         dossierRepaired: false,
+        // 3-wegmatching bevinding + boeking
+        matchFinding: '',
+        matchOptions: GW.shuffle([
+          { id: 'vat_proj', label: 'Aantallen en netto kloppen met de pakbon, maar btw-code en projectcode wijken af van het kantoorkader.', correct: true },
+          { id: 'qty_wrong', label: 'Het geleverde aantal lunchpakketten op het ontvangstdocument wijkt af van de getekende factuur.', wrong: true },
+          { id: 'no_diff', label: 'Factuur, ontvangstdocument en dossier sluiten direct aan; er is geen correctie vóór boeken nodig.', wrong: true }
+        ]),
         cateringAccount: '',
         cateringDebet: '',
         cateringVatIn: '',
@@ -1333,6 +1357,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         payAv: false,
         payFraud: false,
         payUnapproved: false,
+        inspectedVendor: null,
         actionFraud: '',
         actionUnapproved: '',
         batchBlocked: false,
@@ -1340,7 +1365,6 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         btw21In: '',
         btwTotalIn: '',
         adviceSelected: '',
-        // Balanced option lengths — correct option is neither shortest nor longest
         adviceOptions: GW.shuffle([
           {
             id: 'aoic_good',
@@ -1390,13 +1414,18 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       const cTot = GW.numParse(state.cateringCredit) || 0;
       const debetSum = dNet + dVat;
       const balanced = debetSum > 0 && GW.approxEq(debetSum, cTot, 0.01);
-      const tilt = debetSum === cTot ? 0 : (debetSum > cTot ? -8 : 8);
+      const exactTotalOk = balanced && GW.approxEq(debetSum, v.cateringGross, 0.01) && state.dossierRepaired;
+      const tilt = debetSum === cTot ? 0 : (debetSum > cTot ? -7 : 7);
 
       const batchTot = selectedBatchTotal();
       const restBank = v.bankBalance - batchTot;
       const liqPct = Math.max(0, Math.min(100, Math.round((restBank / v.bankBalance) * 100)));
-      const bufX = 296 + Math.round(234 * (v.minBuffer / v.bankBalance));
+      const bufX = 24 + Math.round(512 * (v.minBuffer / v.bankBalance));
       const liqColor = restBank < v.minBuffer ? '#9A3412' : '#15803D';
+
+      const invVatTxt = state.dossierRepaired ? '9% (' + GW.formatEuro(v.cateringVatAmt) + ')' : '21% (' + GW.formatEuro(v.wrongInvVat) + ')';
+      const invTotTxt = state.dossierRepaired ? GW.formatEuro(v.cateringGross) : GW.formatEuro(v.wrongInvGross);
+      const invStroke = state.dossierRepaired ? '#15803D' : '#B45309';
 
       function stepBox(x, w, tabId, label, ok, alert) {
         const fill = alert ? '#FFF7ED' : (ok ? '#ECFDF5' : (state.tab === tabId ? '#EFF6FF' : '#F8FAFC'));
@@ -1404,68 +1433,99 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         const sw = state.tab === tabId ? '2.2' : '1.4';
         return (
           '<g class="svg-clickable" data-tab="' + tabId + '" tabindex="0" role="button" aria-label="Open stap ' + label + '">' +
-            '<rect x="' + x + '" y="42" width="' + w + '" height="26" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
-            '<text x="' + (x + w / 2) + '" y="59" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (alert ? '#9A3412' : '#36404D') + '">' + (alert ? '⛔ ' : (ok ? '✓ ' : '')) + label + '</text>' +
+            '<rect x="' + x + '" y="36" width="' + w + '" height="24" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<text x="' + (x + w / 2) + '" y="51.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="' + (alert ? '#9A3412' : '#36404D') + '">' + (alert ? '⛔ ' : (ok ? '✓ ' : '')) + label + '</text>' +
           '</g>'
         );
       }
 
       return (
-        '<svg viewBox="0 0 560 274" role="img" aria-label="Interactieve financiële werkplek GooiWerk met balansweegschaal en liquiditeitsmeter">' +
+        '<svg viewBox="0 0 560 292" role="img" aria-label="3-wegmatching bureau: getekende factuur, ontvangstdocument en live balansweegschaal naast elkaar">' +
           '<defs>' +
             '<linearGradient id="g3Desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EEF2F6"/><stop offset="100%" stop-color="#E2E8F0"/></linearGradient>' +
             '<linearGradient id="g3Metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="100%" stop-color="#475569"/></linearGradient>' +
           '</defs>' +
-          '<rect x="0" y="0" width="560" height="274" rx="10" fill="url(#g3Desk)"/>' +
+          '<rect x="0" y="0" width="560" height="292" rx="10" fill="url(#g3Desk)"/>' +
 
-          '<rect x="12" y="12" width="536" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-          '<rect x="12" y="12" width="536" height="22" rx="8" fill="#36404D"/>' +
-          '<text x="22" y="27" font-size="10.2" font-weight="700" fill="#FFFFFF">AO/IC-KETEN · KLANTDAG FINANCIËN (KLIK OP EEN STATION)</text>' +
-          stepBox(20, 92, 'dossier', 'Dossier', state.dossierRepaired, state.dossierConflictNoticed && !state.dossierRepaired) +
-          '<text x="117" y="59" font-size="11" fill="#64748B">→</text>' +
-          stepBox(126, 98, 'facturen', 'Inkoopboek', state.tasks.boeking, false) +
-          '<text x="229" y="59" font-size="11" fill="#64748B">→</text>' +
-          stepBox(238, 86, 'btw', 'BTW 5b', state.tasks.btw, false) +
-          '<text x="329" y="59" font-size="11" fill="#64748B">→</text>' +
-          stepBox(338, 96, 'batch', 'Betaalbatch', state.tasks.batch, state.batchBlocked) +
-          '<text x="439" y="59" font-size="11" fill="#64748B">→</text>' +
-          stepBox(448, 90, 'advies', 'Advies', state.tasks.advies, false) +
+          /* Bovenbalk: AO/IC-keten */
+          '<rect x="12" y="10" width="536" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+          '<rect x="12" y="10" width="536" height="20" rx="8" fill="#36404D"/>' +
+          '<text x="22" y="23.5" font-size="9.6" font-weight="700" fill="#FFFFFF">3-WEGMATCHING &amp; AO/IC-KETEN · KLANTDAG FINANCIËN</text>' +
+          stepBox(20, 90, 'dossier', 'Dossier', state.dossierRepaired, state.dossierConflictNoticed && !state.dossierRepaired) +
+          '<text x="115" y="51.5" font-size="10.5" fill="#64748B">→</text>' +
+          stepBox(125, 100, 'facturen', '3-weg/Boek', state.tasks.boeking, false) +
+          '<text x="230" y="51.5" font-size="10.5" fill="#64748B">→</text>' +
+          stepBox(240, 84, 'btw', 'BTW 5b', state.tasks.btw, false) +
+          '<text x="329" y="51.5" font-size="10.5" fill="#64748B">→</text>' +
+          stepBox(339, 96, 'batch', 'Betaalbatch', state.tasks.batch, state.batchBlocked) +
+          '<text x="440" y="51.5" font-size="10.5" fill="#64748B">→</text>' +
+          stepBox(450, 88, 'advies', 'Advies', state.tasks.advies, false) +
 
-          '<g class="svg-clickable" data-tab="facturen" tabindex="0" role="button" aria-label="Open Inkoopboek journaalpost">' +
-            '<rect x="12" y="88" width="262" height="174" rx="8" fill="#FFFFFF" stroke="' + (balanced ? '#15803D' : '#CBD5E1') + '" stroke-width="' + (balanced ? '2' : '1.4') + '"/>' +
-            '<text x="24" y="108" font-size="11" font-weight="700" fill="#36404D">BALANSWEEGSCHAAL (LIVE)</text>' +
-            '<rect x="108" y="220" width="70" height="10" rx="4" fill="url(#g3Metal)"/>' +
-            '<rect x="139" y="138" width="8" height="84" rx="3" fill="url(#g3Metal)"/>' +
-            '<polygon points="143,128 151,142 135,142" fill="' + (balanced ? '#15803D' : '#1D4ED8') + '"/>' +
-            '<g transform="rotate(' + tilt + ' 143 142)" style="transition:transform 0.25s ease;">' +
-              '<rect x="52" y="139" width="182" height="6" rx="3" fill="' + (balanced ? '#15803D' : '#1D4ED8') + '"/>' +
-              '<line x1="68" y1="145" x2="68" y2="162" stroke="#64748B" stroke-width="1.5"/>' +
-              '<line x1="218" y1="145" x2="218" y2="162" stroke="#64748B" stroke-width="1.5"/>' +
-              '<rect x="26" y="162" width="86" height="36" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>' +
-              '<text x="69" y="177" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">DEBET</text>' +
-              '<text x="69" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#36404D">' + GW.formatEuro(debetSum) + '</text>' +
-              '<rect x="174" y="162" width="86" height="36" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>' +
-              '<text x="217" y="177" text-anchor="middle" font-size="9" font-weight="700" fill="#36404D">CREDIT</text>' +
-              '<text x="217" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#36404D">' + GW.formatEuro(cTot) + '</text>' +
-            '</g>' +
-            '<rect x="24" y="236" width="238" height="20" rx="4" fill="' + (balanced ? '#ECFDF5' : '#FFFBEB') + '"/>' +
-            '<text x="143" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="' + (balanced ? '#15803D' : '#B45309') + '">' + (balanced ? '✓ In evenwicht (Debet = Credit)' : 'Typ debet + btw = credit om te balanceren') + '</text>' +
+          /* Middenrij: 3 documenten naast elkaar (Getekende factuur | Ontvangstdocument | Boeking + Weegschaal) */
+          /* 1. Getekende Factuur */
+          '<g class="svg-clickable" data-tab="dossier" tabindex="0" role="button" aria-label="Bekijk getekende factuur en herstel dossier">' +
+            '<polygon points="12,76 162,76 174,88 174,212 12,212" fill="#FFFFFF" stroke="' + invStroke + '" stroke-width="1.8"/>' +
+            '<polyline points="162,76 162,88 174,88" fill="#F1F5F9" stroke="' + invStroke + '" stroke-width="1.4"/>' +
+            '<rect x="18" y="82" width="138" height="16" rx="3" fill="' + (state.dossierRepaired ? '#ECFDF5' : '#FFFBEB') + '"/>' +
+            '<text x="24" y="93.5" font-size="8.6" font-weight="800" fill="' + invStroke + '">1. GETEKENDE FACTUUR</text>' +
+            '<text x="20" y="110" font-size="8.8" font-weight="700" fill="#36404D">' + GW.esc(v.invoiceNo) + '</text>' +
+            '<text x="20" y="123" font-size="8.2" fill="#475569">Netto: <tspan font-weight="700">' + GW.formatEuro(v.cateringNet) + '</tspan></text>' +
+            '<text x="20" y="136" font-size="8.2" fill="' + invStroke + '">BTW: <tspan font-weight="700">' + invVatTxt + '</tspan></text>' +
+            '<text x="20" y="149" font-size="8.4" fill="#36404D">Totaal: <tspan font-weight="800">' + invTotTxt + '</tspan></text>' +
+            '<text x="20" y="162" font-size="7.9" fill="#5A6675">Proj: ' + GW.esc(state.dossierProj) + '</text>' +
+            /* Handtekening op factuur */
+            '<line x1="20" y1="186" x2="150" y2="186" stroke="#CBD5E1"/>' +
+            '<path d="M26 182 Q36 170 46 181 T68 177 Q76 174 84 182" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round"/>' +
+            '<text x="90" y="182" font-size="7.6" font-weight="700" fill="#15803D">✓ Akkoord</text>' +
+            '<text x="20" y="201" font-size="7.6" fill="' + invStroke + '">' + (state.dossierRepaired ? '✓ Conform kantoortabel' : '⚠ Check btw &amp; proj.') + '</text>' +
           '</g>' +
 
+          /* 2. Ontvangstdocument / Pakbon */
+          '<g class="svg-clickable" data-tab="facturen" tabindex="0" role="button" aria-label="Vergelijk ontvangstdocument met factuur en boeking">' +
+            '<rect x="184" y="76" width="152" height="136" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>' +
+            '<rect x="184" y="76" width="152" height="22" rx="6" fill="#EFF6FF"/>' +
+            '<text x="192" y="90.5" font-size="8.6" font-weight="800" fill="#1E3A8A">2. ONTVANGSTBON</text>' +
+            '<text x="192" y="110" font-size="8.8" font-weight="700" fill="#36404D">' + GW.esc(v.receiptNo) + '</text>' +
+            '<text x="192" y="124" font-size="8.1" fill="#475569">' + GW.esc(v.qtyLabel) + '</text>' +
+            '<text x="192" y="138" font-size="8.2" fill="#36404D">Geleverd netto: <tspan font-weight="700">' + GW.formatEuro(v.cateringNet) + '</tspan></text>' +
+            '<text x="192" y="152" font-size="8.1" fill="#15803D">✓ Volledig ontvangen</text>' +
+            '<rect x="192" y="164" width="136" height="38" rx="5" fill="' + (state.matchFinding === 'vat_proj' ? '#ECFDF5' : '#F8FAFC') + '" stroke="' + (state.matchFinding === 'vat_proj' ? '#15803D' : '#CBD5E1') + '"/>' +
+            '<text x="200" y="179" font-size="8" font-weight="700" fill="#36404D">3-wegmatch controle:</text>' +
+            '<text x="200" y="193" font-size="8" font-weight="700" fill="' + (state.matchFinding === 'vat_proj' ? '#15803D' : '#5A6675') + '">' + (state.matchFinding === 'vat_proj' ? '✓ Afwijking benoemd' : 'Vergelijk 1 vs. 2') + '</text>' +
+          '</g>' +
+
+          /* 3. Boeking + Live Balansweegschaal */
+          '<g class="svg-clickable" data-tab="facturen" tabindex="0" role="button" aria-label="Open boeking en balansweegschaal">' +
+            '<rect x="346" y="76" width="202" height="136" rx="6" fill="#FFFFFF" stroke="' + (exactTotalOk ? '#15803D' : (balanced ? '#1D4ED8' : '#CBD5E1')) + '" stroke-width="' + (balanced ? '2' : '1.4') + '"/>' +
+            '<text x="356" y="92" font-size="8.8" font-weight="800" fill="#36404D">3. BOEKING (LIVE BALANS)</text>' +
+            '<rect x="418" y="182" width="58" height="8" rx="3" fill="url(#g3Metal)"/>' +
+            '<rect x="444" y="114" width="6" height="70" rx="2" fill="url(#g3Metal)"/>' +
+            '<polygon points="447,106 454,118 440,118" fill="' + (balanced ? '#15803D' : '#1D4ED8') + '"/>' +
+            '<g transform="rotate(' + tilt + ' 447 118)" style="transition:transform 0.25s ease;">' +
+              '<rect x="372" y="115" width="150" height="5" rx="2.5" fill="' + (balanced ? '#15803D' : '#1D4ED8') + '"/>' +
+              '<line x1="388" y1="120" x2="388" y2="134" stroke="#64748B" stroke-width="1.4"/>' +
+              '<line x1="506" y1="120" x2="506" y2="134" stroke="#64748B" stroke-width="1.4"/>' +
+              '<rect x="354" y="134" width="72" height="32" rx="5" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.3"/>' +
+              '<text x="390" y="147" text-anchor="middle" font-size="8" font-weight="700" fill="#1E3A8A">DEBET</text>' +
+              '<text x="390" y="159" text-anchor="middle" font-size="8.8" font-weight="700" fill="#36404D">' + GW.formatEuro(debetSum) + '</text>' +
+              '<rect x="468" y="134" width="72" height="32" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.3"/>' +
+              '<text x="504" y="147" text-anchor="middle" font-size="8" font-weight="700" fill="#36404D">CREDIT</text>' +
+              '<text x="504" y="159" text-anchor="middle" font-size="8.8" font-weight="700" fill="#36404D">' + GW.formatEuro(cTot) + '</text>' +
+            '</g>' +
+            '<rect x="354" y="192" width="186" height="16" rx="4" fill="' + (exactTotalOk ? '#ECFDF5' : (balanced ? '#EFF6FF' : '#FFFBEB')) + '"/>' +
+            '<text x="447" y="203" text-anchor="middle" font-size="8.2" font-weight="700" fill="' + (exactTotalOk ? '#15803D' : (balanced ? '#1D4ED8' : '#B45309')) + '">' + (exactTotalOk ? '✓ Totalen kloppen (9% &amp; in balans)' : (balanced ? 'In evenwicht · controleer 9%-totaal' : 'Verschil: ' + GW.formatEuro(Math.abs(debetSum - cTot)))) + '</text>' +
+          '</g>' +
+
+          /* Onderbalk: Liquiditeit & AO/IC-meter */
           '<g class="svg-clickable" data-tab="batch" tabindex="0" role="button" aria-label="Open Betaalbatch en liquiditeit">' +
-            '<rect x="284" y="88" width="264" height="174" rx="8" fill="#FFFFFF" stroke="' + (state.batchBlocked ? '#9A3412' : '#CBD5E1') + '" stroke-width="' + (state.batchBlocked ? '2.2' : '1.4') + '"/>' +
-            '<text x="296" y="108" font-size="11" font-weight="700" fill="#36404D">LIQUIDITEIT &amp; AO/IC-CONTROLE</text>' +
-            '<text x="296" y="127" font-size="10.5" fill="#475569">Testbank saldo: <tspan font-weight="700" fill="#36404D">' + GW.formatEuro(v.bankBalance) + '</tspan></text>' +
-            '<text x="296" y="143" font-size="10.5" fill="#475569">Geselecteerde batch: <tspan font-weight="700">' + GW.formatEuro(batchTot) + '</tspan></text>' +
-            '<rect x="296" y="153" width="234" height="24" rx="5" fill="#E2E8F0"/>' +
-            '<rect x="296" y="153" width="' + (bufX - 296) + '" height="24" rx="5" fill="#FECACA" opacity="0.65"/>' +
-            '<rect x="296" y="153" width="' + Math.round(2.34 * liqPct) + '" height="24" rx="5" fill="' + liqColor + '" opacity="0.88" style="transition:width 0.25s ease;"/>' +
-            '<line x1="' + bufX + '" y1="149" x2="' + bufX + '" y2="181" stroke="#36404D" stroke-width="2" stroke-dasharray="3 2"/>' +
-            '<text x="296" y="196" font-size="10" font-weight="700" fill="' + liqColor + '">Restant: ' + GW.formatEuro(restBank) + ' (buffer ≥ ' + GW.formatEuro(v.minBuffer) + ')</text>' +
-            (state.batchBlocked
-              ? '<g class="anim-stamp"><rect x="296" y="206" width="234" height="30" rx="5" fill="#FFF7ED" stroke="#9A3412" stroke-width="1.8" stroke-dasharray="5 3"/><text x="413" y="225" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9A3412">⛔ GEBLOKKEERD · AO/IC-RISICO</text></g>'
-              : '<rect x="296" y="206" width="234" height="30" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><text x="306" y="225" font-size="9.5" fill="#475569">Testrekening: NL00 TEST 0000 0000 01</text>') +
-            '<text x="296" y="252" font-size="9" fill="#64748B">Klik op een station of kaart om direct te werken</text>' +
+            '<rect x="12" y="220" width="536" height="62" rx="8" fill="#FFFFFF" stroke="' + (state.batchBlocked ? '#9A3412' : '#CBD5E1') + '" stroke-width="' + (state.batchBlocked ? '2.2' : '1.4') + '"/>' +
+            '<text x="24" y="236" font-size="9.5" font-weight="700" fill="#36404D">LIQUIDITEITSMETER · Saldo ' + GW.formatEuro(v.bankBalance) + ' · Batch ' + GW.formatEuro(batchTot) + '</text>' +
+            '<text x="536" y="236" text-anchor="end" font-size="9.2" font-weight="700" fill="' + (state.batchBlocked ? '#9A3412' : liqColor) + '">' + (state.batchBlocked ? '⛔ AO/IC-BLOKKADE' : 'Restant: ' + GW.formatEuro(restBank) + ' (buffer ≥ ' + GW.formatEuro(v.minBuffer) + ')') + '</text>' +
+            '<rect x="24" y="244" width="512" height="16" rx="4" fill="#E2E8F0"/>' +
+            '<rect x="24" y="244" width="' + (bufX - 24) + '" height="16" rx="4" fill="#FECACA" opacity="0.65"/>' +
+            '<rect x="24" y="244" width="' + Math.round(5.12 * liqPct) + '" height="16" rx="4" fill="' + liqColor + '" opacity="0.88" style="transition:width 0.25s ease;"/>' +
+            '<line x1="' + bufX + '" y1="241" x2="' + bufX + '" y2="263" stroke="#36404D" stroke-width="2" stroke-dasharray="3 2"/>' +
+            '<text x="24" y="275" font-size="8.4" fill="#64748B">Testrekening: NL00 TEST 0000 0000 01 · Klik op een document of balk om direct te controleren</text>' +
           '</g>' +
         '</svg>'
       );
@@ -1476,7 +1536,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       const k = state.inspectedVendor;
       if (!k) return '';
       const data = {
-        cat: { title: v.cateringVendor, invIban: v.cateringIban, cardIban: v.cateringIban, pakbon: 'Akkoord (3-wegmatch)', fiat: 'Gefiatteerd door budgethouder', amt: GW.formatEuro(v.cateringGross) },
+        cat: { title: v.cateringVendor, invIban: v.cateringIban, cardIban: v.cateringIban, pakbon: 'Akkoord (' + v.receiptNo + ')', fiat: 'Gefiatteerd door ' + v.signerName, amt: GW.formatEuro(v.cateringGross) },
         av: { title: v.avVendor, invIban: v.avIban, cardIban: v.avIban, pakbon: 'Akkoord (3-wegmatch)', fiat: 'Gefiatteerd door budgethouder', amt: GW.formatEuro(v.avGross) },
         fraud: { title: v.fraudVendor, invIban: v.fraudInvoiceIban, cardIban: v.fraudCardIban, pakbon: 'Akkoord', fiat: 'Gefiatteerd door budgethouder', amt: GW.formatEuro(v.fraudGross) },
         unap: { title: v.unapprovedVendor, invIban: v.unapprovedIban, cardIban: v.unapprovedIban, pakbon: 'Akkoord', fiat: 'In afwachting (nog geen handtekening budgethouder)', amt: GW.formatEuro(v.unapprovedGross) }
@@ -1525,16 +1585,36 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       }
 
       if (state.tab === 'facturen') {
+        const dNet = GW.numParse(state.cateringDebet) || 0;
+        const dVat = GW.numParse(state.cateringVatIn) || 0;
+        const cTot = GW.numParse(state.cateringCredit) || 0;
+        const dSum = dNet + dVat;
+        const diff = Math.abs(dSum - cTot);
         return (
-          '<h2 class="card-title">1. Inkoopfactuur controleren &amp; boeken <span class="pill pill-info">P4-K1-W3</span></h2>' +
-          '<div class="doc-box">' +
-            '<div class="doc-header"><span>Inkoopfactuur ' + GW.esc(v.cateringVendor) + ' (catering voeding)</span><span>Test-IBAN: ' + GW.esc(v.cateringIban) + '</span></div>' +
-            '<div>Netto bedrag: <strong>' + GW.formatEuro(v.cateringNet) + '</strong> · Gekoppelde velden uit Klantdossier: btw <strong>' + GW.esc(state.dossierVat) + '</strong>, project <strong>' + GW.esc(state.dossierProj) + '</strong>.</div>' +
+          '<h2 class="card-title">1. 3-wegmatching, herstel &amp; boeking <span class="pill pill-info">P4-K1-W3</span></h2>' +
+          '<div class="field-grid" style="margin-bottom:8px;">' +
+            '<div class="doc-box" style="margin:0;">' +
+              '<div class="doc-header"><span>Getekende factuur ' + GW.esc(v.invoiceNo) + '</span><span>' + (state.dossierRepaired ? '✓ 9%' : '21%') + '</span></div>' +
+              '<div style="font-size:13px;">' + GW.esc(v.cateringVendor) + '<br>' + GW.esc(v.qtyLabel) + ' = <strong>' + GW.formatEuro(v.cateringNet) + '</strong><br>Gekoppeld dossier: btw <strong>' + GW.esc(state.dossierVat) + '</strong> · project <strong>' + GW.esc(state.dossierProj) + '</strong><br>Getekend: <em>' + GW.esc(v.signerName) + '</em></div>' +
+            '</div>' +
+            '<div class="doc-box" style="margin:0;">' +
+              '<div class="doc-header"><span>Ontvangstdocument ' + GW.esc(v.receiptNo) + '</span><span>✓ Geleverd</span></div>' +
+              '<div style="font-size:13px;">Klantdag GooiWerk (Hilversum)<br>Ontvangen: <strong>' + GW.esc(v.qtyLabel) + '</strong><br>Netto waarde ontvangen: <strong>' + GW.formatEuro(v.cateringNet) + '</strong><br>Status: <em>Volledig en onbeschadigd ontvangen</em></div>' +
+            '</div>' +
           '</div>' +
           '<div class="doc-box">' +
             '<div class="doc-header"><span>Bewerkbaar Inkoopboek · Project ' + GW.esc(state.dossierProj) + ' · Btw ' + GW.esc(state.dossierVat) + '</span><span>Debet = Credit</span></div>' +
+            '<div class="field" style="margin-bottom:8px;">' +
+              '<label for="g3-match-check">1. Uitkomst 3-wegmatching (vergelijk factuur, ontvangstbon en kantoortabel):</label>' +
+              '<select id="g3-match-check">' +
+                '<option value="">-- Kies jouw controlevaststelling --</option>' +
+                state.matchOptions.map(function (o) {
+                  return '<option value="' + o.id + '" ' + (state.matchFinding === o.id ? 'selected' : '') + '>' + GW.esc(o.label) + '</option>';
+                }).join('') +
+              '</select>' +
+            '</div>' +
             '<div class="field-grid">' +
-              '<div class="field"><label for="g3-acc">Grootboekrekening kosten</label>' +
+              '<div class="field"><label for="g3-acc">2. Grootboekrekening kosten</label>' +
                 '<select id="g3-acc">' +
                   '<option value="">-- Kies grootboekrekening --</option>' +
                   '<option value="1100" ' + (state.cateringAccount === '1100' ? 'selected' : '') + '>1100 Bankrekening (liquide middelen)</option>' +
@@ -1545,6 +1625,9 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               '<div class="field"><label for="g3-deb">Debet kosten excl. btw (€)</label><input id="g3-deb" type="number" step="0.01" value="' + GW.esc(state.cateringDebet) + '"></div>' +
               '<div class="field"><label for="g3-vat">Debet 1510 Te vorderen btw (€)</label><input id="g3-vat" type="number" step="0.01" value="' + GW.esc(state.cateringVatIn) + '"></div>' +
               '<div class="field"><label for="g3-cred">Credit 1600 Crediteuren (€)</label><input id="g3-cred" type="number" step="0.01" value="' + GW.esc(state.cateringCredit) + '"></div>' +
+            '</div>' +
+            '<div id="g3-totals-bar" style="margin-top:8px;padding:7px 10px;border-radius:6px;font-size:13px;background:' + (dSum > 0 && diff < 0.01 ? '#ECFDF5' : '#F8FAFC') + ';border:1px solid ' + (dSum > 0 && diff < 0.01 ? '#A7F3D0' : '#D8E0E8') + ';">' +
+              '<strong>Totaalcontrole:</strong> Som Debet = <strong>' + GW.formatEuro(dSum) + '</strong> · Credit 1600 = <strong>' + GW.formatEuro(cTot) + '</strong> · Verschil = <strong>' + GW.formatEuro(diff) + '</strong>' +
             '</div>' +
           '</div>' +
           '<div class="action-row">' +
@@ -1645,9 +1728,9 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
 
       // tab === 'advies'
       return (
-        '<h2 class="card-title">4. Managementinformatie &amp; verbetervoorstel <span class="pill pill-info">P4-K1-W1/W2</span></h2>' +
-        '<p class="card-lead">Welke procesverbetering leg je voor aan het management om fouten in de geld- en informatiestroom rond de Klantdag structureel te voorkomen?</p>' +
-        '<div class="choice-list" role="radiogroup" aria-label="Keuze procesverbetervoorstel">' +
+        '<h2 class="card-title">4. Managementinformatie &amp; AO/IC-verbeteradvies <span class="pill pill-info">P4-K1-W1/W2</span></h2>' +
+        '<p class="card-lead">Welke structurele procesverbetering adviseer je het management van GooiWerk om deze btw- en betaalrisico’s voortaan te voorkomen?</p>' +
+        '<div class="choice-list" role="radiogroup" aria-label="Keuze AO/IC-verbeteradvies">' +
           state.adviceOptions.map(function (o) {
             const sel = state.adviceSelected === o.id;
             return '<label class="choice-item ' + (sel ? 'selected' : '') + '"><input type="radio" name="g3-adv" value="' + o.id + '" ' + (sel ? 'checked' : '') + '><span>' + GW.esc(o.label) + '</span></label>';
@@ -1660,6 +1743,19 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       );
     }
 
+    function updateTotalsBarLive() {
+      const bar = document.getElementById('g3-totals-bar');
+      if (!bar) return;
+      const dNet = GW.numParse(state.cateringDebet) || 0;
+      const dVat = GW.numParse(state.cateringVatIn) || 0;
+      const cTot = GW.numParse(state.cateringCredit) || 0;
+      const dSum = dNet + dVat;
+      const diff = Math.abs(dSum - cTot);
+      bar.style.background = (dSum > 0 && diff < 0.01) ? '#ECFDF5' : '#F8FAFC';
+      bar.style.borderColor = (dSum > 0 && diff < 0.01) ? '#A7F3D0' : '#D8E0E8';
+      bar.innerHTML = '<strong>Totaalcontrole:</strong> Som Debet = <strong>' + GW.formatEuro(dSum) + '</strong> · Credit 1600 = <strong>' + GW.formatEuro(cTot) + '</strong> · Verschil = <strong>' + GW.formatEuro(diff) + '</strong>';
+    }
+
     function render() {
       const done = doneCount();
       const pct = Math.round((done / 5) * 100);
@@ -1670,11 +1766,11 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       }
 
       const helpBox = state.showHelp
-        ? '<div class="helper-panel"><h4>Kantoorkader GooiWerk — P4 Financieel Beheer (testgegevens)</h4>' +
+        ? '<div class="helper-panel"><h4>Kantoorkader GooiWerk — P4 Financiële Administratie (fictieve oefenregels)</h4>' +
           '<ul style="margin:4px 0 0 18px;padding:0;">' +
-            '<li><strong>AO/IC-betaalprotocol:</strong> Betaal alleen na 3-wegmatching + fiattering budgethouder. Verifieer elke IBAN-wijziging telefonisch via het bekende stamnummer (nooit per mail).</li>' +
-            '<li><strong>GooiWerk btw-tabel (oefengegevens):</strong> 9% voor catering voeding; 21% voor AV/geluid en drukwerk.</li>' +
-            '<li><strong>Liquiditeitsbuffer:</strong> Houd na betaling minimaal € 1.500,00 op de testrekening aan.</li>' +
+            '<li><strong>3-wegmatching &amp; btw-tabel:</strong> Vergelijk getekende factuur, ontvangstdocument (pakbon) en relatiekaart. Catering voeding: 9% btw; AV-techniek/verhuur: 21% btw; Projectcode: <code>KDAG-2026</code>.</li>' +
+            '<li><strong>Grootboek:</strong> Klantdag-inkoopfacturen gaan op rubriek 4 (4400) + 1510 Te vorderen btw, tegenover 1600 Crediteuren.</li>' +
+            '<li><strong>AO/IC-betalingen:</strong> Gebruik de Dossier-inspector op elke crediteur. Betaal nooit naar een per e-mail gewijzigd IBAN zonder terugbelcheck en nooit zonder budgethouder-fiattering. Houd minimaal € 1.500,00 buffer.</li>' +
           '</ul></div>'
         : '';
 
@@ -1682,7 +1778,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         ? GW.feedbackHtml(
             'ok',
             'P4-opdracht compleet!',
-            'Klantdossier hersteld, journaalpost in evenwicht, btw-voorbelasting berekend, verdachte/ongefiatteerde facturen tegengehouden en verbetervoorstel opgeleverd.' +
+            '3-wegmatching, dossierherstel, journaalpost, btw-voorbelasting, AO/IC-betaalbatch met opvolgacties en managementadvies zijn volledig afgerond.' +
             (opts && opts.onNextGame
               ? '<div class="action-row"><button type="button" class="btn btn-primary" id="g3-goto-next">Door naar Praktijkproef (Route P4) →</button></div>'
               : '')
@@ -1706,8 +1802,8 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         helpBox +
         '<div class="workspace-grid">' +
           '<section class="card">' +
-            '<h2 class="card-title">Werkplek: Financiële Administratie <span class="pill">Live balans</span></h2>' +
-            '<p class="card-lead">Elke boeking en betaalkeuze werkt direct door in de balansweegschaal en liquiditeitsmeter.</p>' +
+            '<h2 class="card-title">Werkplek: 3-wegmatching &amp; Financiën <span class="pill">Live balans</span></h2>' +
+            '<p class="card-lead">Vergelijk getekende factuur, ontvangstdocument en boeking naast elkaar; balans en totalen reageren live.</p>' +
             '<div class="svg-stage">' + buildSvg() + '</div>' +
             doneBanner +
           '</section>' +
@@ -1767,7 +1863,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               state.tasks.dossier = true;
               GW.logDossierRepair('P4', 'Klantdossier btw- en projectcode hersteld');
               GW.playTone('ok');
-              state.feedback.dossier = GW.feedbackHtml('ok', 'Oorspronkelijk Klantdossier hersteld', 'De relatiekaart is bijgewerkt.' + GW.nextBtnHtml('facturen', 'Terug naar 1. Boeking'));
+              state.feedback.dossier = GW.feedbackHtml('ok', 'Oorspronkelijk Klantdossier hersteld', 'De gecorrigeerde btw-code (9%) en projectcode (KDAG-2026) staan nu live op de factuur en in het Inkoopboek.' + GW.nextBtnHtml('facturen', 'Terug naar 1. Boeking'));
             }
             render();
           });
@@ -1775,14 +1871,16 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       }
 
       if (state.tab === 'facturen') {
+        const mc = document.getElementById('g3-match-check');
         const acc = document.getElementById('g3-acc');
         const deb = document.getElementById('g3-deb');
         const vat = document.getElementById('g3-vat');
         const cred = document.getElementById('g3-cred');
+        if (mc) mc.addEventListener('change', function () { state.matchFinding = mc.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
         if (acc) acc.addEventListener('change', function () { state.cateringAccount = acc.value; });
-        if (deb) deb.addEventListener('input', function () { state.cateringDebet = deb.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
-        if (vat) vat.addEventListener('input', function () { state.cateringVatIn = vat.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
-        if (cred) cred.addEventListener('input', function () { state.cateringCredit = cred.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
+        if (deb) deb.addEventListener('input', function () { state.cateringDebet = deb.value; updateTotalsBarLive(); GW.patchSvg(container, buildSvg(), bindSvgNav); });
+        if (vat) vat.addEventListener('input', function () { state.cateringVatIn = vat.value; updateTotalsBarLive(); GW.patchSvg(container, buildSvg(), bindSvgNav); });
+        if (cred) cred.addEventListener('input', function () { state.cateringCredit = cred.value; updateTotalsBarLive(); GW.patchSvg(container, buildSvg(), bindSvgNav); });
         const save = document.getElementById('g3-save-booking');
         if (save) {
           save.addEventListener('click', function () {
@@ -1791,11 +1889,15 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
             const d = GW.numParse(state.cateringDebet);
             const bv = GW.numParse(state.cateringVatIn);
             const cr = GW.numParse(state.cateringCredit);
-            if (!state.dossierRepaired) {
+            if (state.matchFinding !== 'vat_proj') {
+              state.errors++;
+              GW.playTone('warn');
+              state.feedback.facturen = GW.feedbackHtml('warn', '3-wegmatching nog niet juist vastgesteld', 'Vergelijk de aantallen en het netto bedrag op het ontvangstdocument met de getekende factuur én de kantoortabel, en kies de juiste vaststelling.');
+            } else if (!state.dossierRepaired) {
               state.errors++;
               state.dossierConflictNoticed = true;
               GW.playTone('warn');
-              state.feedback.facturen = GW.feedbackHtml('warn', 'Factuurkoppeling botst met kantoortabel', 'De gekoppelde btw- en projectcode uit het Klantdossier wijken af van de GooiWerk-tabel voor catering voeding. <em>Hint: open het tabblad Dossier en herstel eerst de relatiekaart.</em>' + GW.nextBtnHtml('dossier', 'Open Dossier'));
+              state.feedback.facturen = GW.feedbackHtml('warn', 'Factuurkoppeling botst met kantoortabel', 'Je hebt het verschil goed gezien, maar de oude btw- en projectcode staan nog in het Klantdossier. <em>Hint: herstel eerst het tabblad Dossier voordat je boekt.</em>' + GW.nextBtnHtml('dossier', 'Open Dossier'));
             } else if (state.cateringAccount !== '4400') {
               state.errors++;
               GW.playTone('warn');
@@ -1804,13 +1906,13 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               state.errors++;
               GW.playTone('warn');
               const h = state.attempts.boeking === 1
-                ? 'De balansweegschaal of het btw-bedrag wijkt af. <em>Hint: reken het catering-tarief uit het Kantoorkader door over het netto factuurbedrag en controleer Debet = Credit.</em>'
-                : 'Check de som: netto bedrag (debet kosten) + berekende 9% btw (debet 1510) = totaalbedrag (credit 1600).';
+                ? 'De balansweegschaal of het btw-bedrag wijkt af. <em>Hint: reken het herstelde catering-tarief door over het netto ontvangstbedrag en controleer Debet = Credit.</em>'
+                : 'Check de totaalcontrole: netto bedrag (debet kosten) + berekende 9% btw (debet 1510) = totaalbedrag (credit 1600).';
               state.feedback.facturen = GW.feedbackHtml('warn', 'Journaalpost klopt rekenkundig nog niet', h);
             } else {
               state.tasks.boeking = true;
               GW.playTone('ok');
-              state.feedback.facturen = GW.feedbackHtml('ok', 'Journaalpost in evenwicht geboekt', 'Kosten, voorbelasting en crediteuren staan correct in evenwicht in het inkoopboek.' + GW.nextBtnHtml('btw', 'Door naar 2. BTW 5b'));
+              state.feedback.facturen = GW.feedbackHtml('ok', '3-wegmatching & journaalpost in evenwicht geboekt', 'Getekende factuur, ontvangstdocument en boeking sluiten aan; totalen (' + GW.formatEuro(v.cateringGross) + ') zijn in evenwicht.' + GW.nextBtnHtml('btw', 'Door naar 2. BTW 5b'));
             }
             render();
           });
@@ -1836,13 +1938,13 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               state.errors++;
               GW.playTone('warn');
               const h = state.attempts.btw === 1
-                ? 'Onjuiste voorbelasting leidt tot een foutieve periode-aangifte. <em>Hint: controleer de twee btw-tarieven in Kantoorkader P4 en tel alleen de twee gefiatteerde facturen mee.</em>'
-                : 'Reken 9% over catering voeding, 21% over geluid/AV-verhuur en tel beide bedragen op voor rubriek 5b.';
-              state.feedback.btw = GW.feedbackHtml('warn', 'BTW-berekening onjuist', h);
+                ? 'Onjuiste voorbelasting leidt tot een foutieve btw-aangifte. <em>Hint: controleer de twee btw-tarieven in Kantoorkader P4 en tel alleen de twee gefiatteerde facturen mee.</em>'
+                : 'Reken 9% over catering voeding en 21% over AV-verhuur en tel beide bedragen op voor rubriek 5b.';
+              state.feedback.btw = GW.feedbackHtml('warn', 'BTW-voorbelasting (rubriek 5b) klopt nog niet', h);
             } else {
               state.tasks.btw = true;
               GW.playTone('ok');
-              state.feedback.btw = GW.feedbackHtml('ok', 'BTW-overzicht rubriek 5b correct', 'Totale voorbelasting ' + GW.formatEuro(v.totalVatAll) + ' vastgelegd.' + GW.nextBtnHtml('batch', 'Door naar 3. Betaalbatch'));
+              state.feedback.btw = GW.feedbackHtml('ok', 'BTW-overzicht 5b vastgelegd', 'Voorbelasting laag (' + GW.formatEuro(v.totalVat9) + '), algemeen (' + GW.formatEuro(v.totalVat21) + ') en totaal (' + GW.formatEuro(v.totalVatAll) + ') kloppen exact.' + GW.nextBtnHtml('batch', 'Door naar 3. Batch'));
             }
             render();
           });
@@ -1854,50 +1956,54 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         if (gl) gl.addEventListener('click', function () { state.showGlossary = !state.showGlossary; render(); });
         container.querySelectorAll('.g3-inspect-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            const vend = btn.getAttribute('data-vend');
-            state.inspectedVendor = (state.inspectedVendor === vend) ? null : vend;
+            const k = btn.getAttribute('data-vend');
+            state.inspectedVendor = (state.inspectedVendor === k) ? null : k;
             GW.playTone('click');
             render();
           });
         });
-        const pc = document.getElementById('g3-p-cat');
-        const pa = document.getElementById('g3-p-av');
-        const pf = document.getElementById('g3-p-fraud');
-        const pu = document.getElementById('g3-p-unap');
+        const map = [['g3-p-cat', 'payCatering'], ['g3-p-av', 'payAv'], ['g3-p-fraud', 'payFraud'], ['g3-p-unap', 'payUnapproved']];
+        map.forEach(function (m) {
+          const el = document.getElementById(m[0]);
+          if (el) el.addEventListener('change', function () { state[m[1]] = el.checked; render(); });
+        });
         const af = document.getElementById('g3-act-fraud');
         const au = document.getElementById('g3-act-unap');
-        if (pc) pc.addEventListener('change', function () { state.payCatering = pc.checked; render(); });
-        if (pa) pa.addEventListener('change', function () { state.payAv = pa.checked; render(); });
-        if (pf) pf.addEventListener('change', function () { state.payFraud = pf.checked; render(); });
-        if (pu) pu.addEventListener('change', function () { state.payUnapproved = pu.checked; render(); });
         if (af) af.addEventListener('change', function () { state.actionFraud = af.value; });
         if (au) au.addEventListener('change', function () { state.actionUnapproved = au.value; });
         const save = document.getElementById('g3-save-batch');
         if (save) {
           save.addEventListener('click', function () {
             state.attempts.batch++;
+            const v = state.v;
+            const rest = v.bankBalance - selectedBatchTotal();
             if (state.payFraud) {
               state.errors++;
               state.criticalTriggered++;
               state.batchBlocked = true;
               state.tasks.batch = false;
               GW.playTone('block');
-              state.feedback.batch = GW.feedbackHtml('block', 'Betaalbatch geblokkeerd: factuurfraude-risico (gewijzigd IBAN)', 'Gevolg: geld zou worden overgeboekt naar een ongeverifieerd rekeningnummer. <em>Hint: open de Dossier-inspector op de facturen, vergelijk factuur-IBAN met stamkaart en pas je selectie aan.</em>');
+              state.feedback.batch = GW.feedbackHtml('block', 'Betalingsvoorstel geblokkeerd: IBAN-afwijking (CEO-/factuurfrauderisico)', 'Gevolg: betaling naar een niet-geverifieerd rekeningnummer kan direct financieel verlies opleveren. <em>Hint: open de Dossier-inspector op de facturen, vergelijk factuur-IBAN met stamkaart en pas je selectie aan.</em>');
             } else if (state.payUnapproved) {
               state.errors++;
               state.criticalTriggered++;
               state.batchBlocked = true;
               state.tasks.batch = false;
               GW.playTone('block');
-              state.feedback.batch = GW.feedbackHtml('block', 'Betaalbatch geblokkeerd: ontbrekende fiattering (AO/IC)', 'Gevolg: functiescheiding geschonden door betaling zonder akkoord van budgethouder. <em>Hint: inspecteer de fiatteringsstatus in de Dossier-inspector en vink niet-gefiatteerde facturen uit.</em>');
+              state.feedback.batch = GW.feedbackHtml('block', 'Betalingsvoorstel geblokkeerd: ontbrekende fiattering budgethouder', 'Gevolg: uitbetalen zonder akkoord schendt de functiescheiding (AO/IC). <em>Hint: inspecteer de fiatteringsstatus in de Dossier-inspector en vink niet-gefiatteerde facturen uit.</em>');
             } else if (!state.payCatering || !state.payAv) {
               state.errors++;
               GW.playTone('warn');
-              state.feedback.batch = GW.feedbackHtml('warn', 'Betaalbatch onvolledig', 'Er zijn twee gecontroleerde, gefiatteerde facturen die veilig binnen de liquiditeitsbuffer betaald kunnen worden.');
+              state.feedback.batch = GW.feedbackHtml('warn', 'Goedgekeurde facturen nog niet compleet geselecteerd', 'Inspecteer alle vier de crediteuren en selecteer de twee facturen met kloppende stamkaart én fiattering.');
+            } else if (rest < v.minBuffer) {
+              state.errors++;
+              state.batchBlocked = true;
+              GW.playTone('block');
+              state.feedback.batch = GW.feedbackHtml('block', 'Liquiditeitsbuffer onderschreden', 'Restant zakt onder € 1.500,00. Pas de betaalselectie aan.');
             } else if (state.actionFraud !== 'callback' || state.actionUnapproved !== 'fiat') {
               state.errors++;
               GW.playTone('warn');
-              state.feedback.batch = GW.feedbackHtml('warn', 'Vervolgactie voor aangehouden facturen klopt nog niet', 'Gevolg: zonder de juiste opvolging blijven crediteuren onbehandeld. <em>Hint: kies per aangehouden factuur de actie die past bij de bevinding uit de Dossier-inspector.</em>');
+              state.feedback.batch = GW.feedbackHtml('warn', 'AO/IC-opvolgactie voor aangehouden facturen nog niet volledig', 'De twee veilige facturen kloppen, maar leg onderaan ook de juiste vervolgactie vast voor beide aangehouden facturen. <em>Hint: kies per aangehouden factuur de actie die past bij de bevinding uit de Dossier-inspector.</em>');
             } else {
               state.batchBlocked = false;
               state.tasks.batch = true;
@@ -1916,6 +2022,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         const save = document.getElementById('g3-save-adv');
         if (save) {
           save.addEventListener('click', function () {
+            state.attempts.advies++;
             const chosen = state.adviceOptions.find(function (o) { return o.id === state.adviceSelected; });
             if (!chosen) {
               GW.playTone('warn');
@@ -1923,11 +2030,14 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
             } else if (!chosen.correct) {
               state.errors++;
               GW.playTone('warn');
-              state.feedback.advies = GW.feedbackHtml('warn', 'Voorstel verzwakt interne controle', 'Functiescheiding, periodieke btw-juistheid en IBAN-verificatie mogen nooit worden versoepeld voor snelheid. <em>Hint: kies een preventieve maatregel vóór verwerking.</em>');
+              const h = state.attempts.advies === 1
+                ? 'Dit voorstel verzwakt juist de interne controle of verplaatst fouten naar achteraf. <em>Hint: kies een preventieve maatregel vóór verwerking.</em>'
+                : 'Zoek naar het voorstel dat zowel btw-/projectcodes als IBAN-wijzigingen vooraf borgt met behoud van functiescheiding.';
+              state.feedback.advies = GW.feedbackHtml('warn', 'Advies verzwakt de interne controle', h);
             } else {
               state.tasks.advies = true;
               GW.playTone('ok');
-              state.feedback.advies = GW.feedbackHtml('ok', 'Verbetervoorstel opgeleverd', 'Het management ontvangt een helder en uitvoerbaar AO/IC-voorstel voor toekomstige Klantdagen.');
+              state.feedback.advies = GW.feedbackHtml('ok', 'AO/IC-verbeteradvies ingediend', 'Het management ontvangt een helder, preventief voorstel voor de volgende Klantdag.');
             }
             render();
           });

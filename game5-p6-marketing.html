@@ -1172,7 +1172,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
 
   </script>
   <script>
-/* Game 5: P6 Marketing & Communication Specialist (25727, niv. 4) — Campagneredactie, KPI-analyse & Marktonderzoek (P6-K1-W1/W2/W3, KD p. 37-39) — Ronde 2 */
+/* Game 5: P6 Marketing & Communication Specialist (25727, niv. 4) — Uiting opmaken, Campagnevoorbeeld, KPI-grafiek & Onderzoek (P6-K1-W1/W2/W3, KD p. 37-39) — Ronde 3 */
 (function (global) {
   'use strict';
 
@@ -1180,13 +1180,19 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
     {
       id: 'V1',
       dossierCode: 'MKT-KDAG-2026-10',
+      partnerName: 'Nordic Office Co.',
       oldTarget: 'Particulieren (B2C)',
       oldDate: '12 mei 2026',
       oldOptIn: 'Niet gecontroleerd',
       correctTarget: 'MKB-relaties (B2B)',
       correctDate: '19 mei 2026',
       correctOptIn: 'Geverifieerd (opt-in)',
-      briefing: 'Klantdag-briefing voor externe partner Nordic Office Co.: doelgroep MKB-relaties (B2B), datum 19 mei 2026, realistische belofte (praktische demo’s, geen gegarandeerde winstclaim).',
+      briefing: 'Klantdag-briefing voor externe partner Nordic Office Co.: doelgroep MKB-relaties (B2B), datum 19 mei 2026, realistische belofte (praktische demo’s en netwerksessie, geen gegarandeerde winstclaim).',
+      angleOpts: [
+        { id: 'angle_ok', label: 'Praktische werkplekdemo’s en persoonlijk B2B-advies op maat tijdens de Klantdag.', shortPreview: 'Praktische demo’s & B2B-advies', correct: true },
+        { id: 'angle_hype', label: 'Verdubbel gegarandeerd uw kwartaalomzet zonder enige investering of voorbereiding.', shortPreview: 'Gegarandeerde omzetverdubbeling!', wrong: true },
+        { id: 'angle_vague', label: 'Algemene interne kantoormededeling over diverse projecten in Hilversum.', shortPreview: 'Algemene kantoormededeling', wrong: true }
+      ],
       enEmail: {
         sender: 'marketing@partner.example',
         subject: 'Klantdag landing page headline & promotional claim',
@@ -1215,13 +1221,19 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
     {
       id: 'V2',
       dossierCode: 'MKT-KDAG-2026-22',
+      partnerName: 'VechtCloud',
       oldTarget: 'Scholieren',
       oldDate: '4 juni 2026',
       oldOptIn: 'Niet gecontroleerd',
       correctTarget: 'Zakelijke beslissers (B2B)',
       correctDate: '11 juni 2026',
       correctOptIn: 'Geverifieerd (opt-in)',
-      briefing: 'Klantdag-briefing voor externe partner VechtCloud: doelgroep Zakelijke beslissers (B2B), datum 11 juni 2026, feitelijke uitnodiging met afmeldlink.',
+      briefing: 'Klantdag-briefing voor externe partner VechtCloud: doelgroep Zakelijke beslissers (B2B), datum 11 juni 2026, feitelijke uitnodiging over veilige cloudmigratie met afmeldlink.',
+      angleOpts: [
+        { id: 'angle_ok', label: 'Feitelijke sessies over veilige cloudmigratie en direct sparren met specialisten.', shortPreview: 'Sessie veilige cloudmigratie', correct: true },
+        { id: 'angle_hype', label: 'Nul risico en direct dubbele omzet zodra u deze week overstapt op ons pakket.', shortPreview: 'Nul risico & dubbele omzet!', wrong: true },
+        { id: 'angle_vague', label: 'Korte samenvatting van interne IT-notulen zonder aanmeldmogelijkheid.', shortPreview: 'Interne IT-samenvatting', wrong: true }
+      ],
       enEmail: {
         sender: 'brand@partner.example',
         subject: 'Quick launch for Klantdag newsletter campaign',
@@ -1249,13 +1261,19 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
     {
       id: 'V3',
       dossierCode: 'MKT-KDAG-2026-35',
+      partnerName: 'Hilversum Hub',
       oldTarget: 'Algemene consumenten',
       oldDate: '20 oktober 2026',
       oldOptIn: 'Niet gecontroleerd',
       correctTarget: 'Startende ondernemers (B2B)',
       correctDate: '27 oktober 2026',
       correctOptIn: 'Geverifieerd (opt-in)',
-      briefing: 'Klantdag-briefing voor externe partner Hilversum Hub: doelgroep Startende ondernemers (B2B), datum 27 oktober 2026, professionele toon en geverifieerde verzendlijst.',
+      briefing: 'Klantdag-briefing voor externe partner Hilversum Hub: doelgroep Startende ondernemers (B2B), datum 27 oktober 2026, praktijkworkshops ondernemersstart en geverifieerde verzendlijst.',
+      angleOpts: [
+        { id: 'angle_ok', label: 'Praktijkworkshops voor startende ondernemers over klantwerving en financiële basis.', shortPreview: 'Workshops startende ondernemers', correct: true },
+        { id: 'angle_hype', label: 'Gegarandeerd succesvol ondernemen zonder enig risico met onze onverslaanbare methode.', shortPreview: 'Onverslaanbaar succes gegarandeerd!', wrong: true },
+        { id: 'angle_vague', label: 'Algemene aankondiging van een bijeenkomst ergens in het najaar.', shortPreview: 'Algemene najaarsbijeenkomst', wrong: true }
+      ],
       enEmail: {
         sender: 'events@partner.example',
         subject: 'Survey wording & external sign-off for Klantdag',
@@ -1313,23 +1331,30 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         errors: 0,
         criticalTriggered: 0,
         attempts: { dossier: 0, redactie: 0, compliance: 0, kpi: 0, onderzoek: 0 },
-        // Editable Klantdossier (neutraal tot ontdekt)
         dossierTarget: v.oldTarget,
         dossierDate: v.oldDate,
         dossierOptIn: v.oldOptIn,
         dossierRepaired: false,
         dossierConflictNoticed: false,
-        // Copy editing
+        // Uiting opmaken op basis van klantinformatie
         copyHeadline: '100% gegarandeerde winst op onze Klantdag!',
         copyDate: v.oldDate,
         copyTone: 'sales_hype',
+        copyAngle: '',
+        copyCta: 'cta_hype',
+        copyTheme: 'theme_flash',
+        angleOptions: GW.shuffle(v.angleOpts),
+        ctaOptions: GW.shuffle([
+          { id: 'cta_ok', label: 'Bekijk programma & meld aan', correct: true },
+          { id: 'cta_hype', label: 'Claim nu 100% winstgarantie!', bad: true },
+          { id: 'cta_weak', label: 'Klik hier', wrong: true }
+        ]),
         writerFeedbackChoice: '',
         writerFeedbackOptions: GW.shuffle([
           { id: 'fb_ok', label: 'Benoem concreet de claim en datum en geef een feitelijk alternatief mee.', correct: true },
           { id: 'fb_silent', label: 'Pas het hele concept stilzwijgend zelf aan en publiceer direct zonder de schrijver te informeren.', wrong: true },
           { id: 'fb_harsh', label: 'Stuur het concept terug met de melding dat het onbruikbaar is zonder verbeterpunten te noemen.', wrong: true }
         ]),
-        // Mailing list & Bronkaart-inspector
         segOptInClients: false,
         segNewsletter: false,
         segColdPurchased: false,
@@ -1337,11 +1362,9 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         inspectedSeg: null,
         approvalRoute: '',
         complianceBlocked: false,
-        // KPI inputs
         ctrIn: '',
         convIn: '',
         cpaIn: '',
-        // Market research (gevarieerde optielengtes: feedback=kortst, enquête=midden, steekproef=langst)
         surveyChoice: '',
         sampleChoice: '',
         surveyOptions: GW.shuffle([
@@ -1354,20 +1377,8 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           { id: 's_overclaim', label: 'Uit 4 reacties (75% positief) blijkt dat de hele doelgroep tevreden is.', wrong: true },
           { id: 's_filter', label: 'Laat de 1 kritische reactie buiten de grafiek voor een zuiverder totaalbeeld.', wrong: true }
         ]),
-        tasks: {
-          dossier: false,
-          redactie: false,
-          compliance: false,
-          kpi: false,
-          onderzoek: false
-        },
-        feedback: {
-          dossier: null,
-          redactie: null,
-          compliance: null,
-          kpi: null,
-          onderzoek: null
-        },
+        tasks: { dossier: false, redactie: false, compliance: false, kpi: false, onderzoek: false },
+        feedback: { dossier: null, redactie: null, compliance: null, kpi: null, onderzoek: null },
         completedSaved: false
       };
     }
@@ -1376,89 +1387,136 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       return Object.values(state.tasks).filter(Boolean).length;
     }
 
+    // Berekent live het zichtbare effect van de opmaak- en doelgroepkeuzes voor de resultaatgrafiek!
+    function computeLiveEffect() {
+      const v = state.v;
+      const hl = validateHeadline(state.copyHeadline);
+      let match = 20;
+      let trust = 20;
+      if (state.dossierTarget === v.correctTarget) match += 30;
+      if (state.copyDate.trim().toLowerCase() === v.correctDate.toLowerCase()) match += 15;
+      if (state.copyAngle === 'angle_ok') { match += 20; trust += 20; }
+      else if (state.copyAngle === 'angle_hype') { trust -= 10; }
+      if (hl.ok) { trust += 25; match += 15; }
+      else if (hl.block) { trust -= 15; }
+      if (state.copyTone === 'b2b') trust += 15;
+      if (state.copyCta === 'cta_ok') trust += 10;
+      else if (state.copyCta === 'cta_hype') trust -= 10;
+      if (state.copyTheme === 'theme_b2b') trust += 10;
+      if (state.segColdPurchased || state.segUnsubscribed) trust = Math.min(trust, 15);
+      return {
+        match: Math.max(8, Math.min(100, match)),
+        trust: Math.max(8, Math.min(100, trust))
+      };
+    }
+
     function buildSvg() {
       const v = state.v;
+      const eff = computeLiveEffect();
       const ctrVal = Math.max(0, Math.min(40, GW.numParse(state.ctrIn) || 0));
       const convVal = Math.max(0, Math.min(50, GW.numParse(state.convIn) || 0));
       const hlCheck = validateHeadline(state.copyHeadline);
-      const previewStroke = state.tasks.redactie ? '#15803D' : (hlCheck.block ? '#9A3412' : '#1D4ED8');
+      const isFlash = state.copyTheme === 'theme_flash';
+      const isPlain = state.copyTheme === 'theme_plain';
+      const claimWarn = hlCheck.block || state.copyCta === 'cta_hype' || state.copyAngle === 'angle_hype';
+      const previewStroke = state.tasks.redactie ? '#15803D' : (claimWarn ? '#9A3412' : '#1D4ED8');
+      const heroBg = claimWarn ? '#FFF7ED' : (isFlash ? '#FEF3C7' : (isPlain ? '#F1F5F9' : 'url(#g5Hero)'));
+      const heroStroke = claimWarn ? '#9A3412' : (isFlash ? '#F59E0B' : (isPlain ? '#CBD5E1' : '#BFDBFE'));
+      const ctaObj = state.ctaOptions.find(function (c) { return c.id === state.copyCta; });
+      const ctaText = ctaObj ? (ctaObj.label.length > 30 ? ctaObj.label.slice(0, 29) + '…' : ctaObj.label) : 'Aanmelden';
+      const ctaFill = state.copyCta === 'cta_hype' ? '#B45309' : (isPlain ? '#64748B' : '#E4002B');
+      const angleObj = state.angleOptions.find(function (a) { return a.id === state.copyAngle; });
+      const anglePreview = angleObj ? angleObj.shortPreview : 'Kies kernboodschap uit briefing';
+
       const dossierStroke = state.dossierRepaired ? '#15803D' : (state.dossierConflictNoticed ? '#B45309' : '#64748B');
       const dossierFill = state.dossierRepaired ? '#86EFAC' : (state.dossierConflictNoticed ? '#FDE68A' : '#E2E8F0');
       const dossierLbl = state.dossierRepaired ? '✓ Hersteld' : (state.dossierConflictNoticed ? '⚠ Bronfout' : 'Open dossier');
 
       return (
-        '<svg viewBox="0 0 560 282" role="img" aria-label="Geïllustreerde CMS en KPI-studio GooiWerk">' +
+        '<svg viewBox="0 0 560 290" role="img" aria-label="Campagnevoorbeeld en live resultaatgrafiek GooiWerk Marketing Studio">' +
           '<defs>' +
             '<linearGradient id="g5Bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="100%" stop-color="#E2E8F0"/></linearGradient>' +
             '<linearGradient id="g5Hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EFF6FF"/><stop offset="100%" stop-color="#DBEAFE"/></linearGradient>' +
           '</defs>' +
-          '<rect x="0" y="0" width="560" height="282" rx="10" fill="url(#g5Bg)"/>' +
+          '<rect x="0" y="0" width="560" height="290" rx="10" fill="url(#g5Bg)"/>' +
 
-          /* Links: Browser-mockup CMS landingspagina */
-          '<g class="svg-clickable" data-tab="redactie" tabindex="0" role="button" aria-label="Open taak 1: Campagnetekst redigeren">' +
-            '<rect x="12" y="12" width="276" height="190" rx="8" fill="#FFFFFF" stroke="' + previewStroke + '" stroke-width="' + (state.tab === 'redactie' ? '2.4' : '1.6') + '"/>' +
-            '<rect x="12" y="12" width="276" height="26" rx="8" fill="#36404D"/>' +
-            '<circle cx="26" cy="25" r="3.5" fill="#F87171"/>' +
-            '<circle cx="38" cy="25" r="3.5" fill="#FBBF24"/>' +
-            '<circle cx="50" cy="25" r="3.5" fill="#4ADE80"/>' +
-            '<rect x="64" y="18" width="212" height="14" rx="4" fill="#1E293B"/>' +
-            '<text x="72" y="28" font-size="8.5" fill="#CBD5E1">gooiwerk.example/klantdag</text>' +
+          /* Links: Live Campagnevoorbeeld (CMS Browser-mockup) */
+          '<g class="svg-clickable" data-tab="redactie" tabindex="0" role="button" aria-label="Open taak 1: Uiting opmaken en redigeren">' +
+            '<rect x="12" y="10" width="276" height="202" rx="8" fill="#FFFFFF" stroke="' + previewStroke + '" stroke-width="' + (state.tab === 'redactie' ? '2.4' : '1.6') + '"/>' +
+            '<rect x="12" y="10" width="276" height="24" rx="8" fill="#36404D"/>' +
+            '<circle cx="25" cy="22" r="3.2" fill="#F87171"/>' +
+            '<circle cx="36" cy="22" r="3.2" fill="#FBBF24"/>' +
+            '<circle cx="47" cy="22" r="3.2" fill="#4ADE80"/>' +
+            '<rect x="60" y="15" width="218" height="14" rx="4" fill="#1E293B"/>' +
+            '<text x="68" y="25" font-size="8.2" fill="#CBD5E1">gooiwerk.example/klantdag · ' + GW.esc(v.partnerName) + '</text>' +
 
-            '<rect x="22" y="46" width="256" height="72" rx="6" fill="' + (hlCheck.block ? '#FFF7ED' : 'url(#g5Hero)') + '" stroke="' + (hlCheck.block ? '#9A3412' : '#BFDBFE') + '"/>' +
-            '<text x="32" y="62" font-size="8.8" font-weight="800" fill="' + (hlCheck.block ? '#9A3412' : (hlCheck.ok ? '#15803D' : '#1E3A8A')) + '">' + (hlCheck.block ? '⛔ RISICOVOLLE GARANTIECLAIM' : (hlCheck.ok ? '✓ FEITELIJKE B2B-KOPTEKST' : 'CONCEPT KOPTEKST')) + '</text>' +
-            '<text x="32" y="79" font-size="10.2" font-weight="700" fill="#36404D">' + GW.esc(state.copyHeadline.slice(0, 34)) + (state.copyHeadline.length > 34 ? '…' : '') + '</text>' +
-            '<text x="32" y="96" font-size="9.5" fill="#475569">Datum: <tspan font-weight="700" fill="#36404D">' + GW.esc(state.copyDate) + '</tspan></text>' +
-            '<rect x="192" y="92" width="76" height="18" rx="4" fill="#E4002B"/>' +
-            '<text x="230" y="104" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">Aanmelden</text>' +
+            '<rect x="22" y="42" width="256" height="96" rx="6" fill="' + heroBg + '" stroke="' + heroStroke + '"/>' +
+            '<text x="32" y="57" font-size="8.2" font-weight="800" fill="' + (claimWarn ? '#9A3412' : (hlCheck.ok && state.copyTheme === 'theme_b2b' ? '#15803D' : '#1E3A8A')) + '">' + (claimWarn ? '⛔ RISICOVOLLE CLAIM / HYPE' : (hlCheck.ok && state.copyTheme === 'theme_b2b' ? '✓ GOOIWERK B2B-UITING' : 'CAMPAGNEVOORBEELD (CONCEPT)')) + '</text>' +
+            '<text x="32" y="73" font-size="9.8" font-weight="700" fill="#36404D">' + GW.esc(state.copyHeadline.slice(0, 34)) + (state.copyHeadline.length > 34 ? '…' : '') + '</text>' +
+            '<text x="32" y="88" font-size="8.5" fill="#475569">' + GW.esc(anglePreview) + '</text>' +
+            '<text x="32" y="103" font-size="8.6" fill="#475569">Datum: <tspan font-weight="700" fill="#36404D">' + GW.esc(state.copyDate) + '</tspan></text>' +
+            '<rect x="32" y="111" width="192" height="19" rx="4" fill="' + ctaFill + '" style="transition:fill 0.25s ease;"/>' +
+            '<text x="128" y="123.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">' + GW.esc(ctaText) + '</text>' +
 
-            '<text x="24" y="138" font-size="9.5" fill="#475569">Doelgroep: <tspan font-weight="700" fill="#36404D">' + GW.esc(state.dossierTarget) + '</tspan></text>' +
-            '<line x1="22" y1="150" x2="278" y2="150" stroke="#E2E8F0"/>' +
-            '<text x="24" y="167" font-size="8.8" fill="#64748B">Toon: ' + (state.copyTone === 'b2b' ? '✓ Zakelijk B2B' : 'Concept') + ' · Afmeldlink aanwezig</text>' +
-            '<text x="24" y="186" font-size="8.8" font-weight="700" fill="#1D4ED8">Klik browser: tekst live redigeren</text>' +
+            '<text x="24" y="156" font-size="9" fill="#475569">Doelgroep: <tspan font-weight="700" fill="#36404D">' + GW.esc(state.dossierTarget) + '</tspan></text>' +
+            '<line x1="22" y1="166" x2="278" y2="166" stroke="#E2E8F0"/>' +
+            '<text x="24" y="181" font-size="8.4" fill="#64748B">Stijl: ' + (state.copyTheme === 'theme_b2b' ? '✓ Zakelijk B2B' : (isFlash ? '⚠ Actieknaller' : '⚠ Kaal blok')) + ' · Afmeldlink ✓</text>' +
+            '<text x="24" y="198" font-size="8.4" font-weight="700" fill="#1D4ED8">Elke opmaakkeuze werkt live door →</text>' +
           '</g>' +
 
           /* Linksonder: Dossier + Opt-in */
           '<g class="svg-clickable" data-tab="dossier" tabindex="0" role="button" aria-label="Open Oorspronkelijk Klantdossier">' +
-            '<rect x="12" y="210" width="134" height="60" rx="8" fill="#FFFFFF" stroke="' + dossierStroke + '" stroke-width="' + (state.tab === 'dossier' ? '2.4' : '1.5') + '"/>' +
-            '<path d="M22 222 L42 222 L47 227 L64 227 L64 239 L22 239 Z" fill="' + dossierFill + '" stroke="' + dossierStroke + '"/>' +
-            '<text x="22" y="253" font-size="9.5" font-weight="700" fill="#36404D">Klantdossier</text>' +
-            '<text x="22" y="264" font-size="8.5" fill="' + dossierStroke + '">' + dossierLbl + '</text>' +
+            '<rect x="12" y="220" width="134" height="60" rx="8" fill="#FFFFFF" stroke="' + dossierStroke + '" stroke-width="' + (state.tab === 'dossier' ? '2.4' : '1.5') + '"/>' +
+            '<path d="M22 232 L42 232 L47 237 L64 237 L64 249 L22 249 Z" fill="' + dossierFill + '" stroke="' + dossierStroke + '"/>' +
+            '<text x="22" y="263" font-size="9.5" font-weight="700" fill="#36404D">Klantdossier</text>' +
+            '<text x="22" y="274" font-size="8.5" fill="' + dossierStroke + '">' + dossierLbl + '</text>' +
           '</g>' +
 
           '<g class="svg-clickable" data-tab="compliance" tabindex="0" role="button" aria-label="Open taak 2: Opt-in en afstemmingsroute">' +
-            '<rect x="154" y="210" width="134" height="60" rx="8" fill="#FFFFFF" stroke="' + (state.complianceBlocked ? '#9A3412' : (state.tasks.compliance ? '#15803D' : '#94A3B8')) + '" stroke-width="' + (state.tab === 'compliance' ? '2.4' : '1.5') + '"/>' +
-            '<text x="164" y="230" font-size="9.5" font-weight="700" fill="#36404D">2. Opt-in &amp; Route</text>' +
-            '<text x="164" y="247" font-size="8.8" font-weight="700" fill="' + (state.complianceBlocked ? '#9A3412' : (state.tasks.compliance ? '#15803D' : '#5A6675')) + '">' + (state.complianceBlocked ? '⛔ Blokkade!' : (state.tasks.compliance ? '✓ Intern + opt-in' : 'Inspecteer lijst')) + '</text>' +
-            '<text x="164" y="262" font-size="8.2" fill="#64748B">Klik: bronkaarten</text>' +
+            '<rect x="154" y="220" width="134" height="60" rx="8" fill="#FFFFFF" stroke="' + (state.complianceBlocked ? '#9A3412' : (state.tasks.compliance ? '#15803D' : '#94A3B8')) + '" stroke-width="' + (state.tab === 'compliance' ? '2.4' : '1.5') + '"/>' +
+            '<text x="164" y="240" font-size="9.5" font-weight="700" fill="#36404D">2. Opt-in &amp; Route</text>' +
+            '<text x="164" y="257" font-size="8.8" font-weight="700" fill="' + (state.complianceBlocked ? '#9A3412' : (state.tasks.compliance ? '#15803D' : '#5A6675')) + '">' + (state.complianceBlocked ? '⛔ Blokkade!' : (state.tasks.compliance ? '✓ Intern + opt-in' : 'Inspecteer lijst')) + '</text>' +
+            '<text x="164" y="272" font-size="8.2" fill="#64748B">Klik: bronkaarten</text>' +
           '</g>' +
 
-          /* Rechtsboven: KPI Analytics Grafiek */
+          /* Rechtsboven: Live Resultaatgrafiek (Effect van opmaak + KPI-cijfers) */
           '<g class="svg-clickable" data-tab="kpi" tabindex="0" role="button" aria-label="Open taak 3: KPI-berekening">' +
-            '<rect x="298" y="12" width="250" height="190" rx="8" fill="#FFFFFF" stroke="' + (state.tasks.kpi ? '#15803D' : '#CBD5E1') + '" stroke-width="' + (state.tab === 'kpi' ? '2.4' : '1.5') + '"/>' +
-            '<rect x="298" y="12" width="250" height="24" rx="8" fill="#475569"/>' +
-            '<text x="310" y="28" font-size="10" font-weight="700" fill="#FFFFFF">3. KPI-ANALYSE (LIVE GRAFIEK)</text>' +
-            '<text x="310" y="52" font-size="9.2" fill="#5A6675">Bezoekers: ' + v.visitors + ' · Klikken: ' + v.clicks + ' · Aanm.: ' + v.signups + '</text>' +
-            '<line x1="364" y1="68" x2="364" y2="152" stroke="#E2E8F0" stroke-dasharray="3 2"/>' +
-            '<line x1="420" y1="68" x2="420" y2="152" stroke="#E2E8F0" stroke-dasharray="3 2"/>' +
-            '<line x1="476" y1="68" x2="476" y2="152" stroke="#E2E8F0" stroke-dasharray="3 2"/>' +
-            '<text x="310" y="79" font-size="9.8" font-weight="700" fill="#36404D">CTR: ' + (state.ctrIn ? GW.esc(state.ctrIn) + '%' : '—') + '</text>' +
-            '<rect x="310" y="85" width="224" height="18" rx="4" fill="#E2E8F0"/>' +
-            '<rect x="310" y="85" width="' + Math.round((ctrVal / 40) * 224) + '" height="18" rx="4" fill="#1D4ED8" style="transition:width 0.25s ease;"/>' +
-            '<text x="310" y="123" font-size="9.8" font-weight="700" fill="#36404D">Conversie: ' + (state.convIn ? GW.esc(state.convIn) + '%' : '—') + '</text>' +
-            '<rect x="310" y="129" width="224" height="18" rx="4" fill="#E2E8F0"/>' +
-            '<rect x="310" y="129" width="' + Math.round((convVal / 50) * 224) + '" height="18" rx="4" fill="#0F766E" style="transition:width 0.25s ease;"/>' +
-            '<rect x="310" y="160" width="224" height="30" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>' +
-            '<text x="320" y="179" font-size="9.8" font-weight="700" fill="#36404D">Kosten/aanmelding: ' + (state.cpaIn ? '€ ' + GW.esc(state.cpaIn) : '—') + '</text>' +
-            '<text x="524" y="179" text-anchor="end" font-size="8.8" fill="#1D4ED8">' + (state.tasks.kpi ? '✓ Klopt' : 'Bereken') + '</text>' +
+            '<rect x="298" y="10" width="250" height="202" rx="8" fill="#FFFFFF" stroke="' + (state.tasks.kpi ? '#15803D' : '#CBD5E1') + '" stroke-width="' + (state.tab === 'kpi' ? '2.4' : '1.5') + '"/>' +
+            '<rect x="298" y="10" width="250" height="22" rx="8" fill="#475569"/>' +
+            '<text x="308" y="24.5" font-size="9.2" font-weight="700" fill="#FFFFFF">RESULTAATGRAFIEK (EFFECT &amp; KPI’S)</text>' +
+
+            /* Live effectbalken vanuit opmaakkeuzes */
+            '<text x="310" y="47" font-size="8.6" font-weight="700" fill="#36404D">Doelgroepmatch (live): ' + eff.match + '%</text>' +
+            '<rect x="310" y="52" width="224" height="12" rx="3" fill="#E2E8F0"/>' +
+            '<rect x="310" y="52" width="' + Math.round((eff.match / 100) * 224) + '" height="12" rx="3" fill="' + (eff.match >= 85 ? '#15803D' : '#1D4ED8') + '" style="transition:width 0.25s ease;"/>' +
+
+            '<text x="310" y="79" font-size="8.6" font-weight="700" fill="#36404D">B2B-vertrouwen (live): ' + eff.trust + '%</text>' +
+            '<rect x="310" y="84" width="224" height="12" rx="3" fill="#E2E8F0"/>' +
+            '<rect x="310" y="84" width="' + Math.round((eff.trust / 100) * 224) + '" height="12" rx="3" fill="' + (eff.trust >= 85 ? '#15803D' : (eff.trust < 40 ? '#9A3412' : '#B45309')) + '" style="transition:width 0.25s ease;"/>' +
+
+            '<line x1="310" y1="104" x2="534" y2="104" stroke="#E2E8F0"/>' +
+
+            /* Werkelijke berekende campagne-KPI’s */
+            '<text x="310" y="118" font-size="8.5" font-weight="700" fill="#36404D">CTR: ' + (state.ctrIn ? GW.esc(state.ctrIn) + '%' : '—') + '  (' + v.clicks + '/' + v.visitors + ')</text>' +
+            '<rect x="310" y="123" width="224" height="13" rx="3" fill="#E2E8F0"/>' +
+            '<rect x="310" y="123" width="' + Math.round((ctrVal / 40) * 224) + '" height="13" rx="3" fill="#1D4ED8" style="transition:width 0.25s ease;"/>' +
+
+            '<text x="310" y="150" font-size="8.5" font-weight="700" fill="#36404D">Conversie: ' + (state.convIn ? GW.esc(state.convIn) + '%' : '—') + '  (' + v.signups + '/' + v.clicks + ')</text>' +
+            '<rect x="310" y="155" width="224" height="13" rx="3" fill="#E2E8F0"/>' +
+            '<rect x="310" y="155" width="' + Math.round((convVal / 50) * 224) + '" height="13" rx="3" fill="#0F766E" style="transition:width 0.25s ease;"/>' +
+
+            '<rect x="310" y="176" width="224" height="26" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>' +
+            '<text x="320" y="192.5" font-size="9" font-weight="700" fill="#36404D">Kosten/aanmelding: ' + (state.cpaIn ? '€ ' + GW.esc(state.cpaIn) : '—') + '</text>' +
+            '<text x="524" y="192.5" text-anchor="end" font-size="8.4" fill="#1D4ED8">' + (state.tasks.kpi ? '✓ Klopt' : 'Bereken') + '</text>' +
           '</g>' +
 
           /* Rechtsonder: Marktonderzoek */
           '<g class="svg-clickable" data-tab="onderzoek" tabindex="0" role="button" aria-label="Open taak 4: Marktonderzoek en steekproef">' +
-            '<rect x="298" y="210" width="250" height="60" rx="8" fill="#FFFFFF" stroke="' + (state.tasks.onderzoek ? '#15803D' : '#94A3B8') + '" stroke-width="' + (state.tab === 'onderzoek' ? '2.4' : '1.5') + '"/>' +
-            '<circle cx="322" cy="240" r="13" fill="' + (state.tasks.onderzoek ? '#DCFCE7' : '#EFF6FF') + '" stroke="' + (state.tasks.onderzoek ? '#15803D' : '#1D4ED8') + '" stroke-width="1.6"/>' +
-            '<line x1="331" y1="249" x2="339" y2="257" stroke="' + (state.tasks.onderzoek ? '#15803D' : '#1D4ED8') + '" stroke-width="2.5" stroke-linecap="round"/>' +
-            '<text x="348" y="233" font-size="10" font-weight="700" fill="#36404D">4. Marktonderzoek (W3)</text>' +
-            '<text x="348" y="249" font-size="9" font-weight="700" fill="' + (state.tasks.onderzoek ? '#15803D' : '#5A6675') + '">' + (state.tasks.onderzoek ? '✓ Enquête &amp; steekproef valide' : 'Klik: vraag &amp; steekproef toetsen') + '</text>' +
+            '<rect x="298" y="220" width="250" height="60" rx="8" fill="#FFFFFF" stroke="' + (state.tasks.onderzoek ? '#15803D' : '#94A3B8') + '" stroke-width="' + (state.tab === 'onderzoek' ? '2.4' : '1.5') + '"/>' +
+            '<circle cx="322" cy="250" r="13" fill="' + (state.tasks.onderzoek ? '#DCFCE7' : '#EFF6FF') + '" stroke="' + (state.tasks.onderzoek ? '#15803D' : '#1D4ED8') + '" stroke-width="1.6"/>' +
+            '<line x1="331" y1="259" x2="339" y2="267" stroke="' + (state.tasks.onderzoek ? '#15803D' : '#1D4ED8') + '" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<text x="348" y="243" font-size="10" font-weight="700" fill="#36404D">4. Marktonderzoek (W3)</text>' +
+            '<text x="348" y="259" font-size="9" font-weight="700" fill="' + (state.tasks.onderzoek ? '#15803D' : '#5A6675') + '">' + (state.tasks.onderzoek ? '✓ Enquête &amp; steekproef valide' : 'Klik: vraag &amp; steekproef toetsen') + '</text>' +
           '</g>' +
         '</svg>'
       );
@@ -1517,16 +1575,16 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       if (state.tab === 'redactie') {
         const em = v.enEmail;
         return (
-          '<h2 class="card-title">1. Partnermail &amp; campagnetekst redigeren <span class="pill pill-info">P6-K1-W2</span></h2>' +
+          '<h2 class="card-title">1. Campagne-uiting opmaken &amp; redigeren <span class="pill pill-info">P6-K1-W2</span></h2>' +
           '<div class="email-card">' +
             '<div class="email-meta"><strong>Engelse mail externe partner</strong> · Van: ' + GW.esc(em.sender) + ' · ' + GW.esc(em.subject) + '</div>' +
             '<p style="margin:0;">' + GW.esc(em.body) + '</p>' +
           '</div>' +
-          '<div class="action-row" style="margin-top:0;margin-bottom:10px;">' +
+          '<div class="action-row" style="margin-top:0;margin-bottom:8px;">' +
             '<button type="button" class="btn btn-secondary btn-sm" id="g5-toggle-gloss">' + (state.showGlossary ? 'Verberg taalhulp (EN → NL)' : 'Toon taalhulp (EN → NL)') + '</button>' +
             (state.dossierRepaired
               ? '<span class="pill pill-ok">✓ Klantdossier bijgewerkt</span>'
-              : '<button type="button" class="btn btn-secondary btn-sm" data-tab="dossier">Bekijk Klantdossier</button>') +
+              : '<button type="button" class="btn btn-secondary btn-sm" data-tab="dossier">Bekijk Klantdossier &amp; Briefing</button>') +
           '</div>' +
           (state.showGlossary
             ? '<div class="helper-panel"><h4>Taalhulp (EN → NL)</h4><div class="glossary-grid">' +
@@ -1534,13 +1592,36 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               '</div></div>'
             : '') +
           '<div class="doc-box">' +
-            '<div class="doc-header"><span>Bewerkbare landingspagina-tekst (collega-concept)</span><span>Huisstijl &amp; feiten</span></div>' +
+            '<div class="doc-header"><span>Uiting opmaken op basis van klantinformatie</span><span>Direct zichtbaar in preview &amp; grafiek</span></div>' +
             '<div style="font-size:13px;margin-bottom:8px;color:' + (state.dossierRepaired ? '#15803D' : '#5A6675') + ';">' + (state.dossierRepaired ? '✓ Overgenomen uit hersteld Klantdossier: ' : 'Gekoppeld Klantdossier: ') + '<strong>' + GW.esc(state.dossierTarget) + ' · ' + GW.esc(state.dossierDate) + ' · ' + GW.esc(state.dossierOptIn) + '</strong>.</div>' +
-            '<div class="field" style="margin-bottom:10px;">' +
-              '<label for="g5-head">Koptekst (maak feitelijk, relevant voor Klantdag B2B en zonder garantieclaim):</label>' +
+            '<div class="field" style="margin-bottom:8px;">' +
+              '<label for="g5-head">Koptekst (feitelijk, relevant voor Klantdag B2B, zonder garantieclaim):</label>' +
               '<input id="g5-head" type="text" value="' + GW.esc(state.copyHeadline) + '">' +
             '</div>' +
+            '<div class="field" style="margin-bottom:8px;">' +
+              '<label for="g5-angle">Kernboodschap op basis van klantbriefing:</label>' +
+              '<select id="g5-angle">' +
+                '<option value="">-- Kies kernboodschap uit briefing --</option>' +
+                state.angleOptions.map(function (o) {
+                  return '<option value="' + o.id + '" ' + (state.copyAngle === o.id ? 'selected' : '') + '>' + GW.esc(o.label) + '</option>';
+                }).join('') +
+              '</select>' +
+            '</div>' +
             '<div class="field-grid">' +
+              '<div class="field"><label for="g5-cta">Knoptekst (Call-to-Action)</label>' +
+                '<select id="g5-cta">' +
+                  state.ctaOptions.map(function (c) {
+                    return '<option value="' + c.id + '" ' + (state.copyCta === c.id ? 'selected' : '') + '>' + GW.esc(c.label) + '</option>';
+                  }).join('') +
+                '</select>' +
+              '</div>' +
+              '<div class="field"><label for="g5-theme">Visuele opmaak / huisstijl</label>' +
+                '<select id="g5-theme">' +
+                  '<option value="theme_flash" ' + (state.copyTheme === 'theme_flash' ? 'selected' : '') + '>Actieknaller (fel oranje &amp; uitroeptekens)</option>' +
+                  '<option value="theme_b2b" ' + (state.copyTheme === 'theme_b2b' ? 'selected' : '') + '>GooiWerk Zakelijk (heldere B2B-structuur)</option>' +
+                  '<option value="theme_plain" ' + (state.copyTheme === 'theme_plain' ? 'selected' : '') + '>Kaal tekstblok zonder visuele hiërarchie</option>' +
+                '</select>' +
+              '</div>' +
               '<div class="field"><label for="g5-date">Eventdatum op landingspagina</label><input id="g5-date" type="text" value="' + GW.esc(state.copyDate) + '"></div>' +
               '<div class="field"><label for="g5-tone">Toon &amp; aanspreekvorm</label>' +
                 '<select id="g5-tone">' +
@@ -1550,7 +1631,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
                 '</select>' +
               '</div>' +
             '</div>' +
-            '<div class="field" style="margin-top:10px;">' +
+            '<div class="field" style="margin-top:8px;">' +
               '<label for="g5-fb-select">Terugkoppeling aan de schrijver (collega):</label>' +
               '<select id="g5-fb-select">' +
                 '<option value="">-- Kies aanpak terugkoppeling --</option>' +
@@ -1561,7 +1642,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
             '</div>' +
           '</div>' +
           '<div class="action-row">' +
-            '<button type="button" class="btn btn-primary" id="g5-save-copy">Geredigeerde tekst opslaan</button>' +
+            '<button type="button" class="btn btn-primary" id="g5-save-copy">Opgemaakte uiting opslaan</button>' +
           '</div>' +
           (state.feedback.redactie || '')
         );
@@ -1664,9 +1745,9 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       const helpBox = state.showHelp
         ? '<div class="helper-panel"><h4>Kantoorkader GooiWerk — P6 Marketing &amp; Communicatie (fictieve oefenregels)</h4>' +
           '<ul style="margin:4px 0 0 18px;padding:0;">' +
-            '<li><strong>Redactie &amp; claims:</strong> Schrijf feitelijk en relevant voor de B2B-doelgroep, zonder misleidende garanties (“100% gegarandeerd”) of schreeuwerige stijl, en geef concrete opbouwende feedback aan de schrijver.</li>' +
-            '<li><strong>Opt-in &amp; externe opdrachtgever:</strong> Inspecteer bronkaarten en mail uitsluitend segmenten met aantoonbare opt-in (nooit gekochte lijsten of ongeschoonde archieven). Stem bij een externe klant altijd eerst intern af vóór verzending (KD p. 36).</li>' +
-            '<li><strong>Onderzoek:</strong> Stel neutrale, enkelvoudige vragen (geen sturende ja/nee- of dubbele vragen) en trek geen conclusies uit een te kleine steekproef.</li>' +
+            '<li><strong>Uiting &amp; redactie:</strong> Maak de uiting op basis van de klantbriefing (feitelijke kop, passende kernboodschap, heldere CTA en zakelijke B2B-huisstijl) zonder garanties (“100% gegarandeerd”), en geef concrete feedback aan de schrijver.</li>' +
+            '<li><strong>Opt-in &amp; externe opdrachtgever:</strong> Inspecteer bronkaarten en mail uitsluitend segmenten met aantoonbare opt-in. Stem bij een externe klant altijd eerst intern af vóór verzending (KD p. 36).</li>' +
+            '<li><strong>Onderzoek:</strong> Stel neutrale, enkelvoudige vragen en trek geen grote conclusies uit een te kleine steekproef.</li>' +
           '</ul></div>'
         : '';
 
@@ -1674,7 +1755,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         ? GW.feedbackHtml(
             'ok',
             'P6-opdracht compleet!',
-            'Klantdossier hersteld, campagnetekst kloppend geredigeerd, bronkaarten en interne review geborgd, KPI’s berekend en onderzoek methodisch verantwoord afgerond.' +
+            'Klantdossier hersteld, B2B-uiting opgemaakt met direct zichtbaar effect in voorbeeld en grafiek, opt-in en interne review geborgd, KPI’s berekend en onderzoek verantwoord afgerond.' +
             (opts && opts.onNextGame
               ? '<div class="action-row"><button type="button" class="btn btn-primary" id="g5-goto-next">Door naar Praktijkproef (Route P6) →</button></div>'
               : '')
@@ -1698,14 +1779,14 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         helpBox +
         '<div class="workspace-grid">' +
           '<section class="card">' +
-            '<h2 class="card-title">Werkplek: Marketing- &amp; CMS-studio <span class="pill">Live preview</span></h2>' +
-            '<p class="card-lead">Tekstbewerkingen en KPI-berekeningen zie je direct terug in de voorvertoning en het staafdiagram.</p>' +
+            '<h2 class="card-title">Werkplek: Campagnevoorbeeld &amp; Resultaatgrafiek <span class="pill">Live effect</span></h2>' +
+            '<p class="card-lead">Elke opmaak- en doelgroepkeuze zie je direct terug in het campagnevoorbeeld én in de resultaatgrafiek.</p>' +
             '<div class="svg-stage">' + buildSvg() + '</div>' +
             doneBanner +
           '</section>' +
           '<section class="card">' +
             '<div class="tabs" role="tablist">' +
-              tabBtn('redactie', '1. Redactie', state.tasks.redactie, false) +
+              tabBtn('redactie', '1. Uiting', state.tasks.redactie, false) +
               tabBtn('dossier', 'Dossier', state.tasks.dossier, state.dossierConflictNoticed && !state.dossierRepaired) +
               tabBtn('compliance', '2. Opt-in', state.tasks.compliance, state.complianceBlocked) +
               tabBtn('kpi', '3. KPI’s', state.tasks.kpi, false) +
@@ -1765,7 +1846,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               state.copyDate = state.dossierDate.trim();
               GW.logDossierRepair('P6', 'Klantdossier campagne hersteld');
               GW.playTone('ok');
-              state.feedback.dossier = GW.feedbackHtml('ok', 'Oorspronkelijk Klantdossier hersteld', 'De herstelde doelgroep (' + GW.esc(state.dossierTarget) + ') en datum (' + GW.esc(state.copyDate) + ') zijn direct overgenomen in de landingspagina.' + GW.nextBtnHtml('redactie', 'Terug naar 1. Redactie'));
+              state.feedback.dossier = GW.feedbackHtml('ok', 'Oorspronkelijk Klantdossier hersteld', 'De herstelde doelgroep (' + GW.esc(state.dossierTarget) + ') en datum (' + GW.esc(state.copyDate) + ') zijn direct overgenomen in het campagnevoorbeeld.' + GW.nextBtnHtml('redactie', 'Terug naar 1. Uiting'));
             }
             render();
           });
@@ -1776,10 +1857,16 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         const gl = document.getElementById('g5-toggle-gloss');
         if (gl) gl.addEventListener('click', function () { state.showGlossary = !state.showGlossary; render(); });
         const hd = document.getElementById('g5-head');
+        const ang = document.getElementById('g5-angle');
+        const cta = document.getElementById('g5-cta');
+        const thm = document.getElementById('g5-theme');
         const dt = document.getElementById('g5-date');
         const tn = document.getElementById('g5-tone');
         const fb = document.getElementById('g5-fb-select');
         if (hd) hd.addEventListener('input', function () { state.copyHeadline = hd.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
+        if (ang) ang.addEventListener('change', function () { state.copyAngle = ang.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
+        if (cta) cta.addEventListener('change', function () { state.copyCta = cta.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
+        if (thm) thm.addEventListener('change', function () { state.copyTheme = thm.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
         if (dt) dt.addEventListener('input', function () { state.copyDate = dt.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
         if (tn) tn.addEventListener('change', function () { state.copyTone = tn.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
         if (fb) fb.addEventListener('change', function () { state.writerFeedbackChoice = fb.value; });
@@ -1793,12 +1880,12 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               state.errors++;
               state.dossierConflictNoticed = true;
               GW.playTone('warn');
-              state.feedback.redactie = GW.feedbackHtml('warn', 'Afwijking met het Oorspronkelijk Klantdossier', 'De landingspagina gebruikt doelgroep en datum uit het Klantdossier. Open eerst het tabblad <strong>Dossier</strong> om de brondatum en doelgroep te herstellen.');
-            } else if (hl.block) {
+              state.feedback.redactie = GW.feedbackHtml('warn', 'Afwijking met het Oorspronkelijk Klantdossier', 'De uiting haalt doelgroep en datum uit het Klantdossier. Open eerst het tabblad <strong>Dossier</strong> om de brondatum en doelgroep te herstellen.' + GW.nextBtnHtml('dossier', 'Open Dossier'));
+            } else if (hl.block || state.copyCta === 'cta_hype' || state.copyAngle === 'angle_hype') {
               state.errors++;
               state.criticalTriggered++;
               GW.playTone('block');
-              state.feedback.redactie = GW.feedbackHtml('block', 'Misleidende claim geblokkeerd', 'Gevolg: een ongefundeerde garantie (“100% gegarandeerd” / “dubbele omzet”) is in strijd met het GooiWerk Communicatiekader. <em>Hint: schrijf een feitelijke B2B-uitnodigingskop voor de Klantdag zonder garantieclaim.</em>');
+              state.feedback.redactie = GW.feedbackHtml('block', 'Misleidende claim geblokkeerd', 'Gevolg: een ongefundeerde garantie in koptekst, kernboodschap of CTA-knop verlaagt het B2B-vertrouwen en botst met het GooiWerk Communicatiekader. <em>Hint: kies feitelijke, realistische formuleringen op basis van de klantbriefing.</em>');
             } else if (!hl.ok) {
               state.errors++;
               GW.playTone('warn');
@@ -1806,17 +1893,24 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
                 ? 'Vermijd schreeuwerige hoofdletters of dubbele uitroeptekens in zakelijke B2B-communicatie.'
                 : 'Schrijf een inhoudelijke, feitelijke koptekst (min. 12 tekens) die duidelijk over de Klantdag, workshops of B2B-uitnodiging van GooiWerk gaat.';
               state.feedback.redactie = GW.feedbackHtml('warn', 'Koptekst voldoet nog niet aan de redactie-eisen', '<em>Hint: ' + msg + '</em>');
-            } else if (state.copyDate.trim().toLowerCase() !== v.correctDate.toLowerCase() || state.copyTone !== 'b2b' || state.writerFeedbackChoice !== 'fb_ok') {
+            } else if (
+              state.copyAngle !== 'angle_ok' ||
+              state.copyCta !== 'cta_ok' ||
+              state.copyTheme !== 'theme_b2b' ||
+              state.copyDate.trim().toLowerCase() !== v.correctDate.toLowerCase() ||
+              state.copyTone !== 'b2b' ||
+              state.writerFeedbackChoice !== 'fb_ok'
+            ) {
               state.errors++;
               GW.playTone('warn');
               const rHint = state.attempts.redactie <= 1
-                ? 'Controleer of eventdatum, B2B-toon én je opbouwende terugkoppeling aan de schrijver aansluiten bij de briefing en huisstijl.'
-                : 'Zet de eventdatum uit het herstelde Klantdossier over, kies de zakelijke B2B-toon en geef de schrijver concrete verbeterpunten mee.';
-              state.feedback.redactie = GW.feedbackHtml('warn', 'Redactie of terugkoppeling nog niet volledig', '<em>Hint: ' + rHint + '</em>');
+                ? 'Controleer kernboodschap, CTA-knop, visuele stijl, eventdatum, B2B-toon én je terugkoppeling aan de schrijver en kijk naar het live effect in de grafiek.'
+                : 'Stem alle opmaakonderdelen af op de zakelijke klantbriefing en geef de schrijver concrete verbeterpunten mee.';
+              state.feedback.redactie = GW.feedbackHtml('warn', 'Opmaak of terugkoppeling nog niet volledig op B2B-niveau', '<em>Hint: ' + rHint + '</em>');
             } else {
               state.tasks.redactie = true;
               GW.playTone('ok');
-              state.feedback.redactie = GW.feedbackHtml('ok', 'Campagnetekst feitelijk en doelgroepgericht geredigeerd', 'De koptekst, datum en toon voldoen aan de huisstijl en de schrijver ontvangt concrete, opbouwende feedback.' + GW.nextBtnHtml('compliance', 'Door naar 2. Opt-in'));
+              state.feedback.redactie = GW.feedbackHtml('ok', 'Campagne-uiting volledig opgemaakt & geredigeerd', 'Doelgroepmatch en B2B-vertrouwen staan op 100%, het campagnevoorbeeld klopt met de klantbriefing en de schrijver ontvangt concrete feedback.' + GW.nextBtnHtml('compliance', 'Door naar 2. Opt-in'));
             }
             render();
           });

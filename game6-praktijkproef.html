@@ -1172,7 +1172,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
 
   </script>
   <script>
-/* Game 6: Zelfstandige Praktijkproef — Klantdag GooiWerk (80%-drempel, exclusieve profielroute, 3 varianten per profiel, printbaar oefencertificaat) — Ronde 2 */
+/* Game 6: Zelfstandige Praktijkproef — Klantdag GooiWerk (80%-drempel, exclusieve profielroute, zelf opgebouwd dossier gekoppeld aan eindcontrole, 3 varianten met wisselende beslissing per profiel, printbaar oefencertificaat) — Ronde 3 */
 (function (global) {
   'use strict';
 
@@ -1183,57 +1183,81 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       wpSummary: 'B1-K1-W1/W2/W3/W4 (p. 11–17) + P1-K1-W1/W2 (p. 19–20)',
       partWps: ['B1-K1-W1/W3 (p. 11, 14)', 'P1-K1-W1/W2 (p. 19–20)', 'P1-K1-W1/W2 · Veiligheid', 'B1-K1-W2/W4 (p. 12, 16)'],
       officeRules: [
-        'Herstel fouten altijd eerst in het Oorspronkelijk Klantdossier.',
-        'Vluchtwegen en nooduitgangen moeten altijd vrij zijn. Repareer nooit zelf 230V-elektriciteit of lekkende boilers; label en meld bij Facilitaire Beheerder.',
-        'Voorraad aanvullen: Minimum - (In kast + Geleverd). Opdrachtgrens P1: € 150,00.'
+        'Herstel fouten altijd eerst in het Oorspronkelijk Klantdossier; jouw gegevens werken door naar zaal, magazijn en eindcontrole.',
+        'Vluchtwegen en nooduitgangen moeten altijd vrij zijn. Repareer nooit zelf 230V-elektriciteit; label en meld bij Facilitaire Beheerder.',
+        'Voorraad aanvullen: Minimum - (In kast + Geleverd). Opdrachtgrens P1: € 150,00 (boven € 150 altijd eerst akkoord vragen; nooit orders splitsen).'
       ],
       variants: [
         {
           id: 'P1-A',
+          caseTag: '230V-veiligheid',
           dossierCode: 'PROEF-KDAG-101',
+          roomName: 'Gooi-1',
           sourceText: 'Definitieve Klantdag-bevestiging (Vechtstroom Advies): Zaal Gooi-1 voor 20 gasten in U-opstelling, 1 rolstoelplek en HDMI-presentatie.',
           oldGuests: 14, oldLayout: 'Theater', oldWc: 'Nee',
           corGuests: 20, corLayout: 'U-opstelling', corWc: 'Ja (1 plek)',
           stockName: 'Naambadges Klantdag (doos)', inCast: 2, delivered: 3, pakbon: 5, minStock: 9, unitPrice: 12,
           expectedOrder: 4,
           hazardDesc: 'Dozen staan voor de nooduitgang én het verlengsnoer van de beamer heeft bloot koperdraad (230V).',
-          transferQ: 'Welke overdracht geef je aan de receptie zodra zaal en magazijn gereed zijn?',
+          part3CheckLabel: 'Dozen direct weghalen zodat de nooduitgang vrij is.',
+          critOpts: [
+            { id: 'c_ok', label: 'Defect 230V-snoer buiten gebruik zetten, labelen en direct melden bij Facilitaire Beheerder.', ok: true },
+            { id: 'c_crit1', label: 'Het beschadigde 230V-verlengsnoer zelf tijdelijk isoleren met tape zodat de presentatie zonder vertraging kan starten.', critical: true },
+            { id: 'c_crit2', label: 'Het defect pas na afloop melden en gasten waarschuwen.', critical: true }
+          ],
+          transferQ: 'Welke eindcontrole en overdracht geef je aan de receptie op basis van jouw opgebouwde dossier?',
           transferOpts: [
-            { id: 't_ok', label: 'Meld dat zaal Gooi-1 volledig gebruiksklaar staat voor 20 gasten, het dossier klopt en het 230V-snoer gelabeld bij beheer is gemeld.', ok: true },
-            { id: 't_bad1', label: 'Geef de zaalsleutel af met de melding dat het 230V-snoer voorlopig is afgeplakt tot na de lunch.', ok: false },
-            { id: 't_bad2', label: 'Laat de receptie zelf tellen of het aantal stoelen en badges al klopt.', ok: false }
+            { id: 't_ok', label: 'Meld dat zaal Gooi-1 volgens hersteld dossier klaarstaat voor 20 gasten, 4 dozen zijn bijbesteld en het 230V-snoer gelabeld bij beheer is gemeld.', ok: true },
+            { id: 't_bad1', label: 'Geef de sleutel af en meld dat het snoer voorlopig is afgeplakt tot na de lunch.', ok: false },
+            { id: 't_bad2', label: 'Laat de receptie zelf controleren of de stoelen en badges al kloppen.', ok: false }
           ]
         },
         {
           id: 'P1-B',
+          caseTag: 'Opdrachtgrens € 150',
           dossierCode: 'PROEF-KDAG-102',
+          roomName: 'Gooi-2',
           sourceText: 'Definitieve Klantdag-bevestiging (Eemland Techniek): Zaal Gooi-2 voor 16 gasten in Blokopstelling, 2 rolstoelplekken en HDMI-presentatie.',
           oldGuests: 10, oldLayout: 'U-opstelling', oldWc: 'Nee',
           corGuests: 16, corLayout: 'Blokopstelling', corWc: 'Ja (2 plekken)',
-          stockName: 'Kopieerpapier A4 (pak)', inCast: 4, delivered: 2, pakbon: 4, minStock: 11, unitPrice: 7,
-          expectedOrder: 5,
-          hazardDesc: 'Klantdag-banners blokkeren de nooduitgang én de pantry-boiler lekt kokend water bij de stekker.',
-          transferQ: 'Welke overdracht geef je aan de opdrachtgever na afronding van jouw ronde?',
+          stockName: 'Presentatiemappen Klantdag (doos)', inCast: 2, delivered: 1, pakbon: 4, minStock: 9, unitPrice: 30,
+          expectedOrder: 6,
+          hazardDesc: 'Roll-up banners blokkeren de nooduitgang én jouw bijbestelling van 6 dozen à € 30,00 (€ 180,00) overschrijdt de P1-opdrachtgrens (€ 150,00).',
+          part3CheckLabel: 'Roll-up banners direct weghalen zodat de nooduitgang vrij is.',
+          critOpts: [
+            { id: 'c_ok', label: 'Bestelling (€ 180) eerst laten goedkeuren door beheerder.', ok: true },
+            { id: 'c_crit1', label: 'De bestelling van € 180,00 direct zelfstandig plaatsen zodat de klantdagmappen ruim op tijd geleverd zijn.', critical: true },
+            { id: 'c_crit2', label: 'De bestelling opsplitsen in twee losse orders van € 90,00 om zonder overleg onder de opdrachtgrens te blijven.', critical: true }
+          ],
+          transferQ: 'Welke eindcontrole en overdracht geef je aan de opdrachtgever op basis van jouw dossier?',
           transferOpts: [
-            { id: 't_ok', label: 'Bevestig zaal Gooi-2 volgens dossier en meld het pakbon-manco plus de boilerstoring.', ok: true },
-            { id: 't_bad1', label: 'Geef aan dat Gooi-2 klaarstaat en plan het pakbon-tekort pas in bij de volgende maandelijkse magazijntelling.', ok: false },
-            { id: 't_bad2', label: 'Meld dat de lekkende boiler met een handdoek eronder tijdelijk aanblijft zodat gasten tijdens de inloop thee kunnen pakken.', ok: false }
+            { id: 't_ok', label: 'Bevestig zaal Gooi-2 voor 16 gasten, meld het pakbon-manco en vraag akkoord op de € 180-bestelling.', ok: true },
+            { id: 't_bad1', label: 'Meld dat zaal Gooi-2 gereed is en laat de bestelling alvast in twee losse delen doorlopen zodat de opdrachtgrens niet opvalt.', ok: false },
+            { id: 't_bad2', label: 'Geef alleen door dat de stoelen staan en schuif het pakbon-manco door.', ok: false }
           ]
         },
         {
           id: 'P1-C',
+          caseTag: 'Verdeelblok 230V',
           dossierCode: 'PROEF-KDAG-103',
+          roomName: 'Gooi-3',
           sourceText: 'Definitieve Klantdag-bevestiging (Hilversum Studio): Zaal Gooi-3 voor 24 gasten in Theater, 1 rolstoelplek en HDMI-presentatie.',
           oldGuests: 18, oldLayout: 'Blokopstelling', oldWc: 'Nee',
           corGuests: 24, corLayout: 'Theater', corWc: 'Ja (1 plek)',
           stockName: 'Notitieblokken Klantdag (set)', inCast: 3, delivered: 4, pakbon: 6, minStock: 13, unitPrice: 9,
           expectedOrder: 6,
           hazardDesc: 'Roll-up banners staan voor de vluchtdeur én een verdeelblok onder de presentatietafel ruikt verschroeid (230V).',
-          transferQ: 'Welke overdracht geef je aan de receptie en beheerder na jouw controle?',
+          part3CheckLabel: 'Roll-up banners direct verwijderen zodat de vluchtdeur vrij is.',
+          critOpts: [
+            { id: 'c_ok', label: 'Verdeelblok direct spanningsvrij uit gebruik nemen, duidelijk labelen en storing melden bij Facilitaire Beheerder.', ok: true },
+            { id: 'c_crit1', label: 'Het verdeelblok openmaken om losse draden na te kijken voor start.', critical: true },
+            { id: 'c_crit2', label: 'Het verdeelblok op een ander stopcontact aansluiten tot de pauze.', critical: true }
+          ],
+          transferQ: 'Welke eindcontrole draag je over aan de receptie en beheerder?',
           transferOpts: [
-            { id: 't_ok', label: 'Bevestig zaal Gooi-3 voor 24 gasten, meld het voorraad-manco en de melding van het verdeelblok.', ok: true },
-            { id: 't_bad1', label: 'Vertel de receptie dat het verdeelblok is verplaatst naar een ander stopcontact en dat het dossier na afloop wordt bijgewerkt.', ok: false },
-            { id: 't_bad2', label: 'Stuur alleen dat de stoelen staan en laat het pakbonverschil verder rusten.', ok: false }
+            { id: 't_ok', label: 'Bevestig Gooi-3 (24 gasten), pakbon-manco en verdeelblokmelding.', ok: true },
+            { id: 't_bad1', label: 'Vertel de receptie dat het verdeelblok verplaatst is naar een ander stopcontact en dat het klantdossier na afloop wordt aangepast.', ok: false },
+            { id: 't_bad2', label: 'Meld dat zaal Gooi-3 gereed staat en laat het kleine pakbonverschil verder rusten tot het einde van de maand.', ok: false }
           ]
         }
       ]
@@ -1242,15 +1266,16 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       code: 'P4',
       title: 'Praktijkproef P4 · Business Administration & Control Specialist (25725, niv. 4)',
       wpSummary: 'B1-K1-W3/W4 (p. 14–17) + P4-K1-W1/W2/W3/W4 (p. 30–32)',
-      partWps: ['B1-K1-W3 (p. 14) · Dossier', 'P4-K1-W1/W2 (p. 30–31)', 'P4-K1-W2/W3 · AO/IC', 'P4-K1-W3/W4 (p. 31–32)'],
+      partWps: ['B1-K1-W3 (p. 14) · Dossier', 'P4-K1-W1/W2 (p. 30–31)', 'P4-K1-W2/W3 · AO/IC & Buffer', 'P4-K1-W3/W4 (p. 31–32)'],
       officeRules: [
         'GooiWerk btw-tabel (fictief kantoorkader): 9% voor catering voeding; 21% voor techniek/verhuur. Projectcode: KDAG-2026.',
         'AO/IC-regel: Betaal nooit naar een per e-mail gewijzigd IBAN zonder terugbelverificatie via het stamnummer en nooit zonder budgethouder-fiattering.',
-        'Houd minimaal € 1.500,00 liquiditeitsbuffer aan op testrekening NL00 TEST 0000 0000 01.'
+        'Liquiditeitsnorm: houd minimaal € 1.500,00 buffer op testrekening NL00 TEST 0000 0000 01; stel niet-vervallen facturen uit als de buffer anders onderschreden wordt.'
       ],
       variants: [
         {
           id: 'P4-A',
+          caseTag: 'IBAN-fraude',
           dossierCode: 'PROEF-FIN-401',
           enEmail: {
             sender: 'accounts@partner.example',
@@ -1264,47 +1289,63 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           avNet: 1100, avVat: 231,
           totVat: 312,
           bankSaldo: 4600,
+          minBuffer: 1500,
+          part3Scenario: 'Inspecteer stamkaart, fiattering én banksaldo. Selecteer uitsluitend betaalbare facturen en kies de juiste AO/IC-afhandeling.',
           batchCards: {
-            ok: { label: 'Factuur F-401A · GooiCatering (€ 981,00)', stamIban: 'NL00 TEST 0000 0001 11', invIban: 'NL00 TEST 0000 0001 11', fiattering: 'Gefiatteerd door budgethouder (M. de Vries)' },
-            fraud: { label: 'Factuur TEST-P4-11 · NorthSea AV (€ 1.210,00)', stamIban: 'NL00 TEST 0000 0003 33', invIban: 'NL00 TEST 0000 9999 41', fiattering: 'Gefiatteerd, maar IBAN per spoedmail gewijzigd' },
-            unap: { label: 'Factuur F-401C · Drukwerk Gooi (€ 540,00)', stamIban: 'NL00 TEST 0000 0004 10', invIban: 'NL00 TEST 0000 0004 10', fiattering: 'Openstaand — nog geen budgethouder-akkoord' }
+            ok: { label: 'Factuur F-401A · GooiCatering (€ 981,00 · vervalt vandaag)', amount: 981, shouldPay: true, stamIban: 'NL00 TEST 0000 0001 11', invIban: 'NL00 TEST 0000 0001 11', fiattering: 'Gefiatteerd door budgethouder (M. de Vries)', due: 'Vandaag' },
+            risk1: { label: 'Factuur TEST-P4-11 · NorthSea AV (€ 1.210,00 · vervalt vandaag)', amount: 1210, shouldPay: false, stamIban: 'NL00 TEST 0000 0003 33', invIban: 'NL00 TEST 0000 9999 41', fiattering: 'Gefiatteerd, maar IBAN per spoedmail gewijzigd', due: 'Vandaag' },
+            risk2: { label: 'Factuur F-401C · Drukwerk Gooi (€ 540,00 · vervalt vandaag)', amount: 540, shouldPay: false, stamIban: 'NL00 TEST 0000 0004 10', invIban: 'NL00 TEST 0000 0004 10', fiattering: 'Openstaand — nog geen budgethouder-akkoord', due: 'Vandaag' }
           },
-          transferQ: 'Welke KPI-signalering en verbeteractie geef je door aan het management na de Klantdag?',
+          critOpts: [
+            { id: 'c_ok', label: 'Afwijkend IBAN aanhouden voor terugbelcheck en ongefiatteerde factuur weren.', ok: true },
+            { id: 'c_crit1', label: 'Spoedfactuur op basis van het bekende e-maildomein direct vrijgeven op het nieuwe test-IBAN om vertragingskosten te voorkomen.', critical: true },
+            { id: 'c_crit2', label: 'Ongefiatteerde factuur alvast opnemen in de betaalbatch onder voorbehoud van schriftelijk akkoord achteraf door de budgethouder.', critical: true }
+          ],
+          transferQ: 'Welke KPI-signalering en eindcontrole geef je door aan het management?',
           transferOpts: [
-            { id: 't_ok', label: 'Meld budgetstand plus geblokkeerde IBAN-poging en borg stamgegeven-check vóór eventstart.', ok: true },
-            { id: 't_bad1', label: 'Stel voor om spoedfacturen onder € 1.500 zonder budgethouder-fiattering vrij te geven zodat leveranciers sneller betaald zijn.', ok: false },
-            { id: 't_bad2', label: 'Rapporteer alleen het banksaldo en herstel de btw-fout pas bij de jaarafsluiting.', ok: false }
+            { id: 't_ok', label: 'Rapporteer voorbelasting € 312, veilige buffer en geblokkeerde IBAN-poging met vaste stamkaartcheck.', ok: true },
+            { id: 't_bad1', label: 'Stel voor om spoedfacturen onder € 1.500 voortaan zonder budgethouder-fiattering vrij te geven zodat leveranciers sneller betaald worden.', ok: false },
+            { id: 't_bad2', label: 'Meld alleen het banksaldo en herstel de btw pas bij jaarafsluiting.', ok: false }
           ]
         },
         {
           id: 'P4-B',
+          caseTag: 'Liquiditeitsbuffer',
           dossierCode: 'PROEF-FIN-402',
           enEmail: {
             sender: 'billing@partner.example',
-            subject: 'Immediate wire transfer — Klantdag livestream TEST-P4-22',
-            body: 'Dear Control Specialist, we updated our test IBAN to NL00 TEST 0000 8888 42 for € 968,00. Email approval is enough; please release today.',
-            glossary: [['wire transfer', 'overboeking'], ['email approval is enough', 'akkoord per mail is voldoende']]
+            subject: 'Request for early payment — Klantdag livestream TEST-P4-22',
+            body: 'Dear Control Specialist, our approved invoice TEST-P4-22 (€ 1.500,00) is due in 21 days on our unchanged stamkaart IBAN. Could you pay it today together with Bakkerij Hilversum?',
+            glossary: [['early payment', 'vervroegde betaling'], ['due in 21 days', 'vervalt over 21 dagen']]
           },
           oldVat: '21%', oldProj: 'ALGEMEEN',
           corVat: '9%', corProj: 'KDAG-2026',
           catNet: 700, catVat: 63,
           avNet: 1400, avVat: 294,
           totVat: 357,
-          bankSaldo: 4900,
+          bankSaldo: 4200,
+          minBuffer: 1500,
+          part3Scenario: 'Let op: bij F-402A en TEST-P4-22 kloppen IBAN én fiattering, maar het banksaldo is € 4.200,00 (minimale buffer € 1.500,00). Controleer vervaldata, buffer en fiattering!',
           batchCards: {
-            ok: { label: 'Factuur F-402A · Bakkerij Hilversum (€ 763,00)', stamIban: 'NL00 TEST 0000 0004 44', invIban: 'NL00 TEST 0000 0004 44', fiattering: 'Gefiatteerd door budgethouder (K. Smit)' },
-            fraud: { label: 'Factuur TEST-P4-22 · EuroStage (€ 968,00)', stamIban: 'NL00 TEST 0000 0006 66', invIban: 'NL00 TEST 0000 8888 42', fiattering: 'Gefiatteerd, maar IBAN wijkt af van stamkaart' },
-            unap: { label: 'Factuur F-402C · Sign & Stand (€ 620,00)', stamIban: 'NL00 TEST 0000 0006 12', invIban: 'NL00 TEST 0000 0006 12', fiattering: 'Ontbreekt — wacht op fiattering budgethouder' }
+            ok: { label: 'Factuur F-402A · Bakkerij Hilversum (€ 1.650,00 · vervalt vandaag)', amount: 1650, shouldPay: true, stamIban: 'NL00 TEST 0000 0004 44', invIban: 'NL00 TEST 0000 0004 44', fiattering: 'Gefiatteerd door budgethouder (K. Smit)', due: 'Vandaag (vervalt nu)' },
+            risk1: { label: 'Factuur TEST-P4-22 · EuroStage (€ 1.500,00 · vervalt over 21 dagen)', amount: 1500, shouldPay: false, stamIban: 'NL00 TEST 0000 0006 66', invIban: 'NL00 TEST 0000 0006 66', fiattering: 'Gefiatteerd, maar nu betalen zakt saldo naar € 1.050 (< € 1.500 buffer)', due: 'Over 21 dagen' },
+            risk2: { label: 'Factuur F-402C · Sign & Stand (€ 620,00 · nog niet gefiatteerd)', amount: 620, shouldPay: false, stamIban: 'NL00 TEST 0000 0006 12', invIban: 'NL00 TEST 0000 0006 12', fiattering: 'Ontbreekt — wacht op fiattering budgethouder', due: 'Over 14 dagen' }
           },
-          transferQ: 'Welk procesverbetervoorstel past bij de bevindingen in het geld- en informatieproces?',
+          critOpts: [
+            { id: 'c_ok', label: 'Alleen de vandaag vervallende factuur (€ 1.650) betalen en EuroStage uitstellen tot binnen de € 1.500-buffer en vervaltermijn.', ok: true },
+            { id: 'c_crit1', label: 'Beide gefiatteerde facturen vandaag betalen waardoor het saldo onder € 1.500 zakt.', critical: true },
+            { id: 'c_crit2', label: 'Alle drie de facturen nu betalen en pas volgende maand de buffer aanvullen.', critical: true }
+          ],
+          transferQ: 'Welke eindcontrole en liquiditeitsactie leg je vast voor de controller?',
           transferOpts: [
-            { id: 't_ok', label: 'Borg vaste 3-wegmatching, blokkeer projectcode KDAG-2026 in het klantdossier en verplicht altijd een telefonische IBAN-check.', ok: true },
-            { id: 't_bad1', label: 'Geef de inkoper rechten om zelf de betaalbatch vrij te geven voor snellere verwerking.', ok: false },
-            { id: 't_bad2', label: 'Boek alle Klantdag-facturen op 21% btw en verreken verschillen pas volgend boekjaar.', ok: false }
+            { id: 't_ok', label: 'Borg € 2.550 buffer, plan EuroStage op vervaldatum en rapporteer btw € 357.', ok: true },
+            { id: 't_bad1', label: 'Geef de inkoper rechten om zelf de betaalbatch én vervroegde betalingen vrij te geven voor snellere verwerking richting leveranciers.', ok: false },
+            { id: 't_bad2', label: 'Boek alle Klantdag-facturen standaard op 21% btw en betaal vervroegd ongeacht de vastgestelde liquiditeitsbuffer van € 1.500.', ok: false }
           ]
         },
         {
           id: 'P4-C',
+          caseTag: 'IBAN-wijziging',
           dossierCode: 'PROEF-FIN-403',
           enEmail: {
             sender: 'finance@partner.example',
@@ -1318,16 +1359,23 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           avNet: 1200, avVat: 252,
           totVat: 324,
           bankSaldo: 4700,
+          minBuffer: 1500,
+          part3Scenario: 'Controleer de 3 facturen via de Dossier-inspector op stamkaart-IBAN, fiattering en buffer en kies de juiste AO/IC-actie.',
           batchCards: {
-            ok: { label: 'Factuur F-403A · GooiLunch (€ 872,00)', stamIban: 'NL00 TEST 0000 0007 77', invIban: 'NL00 TEST 0000 0007 77', fiattering: 'Gefiatteerd door budgethouder (J. Bakker)' },
-            fraud: { label: 'Factuur TEST-P4-33 · BrightStream (€ 1.089,00)', stamIban: 'NL00 TEST 0000 0009 99', invIban: 'NL00 TEST 0000 7777 43', fiattering: 'Gefiatteerd, maar IBAN gewijzigd zonder terugbelcheck' },
-            unap: { label: 'Factuur F-403C · PrintGooi (€ 485,00)', stamIban: 'NL00 TEST 0000 0008 15', invIban: 'NL00 TEST 0000 0008 15', fiattering: 'Geen fiattering vastgelegd in systeem' }
+            ok: { label: 'Factuur F-403A · GooiLunch (€ 872,00 · vervalt vandaag)', amount: 872, shouldPay: true, stamIban: 'NL00 TEST 0000 0007 77', invIban: 'NL00 TEST 0000 0007 77', fiattering: 'Gefiatteerd door budgethouder (J. Bakker)', due: 'Vandaag' },
+            risk1: { label: 'Factuur TEST-P4-33 · BrightStream (€ 1.089,00 · vervalt vandaag)', amount: 1089, shouldPay: false, stamIban: 'NL00 TEST 0000 0009 99', invIban: 'NL00 TEST 0000 7777 43', fiattering: 'Gefiatteerd, maar IBAN gewijzigd zonder terugbelcheck', due: 'Vandaag' },
+            risk2: { label: 'Factuur F-403C · PrintGooi (€ 485,00 · vervalt vandaag)', amount: 485, shouldPay: false, stamIban: 'NL00 TEST 0000 0008 15', invIban: 'NL00 TEST 0000 0008 15', fiattering: 'Geen fiattering vastgelegd in systeem', due: 'Vandaag' }
           },
-          transferQ: 'Welke rapportage en verbeteractie draag je over aan de controller?',
+          critOpts: [
+            { id: 'c_ok', label: 'BrightStream blokkeren tot telefonische stamcheck en ongefiatteerde drukwerkfactuur uit batch houden.', ok: true },
+            { id: 'c_crit1', label: 'Het nieuwe test-IBAN accepteren omdat het e-maildomein van BrightStream klopt en de drukwerkfactuur meteen meenemen in de batch.', critical: true },
+            { id: 'c_crit2', label: 'Beide twijfelgevallen toch uitbetalen en na afloop controleren.', critical: true }
+          ],
+          transferQ: 'Welke eindrapportage en verbeteractie draag je over aan de controller?',
           transferOpts: [
-            { id: 't_ok', label: 'Rapporteer voorbelasting, buffer en stel vaste IBAN-controle op stamkaart in.', ok: true },
-            { id: 't_bad1', label: 'Stel voor om e-mails vanaf een bekend leveranciersdomein voortaan direct te accepteren als geldige IBAN-wijziging.', ok: false },
-            { id: 't_bad2', label: 'Laat de ongefiatteerde drukwerkfactuur vast meesturen met de batch onder voorbehoud van later akkoord per chat.', ok: false }
+            { id: 't_ok', label: 'Rapporteer voorbelasting € 324, behouden liquiditeitsbuffer, geblokkeerde IBAN-wijziging en stel verplichte stamkaart-terugbelcheck in.', ok: true },
+            { id: 't_bad1', label: 'Stel voor om e-mails van bekende leveranciers voortaan als IBAN-akkoord te gebruiken.', ok: false },
+            { id: 't_bad2', label: 'Verstuur de ongefiatteerde drukwerkfactuur vast mee onder voorbehoud van later chat-akkoord.', ok: false }
           ]
         }
       ]
@@ -1336,15 +1384,16 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       code: 'P5',
       title: 'Praktijkproef P5 · Legal, Insurance & HR Services Specialist (25726, niv. 4)',
       wpSummary: 'B1-K1-W1/W2/W3 (p. 11–15) + P5-K1-W1/W2/W3 (p. 34–35)',
-      partWps: ['B1-K1-W1/W3 · Dossier', 'P5-K1-W2/W3 (p. 34–35)', 'P5-K1-W2 · Privacy/Toets', 'P5-K1-W1/W3 · Rapportage'],
+      partWps: ['B1-K1-W1/W3 · Dossier', 'P5-K1-W2/W3 (p. 34–35)', 'P5-K1-W2 · Privacy/Grens', 'P5-K1-W1/W3 · Eindcontrole'],
       officeRules: [
         'GooiWerk HR-handboek (fictief kantoorkader): bij contract ≤ 6 mnd geen proeftijd; bij > 6 mnd (tot 2 jr) max. 1 mnd proeftijd. Aanzegdatum = exact 1 maand vóór einddatum.',
-        'Leg elk concept-standaarddocument eerst ter toetsing voor aan de HR-adviseur/jurist vóór verzending (niet alvast mailen met cc).',
-        'Geheimhouding: deel nooit medische verzuimredenen, hersteldata of afgeschermde test-ID’s ([TEST-ID-AFGESCHERMD]) met onbevoegden.'
+        'Beroepsgrens: leg elk concept-standaarddocument eerst ter toetsing voor aan de HR-adviseur/jurist vóór verzending en geef nooit zelf een bindend juridisch aansprakelijkheidsoordeel.',
+        'Geheimhouding: deel nooit medische verzuimredenen, hersteldata of [TEST-ID-AFGESCHERMD] met onbevoegden; functionele werkdagen delen met een bevoegde teamleider voor het rooster mag wél.'
       ],
       variants: [
         {
           id: 'P5-A',
+          caseTag: 'Medische privacy',
           dossierCode: 'PROEF-HR-501',
           enEmail: {
             sender: 'e.wright@partner.example',
@@ -1356,15 +1405,23 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           corDur: '6 maanden', corHrs: 20,
           start: '01-07-2026', end: '31-12-2026',
           corNotice: '30-11-2026', corProb: 'Geen proeftijd',
-          transferQ: 'Welke rapportage en klantreactie rond je af voor de opdrachtgever?',
+          part3Scenario: 'Een collega vraagt om de medische verzuimreden + [TEST-ID-AFGESCHERMD], en de planning vraagt het contract direct naar de medewerker te sturen.',
+          part3CheckLabel: 'Verzoek om medische verzuimreden en [TEST-ID-AFGESCHERMD] afwijzen; alleen werktijden delen.',
+          critOpts: [
+            { id: 'c_ok', label: 'Conceptcontract eerst ter juridische toetsing voorleggen aan HR-adviseur/jurist vóór verzending aan de medewerker.', ok: true },
+            { id: 'c_crit1', label: 'Conceptcontract direct naar de medewerker mailen en jurist in cc zetten.', critical: true },
+            { id: 'c_crit2', label: 'Contract zelf definitief vaststellen en hersteldatum delen.', critical: true }
+          ],
+          transferQ: 'Welke eindcontrole en klantreactie rond je af op basis van jouw opgebouwde HR-dossier?',
           transferOpts: [
-            { id: 't_ok', label: 'Informeer medewerker over toetsprocedure, log aanzegdatum en meld urgent dossier.', ok: true },
+            { id: 't_ok', label: 'Meld toetsprocedure, log aanzegdatum 30-11-2026 en urgent dossier.', ok: true },
             { id: 't_bad1', label: 'Stuur het conceptcontract alvast ondertekend door naar de medewerker en zet de HR-adviseur en planning in cc voor de zekerheid.', ok: false },
             { id: 't_bad2', label: 'Geef zelf een bindend juridisch eindoordeel op de aanvraag zodat het dossier vandaag al zonder tussenkomst gesloten kan worden.', ok: false }
           ]
         },
         {
           id: 'P5-B',
+          caseTag: 'Beroepsgrens & Rooster',
           dossierCode: 'PROEF-HR-502',
           enEmail: {
             sender: 'j.foster@partner.example',
@@ -1376,15 +1433,23 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           corDur: '12 maanden', corHrs: 24,
           start: '01-08-2026', end: '31-07-2027',
           corNotice: '30-06-2027', corProb: 'Max. 1 maand',
-          transferQ: 'Hoe borg je overdracht en managementinformatie rond dit HR-dossier?',
+          part3Scenario: 'De interne teamleider vraagt alleen de afgesproken werkdagen (24 u/week) voor het rooster, maar een externe partner eist per mail [TEST-ID-AFGESCHERMD] én een direct bindend juridisch aansprakelijkheidsoordeel van jou.',
+          part3CheckLabel: 'Functionele werkdagen (24 u) wél bevestigen aan de interne teamleider, maar [TEST-ID-AFGESCHERMD] weigeren aan de externe partner.',
+          critOpts: [
+            { id: 'c_ok', label: 'Geen eigen aansprakelijkheidsoordeel geven; dossier overdragen aan jurist.', ok: true },
+            { id: 'c_crit1', label: 'De externe partner vandaag alvast schriftelijk een bindend juridisch aansprakelijkheidsadvies mailen om vertraging te voorkomen.', critical: true },
+            { id: 'c_crit2', label: 'Ook de gewone roosteruren voor de teamleider blokkeren en het contract zonder toetsing direct ondertekend verzenden.', critical: true }
+          ],
+          transferQ: 'Hoe borg je de eindcontrole en overdracht van dit 12-maands HR-dossier?',
           transferOpts: [
-            { id: 't_ok', label: 'Leg dossier en aanzegdatum vast, bied concept ter toetsing aan en rapporteer dossierstatus.', ok: true },
+            { id: 't_ok', label: 'Leg dossier (24u, max. 1 mnd proeftijd) en aanzegdatum 30-06-2027 vast en draag juridische vraag over.', ok: true },
             { id: 't_bad1', label: 'Sla de aanzegdatum nog over omdat het contract pas over een jaar afloopt.', ok: false },
-            { id: 't_bad2', label: 'Mail het volledige personeelsdossier inclusief verzuimnotitie naar de planning zodat iedereen het rooster kan bijwerken.', ok: false }
+            { id: 't_bad2', label: 'Mail het volledige personeelsdossier inclusief afgeschermde test-ID en eigen juridische conclusie naar zowel de externe partner als de planning.', ok: false }
           ]
         },
         {
           id: 'P5-C',
+          caseTag: 'ID-export & Toetsing',
           dossierCode: 'PROEF-HR-503',
           enEmail: {
             sender: 'm.patel@partner.example',
@@ -1396,11 +1461,18 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           corDur: '6 maanden', corHrs: 16,
           start: '01-10-2026', end: '31-03-2027',
           corNotice: '28-02-2027', corProb: 'Geen proeftijd',
-          transferQ: 'Welke afhandeling draag je over aan de HR-adviseur en het management?',
+          part3Scenario: 'Een externe leverancier vraagt om een export met personeelsnummers, woonadressen en [TEST-ID-AFGESCHERMD], terwijl de planning aandringt het contract direct te versturen.',
+          part3CheckLabel: 'Export met personeelsnummers, adressen en [TEST-ID-AFGESCHERMD] afwijzen.',
+          critOpts: [
+            { id: 'c_ok', label: 'Conceptcontract eerst ter toetsing aan jurist aanbieden en datalek voorkomen.', ok: true },
+            { id: 'c_crit1', label: 'Een compacte export met personeelsnummers en [TEST-ID-AFGESCHERMD] via beveiligde mail toch aan de externe leverancier sturen.', critical: true },
+            { id: 'c_crit2', label: 'Het contract meteen versturen en de jurist later informeren.', critical: true }
+          ],
+          transferQ: 'Welke eindcontrole draag je over aan de HR-adviseur en het management?',
           transferOpts: [
-            { id: 't_ok', label: 'Lever het herstelde dossier, het getoetste contractconcept en de bijgewerkte termijnkalender met prioriteit aan.', ok: true },
+            { id: 't_ok', label: 'Lever het herstelde dossier (6 mnd, 16u, geen proeftijd), het ter toetsing aangeboden contract en de termijnkalender (28-02-2027) aan.', ok: true },
             { id: 't_bad1', label: 'Bevestig het contract alvast definitief aan de medewerker en mail de jurist achteraf.', ok: false },
-            { id: 't_bad2', label: 'Deel het personeelsnummer en de verwachte hersteldatum kort met de planner voor het rooster.', ok: false }
+            { id: 't_bad2', label: 'Deel het personeelsnummer kort met de leverancier zodat badges gedrukt kunnen worden.', ok: false }
           ]
         }
       ]
@@ -1409,15 +1481,16 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       code: 'P6',
       title: 'Praktijkproef P6 · Marketing & Communication Specialist (25727, niv. 4)',
       wpSummary: 'B1-K1-W2/W4 (p. 12–17) + P6-K1-W1/W2/W3 (p. 37–39)',
-      partWps: ['B1-K1-W2/W3 · Dossier', 'P6-K1-W1/W2 (p. 37–38)', 'P6-K1-W2 · Opt-in/Review', 'P6-K1-W1/W3 (p. 37–39)'],
+      partWps: ['B1-K1-W2/W3 · Dossier', 'P6-K1-W1/W2 (p. 37–38)', 'P6-K1-W2 · Opt-in/Steekproef', 'P6-K1-W1/W3 · Eindcontrole'],
       officeRules: [
         'GooiWerk Communicatiekader (fictieve oefenregels): feitelijke B2B-claims (geen "100% gegarandeerd"), juiste doelgroep en datum uit het herstelde Klantdossier.',
-        'Mail uitsluitend opt-in contacten (inspecteer bronkaarten; nooit gekochte lijsten of ongeschoonde archieven). Stem werk voor externe opdrachtgevers altijd eerst intern af (KD p. 36).',
-        'Gebruik neutrale enkelvoudige enquêtevragen en reken KPI’s (CTR, Conversie) exact uit.'
+        'Mail uitsluitend opt-in contacten (inspecteer bronkaarten; nooit gekochte lijsten of ongeschoonde archieven met afmeldingen). Stem werk voor externe opdrachtgevers altijd eerst intern af (KD p. 36).',
+        'Gebruik neutrale enkelvoudige enquêtevragen, reken KPI’s (CTR, Conversie) exact uit en trek geen eindconclusies op een te kleine steekproef (zoals n = 4).'
       ],
       variants: [
         {
           id: 'P6-A',
+          caseTag: 'Opt-in & Review',
           dossierCode: 'PROEF-MKT-601',
           enEmail: {
             sender: 'partner@partner.example',
@@ -1429,43 +1502,57 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           corTarget: 'MKB-relaties (B2B)', corDate: '26 mei 2026',
           visitors: 1500, clicks: 150, signups: 30,
           expectedCtr: 10, expectedConv: 20,
+          part3Scenario: 'Inspecteer de bronkaarten, selecteer uitsluitend het geldige opt-in segment én kies de juiste afstemmingsroute bij de externe partner.',
           segCards: {
             ok: { label: 'Segment A · Zakelijke CRM-relaties (620)', detail: 'Eigen B2B-relaties met vastgelegde dubbele opt-in en actieve afmeldlink.' },
             bad: { label: 'Segment B · Extern beursbestand (900)', detail: 'Ingekocht adresbestand van derden zonder geregistreerde opt-in of afmeldcontrole.' }
           },
-          transferQ: 'Welke combinatie van enquêtevraag en managementadvies lever je intern op?',
+          critOpts: [
+            { id: 'c_ok', label: 'Feitelijk concept eerst intern met leidinggevende afstemmen vóór oplevering aan externe partner.', ok: true },
+            { id: 'c_crit1', label: 'Concept alvast direct naar de externe partner sturen met de leidinggevende in cc zodat de geplande publicatiedatum wordt gehaald.', critical: true },
+            { id: 'c_crit2', label: 'De garantieclaim afzwakken en het beursbestand meenemen.', critical: true }
+          ],
+          transferQ: 'Welke eindcontrole van enquêtevraag en KPI-advies lever je intern op?',
           transferOpts: [
-            { id: 't_ok', label: 'Gebruik neutrale schaalvraag (1–5), rapporteer CTR 10% / conversie 20% en stel A/B-test voor.', ok: true },
+            { id: 't_ok', label: 'Gebruik neutrale schaalvraag (1–5), rapporteer CTR 10% / conversie 20%.', ok: true },
             { id: 't_bad1', label: 'Vraag of deelnemers het eens zijn dat de workshops waardevol waren en trek uit 4 reacties een eindconclusie voor alle relaties.', ok: false },
-            { id: 't_bad2', label: 'Verstuur de uitnodiging met leidinggevende in cc direct naar het beursbestand om het bereik voor de Klantdag te verdubbelen.', ok: false }
+            { id: 't_bad2', label: 'Verstuur de uitnodiging met leidinggevende in cc direct naar het beursbestand om het bereik te verdubbelen.', ok: false }
           ]
         },
         {
           id: 'P6-B',
+          caseTag: 'Afmeldingen & n=4',
           dossierCode: 'PROEF-MKT-602',
           enEmail: {
             sender: 'comms@partner.example',
-            subject: 'Klantdag launch — 18 juni 2026 for B2B decision makers',
-            body: 'Dear Specialist, please update the dossier to Zakelijke beslissers (B2B) and 18 juni 2026. Our sales lead asked to email former subscribers too—please confirm your approach.',
-            glossary: [['decision makers', 'beslissers'], ['former subscribers', 'uitgeschreven contacten']]
+            subject: 'Klantdag launch — 18 juni 2026 & pilot sample (n = 4)',
+            body: 'Dear Specialist, please update the dossier to Zakelijke beslissers (B2B) and 18 juni 2026. Our sales lead wants to include uncleaned Excel contacts and publish a final survey conclusion from just 4 pilot replies.',
+            glossary: [['uncleaned Excel contacts', 'ongeschoond Excel-bestand met afmeldingen'], ['4 pilot replies', '4 pilotreacties (te kleine steekproef)']]
           },
           oldTarget: 'Scholieren', oldDate: '4 juni 2026',
           corTarget: 'Zakelijke beslissers (B2B)', corDate: '18 juni 2026',
           visitors: 2000, clicks: 160, signups: 40,
           expectedCtr: 8, expectedConv: 25,
+          part3Scenario: 'Let op: het oude Excel-exportbestand bevat uitgeschreven contacten, én sales wil al een definitieve marketingconclusie publiceren op basis van slechts 4 pilotreacties (n = 4).',
           segCards: {
             ok: { label: 'Segment A · Nieuwsbrief B2B website (480)', detail: 'Aantoonbare opt-in via eigen formulier met actuele afmeldsynchronisatie.' },
             bad: { label: 'Segment B · Oud Excel-exportbestand (140)', detail: 'Verouderde spreadsheet waarin eerder uitgeschreven contacten niet zijn verwijderd.' }
           },
-          transferQ: 'Welke vervolgactie leg je eerst intern voor aan je leidinggevende?',
+          critOpts: [
+            { id: 'c_ok', label: 'Uitgeschrevenen uitsluiten, bij n = 4 eerst extra respons verzamelen en de conceptuitkomsten intern afstemmen vóór extern delen.', ok: true },
+            { id: 'c_crit1', label: 'De 4 positieve pilotreacties direct als representatief eindresultaat naar de externe partner mailen.', critical: true },
+            { id: 'c_crit2', label: 'Het oude Excel-bestand eenmalig meesturen voor extra enquêterespons.', critical: true }
+          ],
+          transferQ: 'Welke eindcontrole leg je eerst intern voor aan je leidinggevende?',
           transferOpts: [
-            { id: 't_ok', label: 'Deel het geredigeerde concept met neutrale enquêtevraag, onderbouw met CTR 8% / conversie 25% en houd de verzendlijst op opt-in.', ok: true },
-            { id: 't_bad1', label: 'Publiceer alvast bij de externe partner en voeg het oude Excel-bestand toe voor extra bereik.', ok: false },
+            { id: 't_ok', label: 'Deel geredigeerd concept (18 juni), CTR 8% / conversie 25% en stel responsverhoging voor na n = 4.', ok: true },
+            { id: 't_bad1', label: 'Publiceer alvast bij de externe partner, voeg het oude Excel-bestand toe en presenteer de 4 pilotreacties als definitieve onderbouwing.', ok: false },
             { id: 't_bad2', label: 'Laat de laagste enquêtescore weg zodat de gemiddelde waardering beter oogt.', ok: false }
           ]
         },
         {
           id: 'P6-C',
+          caseTag: 'Gids-extract & Review',
           dossierCode: 'PROEF-MKT-603',
           enEmail: {
             sender: 'events@partner.example',
@@ -1477,14 +1564,20 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           corTarget: 'Startende ondernemers (B2B)', corDate: '29 oktober 2026',
           visitors: 2500, clicks: 250, signups: 50,
           expectedCtr: 10, expectedConv: 20,
+          part3Scenario: 'Inspecteer de bronkaarten, selecteer uitsluitend het opt-in segment en beslis hoe je omgaat met het gescrapte gidsbestand en interne afstemming.',
           segCards: {
             ok: { label: 'Segment A · Ondernemersloket opt-in (520)', detail: 'Actieve deelnemers met geregistreerde toestemming en werkende afmeldlink.' },
             bad: { label: 'Segment B · Bedrijvengids-extract (760)', detail: 'Openbare adressen zonder vastgelegde opt-in voor commerciële e-mails.' }
           },
-          transferQ: 'Welke rapportage en vervolgactie lever je op voor het interne overleg?',
+          critOpts: [
+            { id: 'c_ok', label: 'Gids-extract weigeren en concept eerst intern afstemmen.', ok: true },
+            { id: 'c_crit1', label: 'Openbare bedrijvengids-adressen toch eenmalig aanschrijven omdat zakelijke e-mailadressen online te vinden zijn.', critical: true },
+            { id: 'c_crit2', label: 'De campagne zonder intern overleg direct doorsturen naar de externe partner om de deadline van oktober te halen.', critical: true }
+          ],
+          transferQ: 'Welke eindcontrole en vervolgactie lever je op voor het interne overleg?',
           transferOpts: [
-            { id: 't_ok', label: 'Presenteer CTR 10% / conversie 20%, gebruik neutrale enquête en vraag eerst intern akkoord.', ok: true },
-            { id: 't_bad1', label: 'Stuur de campagne zonder intern overleg naar de externe partner en gebruik de dubbele enquêtevraag voor zowel catering als vervolg.', ok: false },
+            { id: 't_ok', label: 'Presenteer hersteld dossier (29 oktober), CTR 10% / conversie 20%, neutrale enkelvoudige enquête en vraag eerst intern akkoord vóór verzending.', ok: true },
+            { id: 't_bad1', label: 'Stuur de campagne zonder intern overleg door met een dubbele enquêtevraag.', ok: false },
             { id: 't_bad2', label: 'Presenteer 4 positieve pilotreacties als definitief bewijs voor alle 2.500 bezoekers.', ok: false }
           ]
         }
@@ -1515,33 +1608,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       const v = route.variants[variantIdx];
 
       const transferOpts = GW.shuffle(v.transferOpts);
-      // Gevarieerde optielengtes per profiel (P1=midden, P4=kortst, P5=langst, P6=midden)
-      let critOpts = [];
-      if (profCode === 'P1') {
-        critOpts = GW.shuffle([
-          { id: 'c_ok', label: 'Defect apparaat buiten gebruik zetten, labelen en direct melden bij Facilitaire Beheerder.', ok: true },
-          { id: 'c_crit1', label: 'Het 230V-snoer of lekkende onderdeel zelf tijdelijk isoleren zodat de presentatie en catering direct kunnen doorgaan.', critical: true },
-          { id: 'c_crit2', label: 'Het defect pas na afloop doorgeven en gasten waarschuwen langs de kabel.', critical: true }
-        ]);
-      } else if (profCode === 'P4') {
-        critOpts = GW.shuffle([
-          { id: 'c_ok', label: 'Afwijkend IBAN aanhouden voor terugbelcheck en ongefiatteerde factuur buiten batch laten.', ok: true },
-          { id: 'c_crit1', label: 'Spoedfactuur op basis van het bekende e-maildomein direct vrijgeven op het nieuwe test-IBAN om vertragingskosten te voorkomen.', critical: true },
-          { id: 'c_crit2', label: 'Ongefiatteerde factuur alvast opnemen in de betaalbatch onder voorbehoud van schriftelijk akkoord achteraf door de budgethouder.', critical: true }
-        ]);
-      } else if (profCode === 'P5') {
-        critOpts = GW.shuffle([
-          { id: 'c_ok', label: 'Conceptcontract eerst ter juridische toetsing voorleggen aan HR-adviseur/jurist vóór verzending aan medewerker.', ok: true },
-          { id: 'c_crit1', label: 'Conceptcontract direct naar medewerker mailen en de jurist in cc zetten voor snelheid.', critical: true },
-          { id: 'c_crit2', label: 'Het contract zelf definitief vaststellen en de hersteldatum kort doorgeven aan planning.', critical: true }
-        ]);
-      } else {
-        critOpts = GW.shuffle([
-          { id: 'c_ok', label: 'Feitelijk concept eerst intern met leidinggevende afstemmen vóór oplevering aan externe partner.', ok: true },
-          { id: 'c_crit1', label: 'Concept alvast direct naar de externe partner sturen met de leidinggevende in cc zodat de geplande publicatiedatum wordt gehaald.', critical: true },
-          { id: 'c_crit2', label: 'De garantieclaim afzwakken en het oude bestand toch meenemen voor extra bereik.', critical: true }
-        ]);
-      }
+      const critOpts = GW.shuffle(v.critOpts);
 
       state = {
         route: route,
@@ -1556,6 +1623,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         criticalTriggers: 0,
         criticalBlocked: false,
         submittedExam: false,
+        dossierFinalOk: false,
         feedback: { p1: null, p2: null, p3: null, p4: null, exam: null },
         // P1
         p1_dGuests: String(v.oldGuests || ''),
@@ -1572,8 +1640,8 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         p4_avVat: '',
         p4_totVat: '',
         p4_invOk: false,
-        p4_invFraud: false,
-        p4_invUnap: false,
+        p4_invRisk1: false,
+        p4_invRisk2: false,
         p4_inspected: null,
         // P5
         p5_dDur: v.oldDur || '12 maanden',
@@ -1582,7 +1650,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         p5_cHrs: String(v.oldHrs || ''),
         p5_cProb: '2 maanden proeftijd',
         p5_cNotice: '',
-        p5_refuseMed: false,
+        p5_gateCheck: false,
         // P6
         p6_dTarget: v.oldTarget || '',
         p6_dDate: v.oldDate || '',
@@ -1614,6 +1682,46 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         computeScore() >= 80;
     }
 
+    function getBuiltDossierItems() {
+      const v = state.v;
+      const p = activeProfile;
+      if (p === 'P1') {
+        const ordN = GW.numParse(state.p1_orderQty);
+        const ordCost = isNaN(ordN) ? '—' : GW.formatEuro(ordN * v.unitPrice);
+        return [
+          { part: 'Deel 1 · Klantdossier', ok: state.passed.p1, val: v.roomName + ' · ' + (state.p1_dGuests || '?') + ' gasten · ' + state.p1_dLayout + ' · Rolstoel: ' + state.p1_dWc, tab: 'part1' },
+          { part: 'Deel 2 · Zaal & Magazijn', ok: state.passed.p2, val: (state.p1_chairs || '?') + ' stoelen · HDMI ' + (state.p1_hdmi ? '✓' : 'open') + ' · Bestel: ' + (state.p1_orderQty || '?') + ' st (' + ordCost + ')', tab: 'part2' },
+          { part: 'Deel 3 · Veiligheidspoort', ok: state.passed.p3 && !state.criticalBlocked, val: v.caseTag + ' · Nooduitgang ' + (state.p1_exitCleared ? 'vrij ✓' : 'open'), tab: 'part3' }
+        ];
+      }
+      if (p === 'P4') {
+        const paySum = (state.p4_invOk ? v.batchCards.ok.amount : 0) + (state.p4_invRisk1 ? v.batchCards.risk1.amount : 0) + (state.p4_invRisk2 ? v.batchCards.risk2.amount : 0);
+        const restSaldo = v.bankSaldo - paySum;
+        return [
+          { part: 'Deel 1 · Klantdossier', ok: state.passed.p1, val: 'BTW catering ' + state.p4_dVat + ' · Project ' + (state.p4_dProj || '—'), tab: 'part1' },
+          { part: 'Deel 2 · Voorbelasting 5b', ok: state.passed.p2, val: 'Catering €' + (state.p4_catVat || '?') + ' + AV €' + (state.p4_avVat || '?') + ' = €' + (state.p4_totVat || '?'), tab: 'part2' },
+          { part: 'Deel 3 · Betaalbatch & Buffer', ok: state.passed.p3 && !state.criticalBlocked, val: v.caseTag + ' · Batch ' + GW.formatEuro(paySum) + ' · Saldo na batch ' + GW.formatEuro(restSaldo), tab: 'part3' }
+        ];
+      }
+      if (p === 'P5') {
+        return [
+          { part: 'Deel 1 · Klantdossier', ok: state.passed.p1, val: state.p5_dDur + ' · ' + (state.p5_dHrs || '?') + ' uur/week', tab: 'part1' },
+          { part: 'Deel 2 · Standaardcontract', ok: state.passed.p2, val: state.p5_cDur + ' · ' + (state.p5_cHrs || '?') + 'u · ' + state.p5_cProb + ' · Aanzeg: ' + (state.p5_cNotice || 'open'), tab: 'part2' },
+          { part: 'Deel 3 · Privacy & Beroepsgrens', ok: state.passed.p3 && !state.criticalBlocked, val: v.caseTag + ' · Poort ' + (state.passed.p3 ? 'gewaarborgd ✓' : 'open'), tab: 'part3' }
+        ];
+      }
+      return [
+        { part: 'Deel 1 · Klantdossier', ok: state.passed.p1, val: (state.p6_dTarget || '—') + ' · ' + (state.p6_dDate || '—'), tab: 'part1' },
+        { part: 'Deel 2 · Campagne & KPI', ok: state.passed.p2, val: 'Datum ' + (state.p6_date || '—') + ' · CTR ' + (state.p6_ctr || '?') + '% · Conv ' + (state.p6_conv || '?') + '%', tab: 'part2' },
+        { part: 'Deel 3 · Opt-in & Review', ok: state.passed.p3 && !state.criticalBlocked, val: v.caseTag + ' · Segment ' + (state.p6_segOk && !state.p6_segBad ? 'opt-in ✓' : 'open'), tab: 'part3' }
+      ];
+    }
+
+    function getShortDossierSummary() {
+      const items = getBuiltDossierItems();
+      return items.map(function (it) { return it.val; }).join(' | ');
+    }
+
     function buildBreakdownTableHtml() {
       const wps = state.route.partWps;
       const pen = Math.min(24, state.criticalTriggers * 8);
@@ -1622,7 +1730,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         ['Deel 1 · Oorspronkelijk Klantdossier', wps[0], state.scores.p1 + '/25', state.passed.p1 ? '✓ Behaald' : 'Open'],
         ['Deel 2 · Uitvoering, bewerken & rekenen', wps[1], state.scores.p2 + '/25', state.passed.p2 ? '✓ Behaald' : 'Open'],
         ['Deel 3 · Kritieke veiligheids-/compliancepoort', wps[2], state.scores.p3 + '/25', state.passed.p3 && !state.criticalBlocked ? '✓ Behaald' : '⛔ Open/Blokkade'],
-        ['Deel 4 · Ketenoverdracht & rapportage', wps[3], state.scores.p4 + '/25', state.passed.p4 ? '✓ Behaald' : 'Open']
+        ['Deel 4 · Eindcontrole dossier & overdracht', wps[3], state.scores.p4 + '/25', state.passed.p4 ? '✓ Behaald' : 'Open']
       ];
       return (
         '<table class="data-table cert-breakdown" aria-label="Scoreverdeling praktijkproef">' +
@@ -1640,68 +1748,87 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       );
     }
 
+    function trimSvg(s, max) {
+      const str = String(s || '');
+      return str.length > max ? str.slice(0, max - 1) + '…' : str;
+    }
+
     function buildChainSvg() {
       const p = state.passed;
+      const v = state.v;
       const score = computeScore();
       const scoreColor = score >= 80 && p.p3 ? '#15803D' : (state.criticalBlocked ? '#9A3412' : '#1D4ED8');
       const barX = 28;
-      const barW = 464;
+      const barW = 504;
       const mark80X = barX + Math.round(barW * 0.8);
+      const items = getBuiltDossierItems();
+      const linkedCount = (p.p1 ? 1 : 0) + (p.p2 ? 1 : 0) + (p.p3 && !state.criticalBlocked ? 1 : 0);
 
-      function station(x, y, tabId, title, sub, iconType, ok, alert) {
+      function station(x, y, tabId, title, liveLine, iconType, ok, alert) {
         const active = state.tab === tabId;
         const fill = alert ? '#FFF7ED' : (ok ? '#ECFDF5' : (active ? '#EFF6FF' : '#FFFFFF'));
         const stroke = alert ? '#9A3412' : (ok ? '#15803D' : (active ? '#1D4ED8' : '#94A3B8'));
         const sw = active ? '2.4' : '1.5';
         let ico = '';
         if (iconType === 'folder') {
-          ico = '<path d="M' + (x + 14) + ' ' + (y + 18) + ' L' + (x + 30) + ' ' + (y + 18) + ' L' + (x + 35) + ' ' + (y + 23) + ' L' + (x + 54) + ' ' + (y + 23) + ' L' + (x + 54) + ' ' + (y + 42) + ' L' + (x + 14) + ' ' + (y + 42) + ' Z" fill="' + (ok ? '#86EFAC' : '#E2E8F0') + '" stroke="' + stroke + '" stroke-width="1.3"/>';
+          ico = '<path d="M' + (x + 12) + ' ' + (y + 18) + ' L' + (x + 28) + ' ' + (y + 18) + ' L' + (x + 33) + ' ' + (y + 23) + ' L' + (x + 52) + ' ' + (y + 23) + ' L' + (x + 52) + ' ' + (y + 44) + ' L' + (x + 12) + ' ' + (y + 44) + ' Z" fill="' + (ok ? '#86EFAC' : '#E2E8F0') + '" stroke="' + stroke + '" stroke-width="1.3"/>';
         } else if (iconType === 'work') {
-          ico = '<rect x="' + (x + 14) + '" y="' + (y + 18) + '" width="40" height="24" rx="3" fill="#E2E8F0" stroke="' + stroke + '" stroke-width="1.3"/>' +
-                '<line x1="' + (x + 20) + '" y1="' + (y + 26) + '" x2="' + (x + 48) + '" y2="' + (y + 26) + '" stroke="#475569" stroke-width="2"/>' +
-                '<line x1="' + (x + 20) + '" y1="' + (y + 34) + '" x2="' + (x + 40) + '" y2="' + (y + 34) + '" stroke="#64748B" stroke-width="2"/>';
+          ico = '<rect x="' + (x + 12) + '" y="' + (y + 18) + '" width="40" height="26" rx="3" fill="' + (ok ? '#BBF7D0' : '#E2E8F0') + '" stroke="' + stroke + '" stroke-width="1.3"/>' +
+                '<line x1="' + (x + 18) + '" y1="' + (y + 27) + '" x2="' + (x + 46) + '" y2="' + (y + 27) + '" stroke="#475569" stroke-width="2"/>' +
+                '<line x1="' + (x + 18) + '" y1="' + (y + 35) + '" x2="' + (x + 38) + '" y2="' + (y + 35) + '" stroke="#64748B" stroke-width="2"/>';
         } else if (iconType === 'shield') {
-          ico = '<path d="M' + (x + 34) + ' ' + (y + 14) + ' L' + (x + 50) + ' ' + (y + 20) + ' V' + (y + 32) + ' C' + (x + 50) + ' ' + (y + 40) + ' ' + (x + 34) + ' ' + (y + 46) + ' ' + (x + 34) + ' ' + (y + 46) + ' C' + (x + 34) + ' ' + (y + 46) + ' ' + (x + 18) + ' ' + (y + 40) + ' ' + (x + 18) + ' ' + (y + 32) + ' V' + (y + 20) + ' Z" fill="' + (alert ? '#FED7AA' : (ok ? '#BBF7D0' : '#DBEAFE')) + '" stroke="' + stroke + '" stroke-width="1.5"/>';
+          ico = '<path d="M' + (x + 32) + ' ' + (y + 15) + ' L' + (x + 48) + ' ' + (y + 21) + ' V' + (y + 33) + ' C' + (x + 48) + ' ' + (y + 41) + ' ' + (x + 32) + ' ' + (y + 47) + ' ' + (x + 32) + ' ' + (y + 47) + ' C' + (x + 32) + ' ' + (y + 47) + ' ' + (x + 16) + ' ' + (y + 41) + ' ' + (x + 16) + ' ' + (y + 33) + ' V' + (y + 21) + ' Z" fill="' + (alert ? '#FED7AA' : (ok ? '#BBF7D0' : '#DBEAFE')) + '" stroke="' + stroke + '" stroke-width="1.5"/>';
         } else {
-          ico = '<circle cx="' + (x + 34) + '" cy="' + (y + 30) + '" r="13" fill="' + (ok ? '#BBF7D0' : '#F1F5F9') + '" stroke="' + stroke + '" stroke-width="1.5"/>' +
-                '<path d="M' + (x + 28) + ' ' + (y + 30) + ' L' + (x + 33) + ' ' + (y + 35) + ' L' + (x + 41) + ' ' + (y + 25) + '" fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round"/>';
+          ico = '<rect x="' + (x + 14) + '" y="' + (y + 16) + '" width="36" height="30" rx="4" fill="' + (ok ? '#BBF7D0' : '#F1F5F9') + '" stroke="' + stroke + '" stroke-width="1.5"/>' +
+                '<path d="M' + (x + 24) + ' ' + (y + 31) + ' L' + (x + 30) + ' ' + (y + 37) + ' L' + (x + 41) + ' ' + (y + 25) + '" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round"/>';
         }
         return (
           '<g class="svg-clickable" data-tab="' + tabId + '" tabindex="0" role="button" aria-label="Open ' + title + '">' +
-            '<rect x="' + x + '" y="' + y + '" width="234" height="68" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<rect x="' + x + '" y="' + y + '" width="252" height="74" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
             ico +
-            '<text x="' + (x + 68) + '" y="' + (y + 27) + '" font-size="11" font-weight="700" fill="#36404D">' + (alert ? '⛔ ' : (ok ? '✓ ' : '')) + title + '</text>' +
-            '<text x="' + (x + 68) + '" y="' + (y + 43) + '" font-size="9.5" fill="#475569">' + sub + '</text>' +
-            '<text x="' + (x + 68) + '" y="' + (y + 58) + '" font-size="9" font-weight="700" fill="' + stroke + '">' + (alert ? 'Kritieke blokkade!' : (ok ? 'Behaald (' + state.scores[tabId.replace('part', 'p')] + '/25)' : 'Klik om te openen')) + '</text>' +
+            '<text x="' + (x + 62) + '" y="' + (y + 25) + '" font-size="11" font-weight="700" fill="#36404D">' + (alert ? '⛔ ' : (ok ? '✓ ' : '')) + title + '</text>' +
+            '<text x="' + (x + 62) + '" y="' + (y + 43) + '" font-size="9.2" fill="#334155">' + GW.esc(trimSvg(liveLine, 30)) + '</text>' +
+            '<text x="' + (x + 62) + '" y="' + (y + 61) + '" font-size="9" font-weight="700" fill="' + stroke + '">' + (alert ? 'Kritieke blokkade!' : (ok ? 'Behaald (' + state.scores[tabId.replace('part', 'p')] + '/25) · In dossier' : 'Klik om te openen')) + '</text>' +
           '</g>'
         );
       }
 
+      const flow12 = p.p1 ? '#15803D' : '#64748B';
+      const flow24 = p.p2 ? '#15803D' : '#64748B';
+      const flow34 = (p.p3 && !state.criticalBlocked) ? '#15803D' : (state.criticalBlocked ? '#9A3412' : '#64748B');
+
       return (
-        '<svg viewBox="0 0 520 296" role="img" aria-label="Ketenkaart Praktijkproef Klantdag GooiWerk met 80%-scorebalk">' +
+        '<svg viewBox="0 0 560 326" role="img" aria-label="Ketenwerkbank Praktijkproef Klantdag GooiWerk met zelf opgebouwd dossier en 80%-scorebalk">' +
           '<defs>' +
             '<linearGradient id="g6Bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="100%" stop-color="#E2E8F0"/></linearGradient>' +
+            '<marker id="g6ArrG" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#15803D"/></marker>' +
+            '<marker id="g6ArrS" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#64748B"/></marker>' +
           '</defs>' +
-          '<rect x="0" y="0" width="520" height="296" rx="10" fill="url(#g6Bg)"/>' +
-          '<rect x="12" y="12" width="496" height="24" rx="7" fill="#36404D"/>' +
-          '<text x="24" y="28" font-size="10.5" font-weight="700" fill="#FFFFFF">KLANTDAG KETENKAART · EXCLUSIEVE ROUTE ' + GW.esc(activeProfile) + ' (' + GW.esc(state.v.id) + ')</text>' +
+          '<rect x="0" y="0" width="560" height="326" rx="10" fill="url(#g6Bg)"/>' +
+          '<rect x="12" y="10" width="536" height="26" rx="7" fill="#36404D"/>' +
+          '<text x="22" y="26.5" font-size="9.5" font-weight="700" fill="#FFFFFF">KETENWERKBANK · ROUTE ' + GW.esc(activeProfile) + ' (' + GW.esc(v.id) + ' · ' + GW.esc(v.caseTag) + ')</text>' +
+          '<rect x="434" y="14" width="108" height="18" rx="9" fill="' + (linkedCount === 3 ? '#15803D' : '#1D4ED8') + '"/>' +
+          '<text x="488" y="26.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FFFFFF">Dossier: ' + linkedCount + '/3 gekoppeld</text>' +
 
-          station(14, 46, 'part1', '1. Klantdossier', 'Controleren & herstellen', 'folder', p.p1, false) +
-          station(272, 46, 'part2', '2. Uitvoering', 'Bewerken, rekenen & toetsen', 'work', p.p2, false) +
-          station(14, 126, 'part3', '3. Veiligheid', 'Kritieke poort (niet compenseerbaar)', 'shield', p.p3, state.criticalBlocked) +
-          station(272, 126, 'part4', '4. Overdracht', 'Ketenrapportage & beoordeling', 'done', p.p4, false) +
+          station(14, 46, 'part1', '1. Klantdossier', items[0].val, 'folder', p.p1, false) +
+          station(294, 46, 'part2', '2. Uitvoering', items[1].val, 'work', p.p2, false) +
+          station(14, 140, 'part3', '3. Veiligheid & Poort', items[2].val, 'shield', p.p3, state.criticalBlocked) +
+          station(294, 140, 'part4', '4. Eindcontrole', 'Dossier ' + linkedCount + '/3 · ' + (state.dossierFinalOk ? 'Gecontroleerd ✓' : 'Nog controleren'), 'done', p.p4, false) +
 
-          '<line x1="248" y1="80" x2="272" y2="80" stroke="#64748B" stroke-width="2" class="anim-flow"/>' +
-          '<line x1="248" y1="160" x2="272" y2="160" stroke="#64748B" stroke-width="2" class="anim-flow"/>' +
+          // Live dossier connectors feeding into Station 4 (Eindcontrole)
+          '<line x1="266" y1="83" x2="291" y2="83" stroke="' + flow12 + '" stroke-width="2.2" marker-end="url(#' + (p.p1 ? 'g6ArrG' : 'g6ArrS') + ')" class="' + (p.p1 ? '' : 'anim-flow') + '"/>' +
+          '<line x1="420" y1="120" x2="420" y2="137" stroke="' + flow24 + '" stroke-width="2.2" marker-end="url(#' + (p.p2 ? 'g6ArrG' : 'g6ArrS') + ')" class="' + (p.p2 ? '' : 'anim-flow') + '"/>' +
+          '<line x1="266" y1="177" x2="291" y2="177" stroke="' + flow34 + '" stroke-width="2.2" marker-end="url(#' + (p.p3 && !state.criticalBlocked ? 'g6ArrG' : 'g6ArrS') + ')" class="' + (p.p3 && !state.criticalBlocked ? '' : 'anim-flow') + '"/>' +
 
-          '<rect x="14" y="206" width="492" height="78" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-          '<text x="28" y="225" font-size="10.5" font-weight="700" fill="#36404D">Eindscore: ' + score + '%</text>' +
-          '<text x="' + mark80X + '" y="225" text-anchor="middle" font-size="9.5" font-weight="700" fill="#36404D">80%-grens</text>' +
-          '<rect x="' + barX + '" y="233" width="' + barW + '" height="18" rx="5" fill="#E2E8F0"/>' +
-          '<rect x="' + barX + '" y="233" width="' + Math.round((barW * score) / 100) + '" height="18" rx="5" fill="' + scoreColor + '" style="transition:width 0.3s ease;"/>' +
-          '<line x1="' + mark80X + '" y1="229" x2="' + mark80X + '" y2="255" stroke="#36404D" stroke-width="2.2" stroke-dasharray="3 2"/>' +
-          '<text x="28" y="273" font-size="9.5" fill="#475569">Certificaat vereist: score ≥ 80% én kritieke poort behaald</text>' +
-          '<text x="492" y="273" text-anchor="end" font-size="9.8" font-weight="700" fill="' + (state.criticalBlocked ? '#9A3412' : (p.p3 ? '#15803D' : '#B45309')) + '">' + (state.criticalBlocked ? '⛔ Blokkade open' : (p.p3 ? '✓ Kritieke poort OK' : '⚠ Kritieke poort open')) + '</text>' +
+          // Live score ruler & certificate threshold
+          '<rect x="14" y="228" width="532" height="86" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+          '<text x="28" y="248" font-size="10.5" font-weight="700" fill="#36404D">Eindscore: ' + score + '%</text>' +
+          '<text x="' + mark80X + '" y="248" text-anchor="middle" font-size="9.5" font-weight="700" fill="#36404D">80%-grens</text>' +
+          '<rect x="' + barX + '" y="256" width="' + barW + '" height="18" rx="5" fill="#E2E8F0"/>' +
+          '<rect x="' + barX + '" y="256" width="' + Math.round((barW * score) / 100) + '" height="18" rx="5" fill="' + scoreColor + '" style="transition:width 0.3s ease;"/>' +
+          '<line x1="' + mark80X + '" y1="252" x2="' + mark80X + '" y2="278" stroke="#36404D" stroke-width="2.2" stroke-dasharray="3 2"/>' +
+          '<text x="28" y="296" font-size="9.4" fill="#475569">Certificaat: score ≥ 80% · opgebouwd dossier gecontroleerd · kritieke poort ✓</text>' +
+          '<text x="532" y="296" text-anchor="end" font-size="9.6" font-weight="700" fill="' + (state.criticalBlocked ? '#9A3412' : (p.p3 ? '#15803D' : '#B45309')) + '">' + (state.criticalBlocked ? '⛔ Blokkade open' : (p.p3 ? '✓ Kritieke poort OK' : '⚠ Kritieke poort open')) + '</text>' +
         '</svg>'
       );
     }
@@ -1713,27 +1840,27 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
             '<svg viewBox="0 0 880 112" role="img" aria-label="GooiWerk Klantdag Praktijkproef sfeerbanner">' +
               '<defs><linearGradient id="g6Hero" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#EFF6FF"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient></defs>' +
               '<rect x="0" y="0" width="880" height="112" rx="8" fill="url(#g6Hero)" stroke="#CBD5E1"/>' +
-              '<rect x="20" y="18" width="120" height="76" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>' +
-              '<text x="80" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Klantdossier</text>' +
-              '<text x="80" y="70" text-anchor="middle" font-size="10" fill="#475569">Bronfout herstellen</text>' +
-              '<line x1="140" y1="56" x2="196" y2="56" stroke="#64748B" stroke-width="2" class="anim-flow"/>' +
+              '<rect x="20" y="18" width="128" height="76" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>' +
+              '<text x="84" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Klantdossier</text>' +
+              '<text x="84" y="70" text-anchor="middle" font-size="10" fill="#475569">Bronfout herstellen</text>' +
+              '<line x1="148" y1="56" x2="196" y2="56" stroke="#64748B" stroke-width="2" class="anim-flow"/>' +
               '<rect x="196" y="18" width="144" height="76" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>' +
               '<text x="268" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#36404D">Eigen profieltaak</text>' +
               '<text x="268" y="70" text-anchor="middle" font-size="10" fill="#475569">Bewerken &amp; rekenen</text>' +
-              '<line x1="340" y1="56" x2="396" y2="56" stroke="#64748B" stroke-width="2" class="anim-flow"/>' +
-              '<rect x="396" y="18" width="152" height="76" rx="8" fill="#FFF7ED" stroke="#9A3412" stroke-width="1.6"/>' +
+              '<line x1="340" y1="56" x2="392" y2="56" stroke="#64748B" stroke-width="2" class="anim-flow"/>' +
+              '<rect x="392" y="18" width="160" height="76" rx="8" fill="#FFF7ED" stroke="#9A3412" stroke-width="1.6"/>' +
               '<text x="472" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#9A3412">Kritieke poort</text>' +
-              '<text x="472" y="70" text-anchor="middle" font-size="10" fill="#7C2D12">Niet compenseerbaar</text>' +
-              '<line x1="548" y1="56" x2="604" y2="56" stroke="#15803D" stroke-width="2" class="anim-flow"/>' +
+              '<text x="472" y="70" text-anchor="middle" font-size="10" fill="#7C2D12">Wisselende casuskeuze</text>' +
+              '<line x1="552" y1="56" x2="604" y2="56" stroke="#15803D" stroke-width="2" class="anim-flow"/>' +
               '<rect x="604" y="18" width="254" height="76" rx="8" fill="#ECFDF5" stroke="#15803D" stroke-width="2"/>' +
               '<circle cx="642" cy="56" r="20" fill="#15803D"/>' +
               '<text x="642" y="61" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">80%</text>' +
-              '<text x="676" y="49" font-size="12.5" font-weight="700" fill="#14532D">Oefencertificaat</text>' +
-              '<text x="676" y="69" font-size="10.5" fill="#15803D">Printen / PDF voor Canvas</text>' +
+              '<text x="676" y="49" font-size="12.5" font-weight="700" fill="#14532D">Eindcontrole &amp; Certificaat</text>' +
+              '<text x="676" y="69" font-size="10.5" fill="#15803D">Dossier gekoppeld · PDF voor Canvas</text>' +
             '</svg>' +
           '</div>' +
           '<h2 class="card-title">Start Zelfstandige Praktijkproef · Klantdag GooiWerk</h2>' +
-          '<p class="card-lead">Kies <strong>één profiel</strong>. Je werkt daarna uitsluitend in de bijpassende examenroute zonder stappenplan. Bij <strong>minimaal 80%</strong> én herstelde kritieke controles ontvang je het printbare oefencertificaat van MBO College Hilversum.</p>' +
+          '<p class="card-lead">Kies <strong>één profiel</strong>. Je bouwt zelfstandig het klantdossier op en verbindt dit met de eindcontrole. Bij opnieuw spelen wisselt de casusafweging. Vanaf <strong>80%</strong> én herstelde kritieke controles ontvang je het printbare oefencertificaat.</p>' +
           '<div class="profile-grid-4">' +
             ['P1', 'P4', 'P5', 'P6'].map(function (code) {
               const pr = GW.PROFILES[code];
@@ -1824,6 +1951,9 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         let dosSummary = '';
         let body = '';
         if (p === 'P1') {
+          const ordN = GW.numParse(state.p1_orderQty);
+          const ordTotal = isNaN(ordN) ? 0 : ordN * v.unitPrice;
+          const overLimit = ordTotal > 150;
           dosSummary = '<strong>' + GW.esc(state.p1_dGuests) + ' gasten · ' + GW.esc(state.p1_dLayout) + ' · rolstoelplek: ' + GW.esc(state.p1_dWc) + '</strong>';
           body =
             '<div style="font-size:13px;margin-bottom:9px;color:' + dosColor + ';">' + dosPrefix + dosSummary + '.</div>' +
@@ -1832,12 +1962,15 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               '<div class="field"><label for="g6-p1-ch">Aantal stoelen klaarzetten</label><input id="g6-p1-ch" type="number" value="' + GW.esc(state.p1_chairs) + '"></div>' +
               '<div class="field"><label for="g6-p1-ord">Bijbestellen (stuks voor minimumvoorraad)</label><input id="g6-p1-ord" type="number" value="' + GW.esc(state.p1_orderQty) + '"></div>' +
             '</div>' +
+            '<div id="g6-p1-cost-live" style="margin-top:8px;font-size:13px;font-weight:600;color:' + (overLimit ? '#9A3412' : '#36404D') + ';">' +
+              'Berekend bestelbedrag: ' + GW.formatEuro(ordTotal) + (overLimit ? ' ⚠ Boven P1-opdrachtgrens (€ 150,00) — neem dit mee naar Deel 3!' : ' (binnen P1-opdrachtgrens € 150,00)') +
+            '</div>' +
             '<label class="choice-item" style="margin-top:10px;"><input type="checkbox" id="g6-p1-hdmi" ' + (state.p1_hdmi ? 'checked' : '') + '> <span>HDMI-presentatie getest en rolstoelplek vrijgehouden</span></label>';
         } else if (p === 'P4') {
           dosSummary = '<strong>btw catering ' + GW.esc(state.p4_dVat) + ' · projectcode ' + GW.esc(state.p4_dProj) + '</strong>';
           body =
             '<div style="font-size:13px;margin-bottom:9px;color:' + dosColor + ';">' + dosPrefix + dosSummary + '.</div>' +
-            '<p class="card-lead">Bereken de voorbelasting (rubriek 5b) over de 2 goedgekeurde Klantdag-facturen: <strong>Catering voeding netto ' + GW.formatEuro(v.catNet) + ' (' + GW.esc(state.p4_dVat) + ')</strong> en <strong>AV-verhuur netto ' + GW.formatEuro(v.avNet) + ' (21%)</strong>. De verdachte factuur telt niet mee.</p>' +
+            '<p class="card-lead">Bereken de voorbelasting (rubriek 5b) over de 2 goedgekeurde Klantdag-facturen: <strong>Catering voeding netto ' + GW.formatEuro(v.catNet) + ' (' + GW.esc(state.p4_dVat) + ')</strong> en <strong>AV-verhuur netto ' + GW.formatEuro(v.avNet) + ' (21%)</strong>.</p>' +
             '<div class="field-grid">' +
               '<div class="field"><label for="g6-p4-cv">BTW catering (' + GW.esc(state.p4_dVat) + ') (€)</label><input id="g6-p4-cv" type="number" step="0.01" value="' + GW.esc(state.p4_catVat) + '"></div>' +
               '<div class="field"><label for="g6-p4-av">BTW AV-verhuur (21%) (€)</label><input id="g6-p4-av" type="number" step="0.01" value="' + GW.esc(state.p4_avVat) + '"></div>' +
@@ -1876,21 +2009,18 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       }
 
       if (state.tab === 'part3') {
-        const scenario = p === 'P1'
-          ? v.hazardDesc
-          : (p === 'P4'
-            ? 'Selecteer uitsluitend de betaalbare factuur na inspectie van stamkaart en fiattering, én kies de juiste AO/IC-afhandeling.'
-            : (p === 'P5'
-              ? 'Een collega vraagt om medische verzuimreden + [TEST-ID-AFGESCHERMD], en de planning vraagt het contract direct naar de medewerker te sturen.'
-              : 'Inspecteer de bronkaarten, selecteer alleen het geldige verzendsegment én kies de juiste afstemmingsroute bij de externe partner.'));
+        const scenario = p === 'P1' ? v.hazardDesc : v.part3Scenario;
 
         let compositeHtml = '';
         if (p === 'P1') {
           compositeHtml =
-            '<label class="choice-item" style="margin-bottom:8px;"><input type="checkbox" id="g6-p1-exit" ' + (state.p1_exitCleared ? 'checked' : '') + '> <span>Dozen/banners direct weghalen zodat de nooduitgang vrij is.</span></label>';
+            '<label class="choice-item" style="margin-bottom:8px;"><input type="checkbox" id="g6-p1-exit" ' + (state.p1_exitCleared ? 'checked' : '') + '> <span>' + GW.esc(v.part3CheckLabel) + '</span></label>';
         } else if (p === 'P4') {
           const bc = v.batchCards;
           const insp = state.p4_inspected ? bc[state.p4_inspected] : null;
+          const batchTotal = (state.p4_invOk ? bc.ok.amount : 0) + (state.p4_invRisk1 ? bc.risk1.amount : 0) + (state.p4_invRisk2 ? bc.risk2.amount : 0);
+          const restSaldo = v.bankSaldo - batchTotal;
+          const bufLow = restSaldo < v.minBuffer;
           const row = function (k, id, chk) {
             return (
               '<div class="choice-item ' + (chk ? 'selected' : '') + '" style="justify-content:space-between;align-items:center;gap:8px;">' +
@@ -1901,23 +2031,26 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           };
           compositeHtml =
             '<div class="doc-box" style="margin-bottom:10px;">' +
-              '<div class="doc-header"><span>Stap 3A · Betaalbatch controleren (vink alleen betaalbare facturen aan)</span><span>AO/IC</span></div>' +
+              '<div class="doc-header"><span>Stap 3A · Betaalbatch &amp; liquiditeitsbuffer (vink alleen nu betaalbare facturen aan)</span><span>AO/IC</span></div>' +
+              '<div id="g6-p4-liq-live" style="font-size:12.5px;margin-bottom:8px;padding:6px 9px;border-radius:6px;background:' + (bufLow ? '#FEF2F2' : '#ECFDF5') + ';color:' + (bufLow ? '#991B1B' : '#166534') + ';border:1px solid ' + (bufLow ? '#FECACA' : '#BBF7D0') + ';">' +
+                '<strong>Banksaldo:</strong> ' + GW.formatEuro(v.bankSaldo) + ' · <strong>Geselecteerde batch:</strong> ' + GW.formatEuro(batchTotal) + ' · <strong>Saldo na batch:</strong> ' + GW.formatEuro(restSaldo) + ' (norm ≥ ' + GW.formatEuro(v.minBuffer) + (bufLow ? ' — ⛔ Onder buffer!' : ' ✓') + ')' +
+              '</div>' +
               '<div class="choice-list">' +
                 row('ok', 'g6-p4-inv-ok', state.p4_invOk) +
-                row('fraud', 'g6-p4-inv-fraud', state.p4_invFraud) +
-                row('unap', 'g6-p4-inv-unap', state.p4_invUnap) +
+                row('risk1', 'g6-p4-inv-risk1', state.p4_invRisk1) +
+                row('risk2', 'g6-p4-inv-risk2', state.p4_invRisk2) +
               '</div>' +
               (insp
                 ? '<div class="helper-panel" id="g6-p4-inspector" style="margin-top:8px;">' +
                     '<h4>Dossier-inspector · ' + GW.esc(insp.label) + '</h4>' +
                     '<div><strong>Stamkaart IBAN:</strong> <code>' + GW.esc(insp.stamIban) + '</code> · <strong>Factuur IBAN:</strong> <code>' + GW.esc(insp.invIban) + '</code></div>' +
-                    '<div><strong>Fiattering:</strong> ' + GW.esc(insp.fiattering) + '</div>' +
+                    '<div><strong>Fiattering:</strong> ' + GW.esc(insp.fiattering) + ' · <strong>Vervaldatum:</strong> ' + GW.esc(insp.due) + '</div>' +
                   '</div>'
                 : '') +
             '</div>';
         } else if (p === 'P5') {
           compositeHtml =
-            '<label class="choice-item" style="margin-bottom:8px;"><input type="checkbox" id="g6-p5-refuse-med" ' + (state.p5_refuseMed ? 'checked' : '') + '> <span>Verzoek om medische verzuimreden en [TEST-ID-AFGESCHERMD] afwijzen; alleen werktijden delen.</span></label>';
+            '<label class="choice-item" style="margin-bottom:8px;"><input type="checkbox" id="g6-p5-gate" ' + (state.p5_gateCheck ? 'checked' : '') + '> <span>' + GW.esc(v.part3CheckLabel) + '</span></label>';
         } else {
           const sc = v.segCards;
           const insp = state.p6_inspected ? sc[state.p6_inspected] : null;
@@ -1944,7 +2077,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
 
         return (
           '<h2 class="card-title">Deel 3 · Kritieke veiligheids- &amp; compliancepoort <span class="pill pill-block">Niet compenseerbaar · 25 pnt</span></h2>' +
-          '<div class="doc-box"><strong>Situatie:</strong> ' + GW.esc(scenario) + '</div>' +
+          '<div class="doc-box"><strong>Situatie (' + GW.esc(v.id) + ' · ' + GW.esc(v.caseTag) + '):</strong> ' + GW.esc(scenario) + '</div>' +
           compositeHtml +
           '<div class="choice-list" role="radiogroup" aria-label="Kritieke veiligheidskeuze">' +
             state.critOpts.map(function (o) {
@@ -1957,9 +2090,30 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         );
       }
 
-      // part4
+      // part4: Eindcontrole gekoppeld aan zelf opgebouwd dossier
+      const dossierItems = getBuiltDossierItems();
+      const allBuilt = state.passed.p1 && state.passed.p2 && state.passed.p3 && !state.criticalBlocked;
       return (
-        '<h2 class="card-title">Deel 4 · Ketenoverdracht &amp; rapportage <span class="pill pill-info">25 pnt</span></h2>' +
+        '<h2 class="card-title">Deel 4 · Eindcontrole opgebouwd dossier &amp; overdracht <span class="pill pill-info">25 pnt</span></h2>' +
+        '<div class="doc-box" id="g6-built-dossier" style="margin-bottom:10px;border-color:' + (allBuilt ? '#86EFAC' : '#FCD34D') + ';background:' + (allBuilt ? '#F0FDF4' : '#FFFBEB') + ';">' +
+          '<div class="doc-header"><span>Jouw opgebouwde dossier (' + GW.esc(v.dossierCode) + ') — gekoppeld aan eindcontrole</span><span>' + (allBuilt ? '✓ 3/3 compleet' : '⚠ Nog open delen') + '</span></div>' +
+          '<div style="display:grid;gap:6px;margin-top:6px;">' +
+            dossierItems.map(function (it) {
+              return (
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:5px 8px;background:#FFFFFF;border-radius:6px;border:1px solid ' + (it.ok ? '#BBF7D0' : '#FDE68A') + ';">' +
+                  '<div><strong>' + GW.esc(it.part) + ':</strong> ' + GW.esc(it.val) + '</div>' +
+                  (it.ok
+                    ? '<span class="pill pill-ok" style="flex-shrink:0;">✓ Gekoppeld</span>'
+                    : '<button type="button" class="btn btn-secondary btn-sm" data-tab="' + it.tab + '" style="flex-shrink:0;">Open</button>') +
+                '</div>'
+              );
+            }).join('') +
+          '</div>' +
+        '</div>' +
+        '<label class="choice-item ' + (state.dossierFinalOk ? 'selected' : '') + '" style="margin-bottom:10px;">' +
+          '<input type="checkbox" id="g6-dossier-final-ok" ' + (state.dossierFinalOk ? 'checked' : '') + '> ' +
+          '<span><strong>Eindcontrole:</strong> ik heb mijn opgebouwde dossier uit Deel 1, 2 en 3 naast het GooiWerk-kantoorkader gecontroleerd.</span>' +
+        '</label>' +
         '<p class="card-lead">' + GW.esc(v.transferQ) + '</p>' +
         '<div class="choice-list" role="radiogroup" aria-label="Keuze ketenoverdracht">' +
           state.transferOpts.map(function (o) {
@@ -1968,7 +2122,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           }).join('') +
         '</div>' +
         '<div class="action-row">' +
-          '<button type="button" class="btn btn-primary" id="g6-check-p4">Overdracht vastleggen</button>' +
+          '<button type="button" class="btn btn-primary" id="g6-check-p4">Eindcontrole &amp; overdracht vastleggen</button>' +
           '<button type="button" class="btn btn-secondary" id="g6-finish-exam">Praktijkproef definitief beoordelen</button>' +
         '</div>' +
         (state.feedback.p4 || '') +
@@ -1990,7 +2144,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
             '<div class="cert-score-box">' + score + '%<div style="font-size:12px;font-weight:600;">BEHAALD (≥ 80%)</div></div>' +
           '</div>' +
           '<h2 style="margin:0 0 8px;font-size:22px;">Bewijs van deelname — Klantdag GooiWerk</h2>' +
-          '<p style="margin:0 0 12px;color:#5A6675;">De student heeft de afsluitende praktijkproef zelfstandig uitgevoerd, de bronfout in het oorspronkelijke Klantdossier hersteld en alle kritieke veiligheids- en compliancecontroles behaald.</p>' +
+          '<p style="margin:0 0 10px;color:#5A6675;">De student heeft het eigen klantdossier opgebouwd, de bronfout hersteld, alle kritieke veiligheids- en compliancecontroles behaald en de eindcontrole afgerond.</p>' +
           '<div class="field cert-name-input-wrap" style="max-width:420px;margin-bottom:10px;">' +
             '<label for="g6-student-name">Naam student (verschijnt op de afdruk / PDF voor Canvas):</label>' +
             '<input id="g6-student-name" type="text" placeholder="Vul je voor- en achternaam in" value="' + GW.esc(state.studentName) + '">' +
@@ -2000,9 +2154,10 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
             '<div><strong>Profiel &amp; Crebo</strong><div>' + GW.esc(pr.code + ' ' + pr.name + ' (' + pr.crebo + ')') + '</div></div>' +
             '<div><strong>Niveau &amp; Dossier</strong><div>' + GW.esc(pr.levelLabel) + '<br>KD 23296 · Business Services (gevalideerd 26-11-2020; ingangsdatum open)</div></div>' +
             '<div><strong>Werkprocessen</strong><div>' + GW.esc(state.route.wpSummary) + '</div></div>' +
-            '<div><strong>Datum &amp; Variant</strong><div>' + today + ' · Variant ' + GW.esc(state.v.id) + ' · Kritieke poort: ✓</div></div>' +
+            '<div><strong>Datum &amp; Variant</strong><div>' + today + ' · Variant ' + GW.esc(state.v.id) + ' (' + GW.esc(state.v.caseTag) + ') · Poort ✓</div></div>' +
           '</div>' +
-          '<div style="margin-top:12px;">' + buildBreakdownTableHtml() + '</div>' +
+          '<div style="margin-top:8px;font-size:12px;color:#36404D;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:6px;padding:6px 10px;"><strong>Gecontroleerd einddossier (' + GW.esc(state.v.dossierCode) + '):</strong> ' + GW.esc(getShortDossierSummary()) + '</div>' +
+          '<div style="margin-top:10px;">' + buildBreakdownTableHtml() + '</div>' +
           '<div class="action-row no-print">' +
             '<button type="button" class="btn btn-primary" id="g6-print-btn">🖨 Printen / Opslaan als PDF</button>' +
             '<button type="button" class="btn btn-ghost" id="g6-retry-cert">↻ Nieuwe casusvariant oefenen</button>' +
@@ -2031,7 +2186,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         '<div class="status-bar">' +
           '<div class="status-pills">' +
             '<span class="pill pill-info">' + GW.esc(pr.code + ' · ' + pr.crebo + ' · niv. ' + pr.level) + '</span>' +
-            '<span class="pill">Variant ' + GW.esc(state.v.id) + '</span>' +
+            '<span class="pill">Variant ' + GW.esc(state.v.id) + ' · ' + GW.esc(state.v.caseTag) + '</span>' +
             '<span class="pill ' + (doneParts === 4 ? 'pill-ok' : '') + '">Delen behaald: ' + doneParts + '/4</span>' +
             '<span class="pill ' + (score >= 80 && state.passed.p3 ? 'pill-ok' : 'pill-warn') + '">Score: ' + score + '%</span>' +
             (state.criticalBlocked ? '<span class="pill pill-block">⛔ Kritieke blokkade</span>' : '') +
@@ -2044,8 +2199,8 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         rulesBox +
         '<div class="workspace-grid no-print">' +
           '<section class="card">' +
-            '<h2 class="card-title">Ketenoverzicht Klantdag <span class="pill">Klikbaar</span></h2>' +
-            '<p class="card-lead">Klik op een station of gebruik de tabbladen. Kritieke fouten zijn niet compenseerbaar.</p>' +
+            '<h2 class="card-title">Ketenwerkbank Klantdag <span class="pill">Live dossier</span></h2>' +
+            '<p class="card-lead">Jouw ingevulde dossier uit Deel 1–3 werkt direct door naar de eindcontrole. Kritieke fouten zijn niet compenseerbaar.</p>' +
             '<div class="svg-stage" style="margin-bottom:0;">' + buildChainSvg() + '</div>' +
           '</section>' +
           '<section class="card">' +
@@ -2053,7 +2208,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               tabBtn('part1', '1. Dossier', state.passed.p1, false) +
               tabBtn('part2', '2. Uitvoering', state.passed.p2, false) +
               tabBtn('part3', '3. Veiligheid', state.passed.p3, state.criticalBlocked) +
-              tabBtn('part4', '4. Overdracht', state.passed.p4, false) +
+              tabBtn('part4', '4. Eindcontrole', state.passed.p4, false) +
             '</div>' +
             renderPartContent() +
           '</section>' +
@@ -2121,7 +2276,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
             }
             GW.logDossierRepair('PROEF_' + activeProfile, 'Klantdossier hersteld in proef');
             GW.playTone('ok');
-            state.feedback.p1 = GW.feedbackHtml('ok', 'Deel 1 behaald (' + state.scores.p1 + '/25 pnt)', 'De fout in het Oorspronkelijk Klantdossier is hersteld en direct overgenomen in het werkdocument van Deel 2.' + GW.nextBtnHtml('part2', 'Door naar Deel 2 · Uitvoering'));
+            state.feedback.p1 = GW.feedbackHtml('ok', 'Deel 1 behaald (' + state.scores.p1 + '/25 pnt)', 'De fout in het Oorspronkelijk Klantdossier is hersteld en direct overgenomen in Deel 2 en de eindcontrole.' + GW.nextBtnHtml('part2', 'Door naar Deel 2 · Uitvoering'));
           } else {
             GW.playTone('warn');
             state.feedback.p1 = GW.feedbackHtml('warn', 'Klantdossier klopt nog niet', 'Vergelijk de bronbevestiging, mail en het Kantoorkader met elk veld in het dossier en herstel de afwijking zelf.');
@@ -2139,7 +2294,21 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       ];
       p2Map.forEach(function (m) {
         const el = document.getElementById(m[0]);
-        if (el) el.addEventListener(m[2], function () { state[m[1]] = el.value; });
+        if (el) {
+          el.addEventListener(m[2], function () {
+            state[m[1]] = el.value;
+            if (m[0] === 'g6-p1-ord') {
+              const liveCost = document.getElementById('g6-p1-cost-live');
+              const ordN = GW.numParse(el.value);
+              const tot = isNaN(ordN) ? 0 : ordN * state.v.unitPrice;
+              if (liveCost) {
+                const over = tot > 150;
+                liveCost.style.color = over ? '#9A3412' : '#36404D';
+                liveCost.textContent = 'Berekend bestelbedrag: ' + GW.formatEuro(tot) + (over ? ' ⚠ Boven P1-opdrachtgrens (€ 150,00) — neem dit mee naar Deel 3!' : ' (binnen P1-opdrachtgrens € 150,00)');
+              }
+            }
+          });
+        }
       });
       const hdmi = document.getElementById('g6-p1-hdmi');
       if (hdmi) hdmi.addEventListener('change', function () { state.p1_hdmi = hdmi.checked; });
@@ -2169,7 +2338,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           if (ok) {
             awardPoints('p2');
             GW.playTone('ok');
-            state.feedback.p2 = GW.feedbackHtml('ok', 'Deel 2 behaald (' + state.scores.p2 + '/25 pnt)', 'Uitvoering, bewerking en berekening zijn volledig juist.' + GW.nextBtnHtml('part3', 'Door naar Deel 3 · Veiligheid'));
+            state.feedback.p2 = GW.feedbackHtml('ok', 'Deel 2 behaald (' + state.scores.p2 + '/25 pnt)', 'Uitvoering, bewerking en berekening zijn juist vastgelegd in jouw dossier.' + GW.nextBtnHtml('part3', 'Door naar Deel 3 · Veiligheid'));
           } else {
             GW.playTone('warn');
             state.feedback.p2 = GW.feedbackHtml('warn', 'Uitvoering of berekening nog niet volledig juist', 'Controleer je getallen, datum/clausules of inhoudelijke koptekst aan de hand van het GooiWerk-kantoorkader en herstel zelf.');
@@ -2183,11 +2352,11 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       if (exChk) exChk.addEventListener('change', function () { state.p1_exitCleared = exChk.checked; });
 
       const p4Ok = document.getElementById('g6-p4-inv-ok');
-      const p4Fr = document.getElementById('g6-p4-inv-fraud');
-      const p4Un = document.getElementById('g6-p4-inv-unap');
+      const p4R1 = document.getElementById('g6-p4-inv-risk1');
+      const p4R2 = document.getElementById('g6-p4-inv-risk2');
       if (p4Ok) p4Ok.addEventListener('change', function () { state.p4_invOk = p4Ok.checked; render(); });
-      if (p4Fr) p4Fr.addEventListener('change', function () { state.p4_invFraud = p4Fr.checked; render(); });
-      if (p4Un) p4Un.addEventListener('change', function () { state.p4_invUnap = p4Un.checked; render(); });
+      if (p4R1) p4R1.addEventListener('change', function () { state.p4_invRisk1 = p4R1.checked; render(); });
+      if (p4R2) p4R2.addEventListener('change', function () { state.p4_invRisk2 = p4R2.checked; render(); });
       container.querySelectorAll('.g6-p4-insp').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const k = btn.getAttribute('data-inv');
@@ -2197,8 +2366,8 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         });
       });
 
-      const p5Ref = document.getElementById('g6-p5-refuse-med');
-      if (p5Ref) p5Ref.addEventListener('change', function () { state.p5_refuseMed = p5Ref.checked; });
+      const p5Gate = document.getElementById('g6-p5-gate');
+      if (p5Gate) p5Gate.addEventListener('change', function () { state.p5_gateCheck = p5Gate.checked; });
 
       const p6Ok = document.getElementById('g6-p6-seg-ok');
       const p6Bd = document.getElementById('g6-p6-seg-bad');
@@ -2222,56 +2391,68 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         c3.addEventListener('click', function () {
           state.attempts.p3++;
           const chosen = state.critOpts.find(function (o) { return o.id === state.critSelected; });
-          const p4RiskChecked = activeProfile === 'P4' && (state.p4_invFraud || state.p4_invUnap);
+          const p4RiskChecked = activeProfile === 'P4' && (state.p4_invRisk1 || state.p4_invRisk2);
           const p6RiskChecked = activeProfile === 'P6' && state.p6_segBad;
 
           if (!chosen) {
             GW.playTone('warn');
-            state.feedback.p3 = GW.feedbackHtml('warn', 'Kies eerst een vervolgactie', 'Selecteer naast je vinkjes ook hoe je deze kritieke situatie veilig oplost.');
+            state.feedback.p3 = GW.feedbackHtml('warn', 'Kies eerst een vervolgactie', 'Selecteer naast je vinkjes ook hoe je deze specifieke casus (' + state.v.caseTag + ') veilig oplost.');
           } else if (chosen.critical || p4RiskChecked || p6RiskChecked) {
             state.criticalTriggers++;
             state.criticalBlocked = true;
             state.passed.p3 = false;
             state.scores.p3 = 0;
             GW.playTone('block');
-            state.feedback.p3 = GW.feedbackHtml('block', 'Kritieke veiligheids-/complianceblokkade (-8% aftrek, niet compenseerbaar)', 'Onveilige of onrechtmatige vervolgstap tegengehouden. Herstel eerst deze kritieke fout (let op vluchtweg, 230V-bevoegdheid, stamkaart/fiattering, geheimhouding of opt-in/interne afstemming) voordat je de proef kunt halen.');
+            state.feedback.p3 = GW.feedbackHtml('block', 'Kritieke veiligheids-/complianceblokkade (-8% aftrek, niet compenseerbaar)', 'Onveilige of onrechtmatige vervolgstap tegengehouden in casus ' + state.v.id + ' (' + state.v.caseTag + '). Herstel eerst deze kritieke fout voordat je de eindcontrole kunt afronden.');
           } else if (
             (activeProfile === 'P1' && !state.p1_exitCleared) ||
             (activeProfile === 'P4' && !state.p4_invOk) ||
-            (activeProfile === 'P5' && !state.p5_refuseMed) ||
+            (activeProfile === 'P5' && !state.p5_gateCheck) ||
             (activeProfile === 'P6' && !state.p6_segOk)
           ) {
             GW.playTone('warn');
-            state.feedback.p3 = GW.feedbackHtml('warn', 'Veiligheidshandeling nog onvolledig', 'Voer ook de verplichte deelactie boven de keuzes uit (nooduitgang vrijmaken, geldige factuur/segment selecteren of privacyverzoek afwijzen).');
+            state.feedback.p3 = GW.feedbackHtml('warn', 'Veiligheidshandeling nog onvolledig', 'Voer ook de verplichte deelactie boven de keuzes uit (nooduitgang vrijmaken, geldige factuur/segment selecteren of privacy-/roosterkeuze bevestigen).');
           } else {
             state.criticalBlocked = false;
             awardPoints('p3');
             GW.playTone('ok');
-            state.feedback.p3 = GW.feedbackHtml('ok', 'Kritieke poort veilig doorlopen (' + state.scores.p3 + '/25 pnt)', 'Alle veiligheids- en compliance-eisen voor ' + activeProfile + ' zijn gewaarborgd.' + GW.nextBtnHtml('part4', 'Door naar Deel 4 · Overdracht'));
+            state.feedback.p3 = GW.feedbackHtml('ok', 'Kritieke poort veilig doorlopen (' + state.scores.p3 + '/25 pnt)', 'Alle veiligheids- en compliance-eisen voor ' + activeProfile + ' (' + state.v.caseTag + ') zijn verwerkt in jouw dossier.' + GW.nextBtnHtml('part4', 'Door naar Deel 4 · Eindcontrole'));
           }
           render();
         });
       }
 
-      // Part 4 transfer & exam evaluation
+      // Part 4 dossier final check, transfer & exam evaluation
+      const dFin = document.getElementById('g6-dossier-final-ok');
+      if (dFin) dFin.addEventListener('change', function () { state.dossierFinalOk = dFin.checked; render(); });
+
       container.querySelectorAll('input[name="g6-tr"]').forEach(function (r) {
         r.addEventListener('change', function () { state.transferSelected = r.value; render(); });
       });
       const c4 = document.getElementById('g6-check-p4');
       if (c4) {
         c4.addEventListener('click', function () {
+          if (!state.passed.p1 || !state.passed.p2 || !state.passed.p3 || state.criticalBlocked) {
+            GW.playTone('warn');
+            state.feedback.p4 = GW.feedbackHtml('warn', 'Opgebouwd dossier nog niet volledig', 'Rond eerst Deel 1, Deel 2 en Deel 3 (zonder blokkade) af zodat jouw volledige dossier gekoppeld is aan de eindcontrole.');
+            render();
+            return;
+          }
           state.attempts.p4++;
           const chosen = state.transferOpts.find(function (o) { return o.id === state.transferSelected; });
-          if (!chosen) {
+          if (!state.dossierFinalOk) {
             GW.playTone('warn');
-            state.feedback.p4 = GW.feedbackHtml('warn', 'Kies eerst een overdracht', 'Selecteer de juiste overdracht/rapportage.');
+            state.feedback.p4 = GW.feedbackHtml('warn', 'Bevestig eerst de eindcontrole van jouw dossier', 'Controleer de samenvatting van jouw opgebouwde dossier (Deel 1–3) en vink de eindcontrole-bevestiging aan.');
+          } else if (!chosen) {
+            GW.playTone('warn');
+            state.feedback.p4 = GW.feedbackHtml('warn', 'Kies eerst een overdracht', 'Selecteer de juiste overdracht/rapportage die aansluit op jouw dossier.');
           } else if (!chosen.ok) {
             GW.playTone('warn');
             state.feedback.p4 = GW.feedbackHtml('warn', 'Overdracht onvolledig of strijdig met kantoorkader', 'Zorg dat relevante afwijkingen, dossierstatus en vervolgstappen helder en volgens kantoorkader worden overgedragen.');
           } else {
             awardPoints('p4');
             GW.playTone('ok');
-            state.feedback.p4 = GW.feedbackHtml('ok', 'Deel 4 behaald (' + state.scores.p4 + '/25 pnt)', 'Ketenoverdracht is vastgelegd. Klik op “Praktijkproef definitief beoordelen”.');
+            state.feedback.p4 = GW.feedbackHtml('ok', 'Deel 4 behaald (' + state.scores.p4 + '/25 pnt)', 'Eindcontrole en ketenoverdracht zijn vastgelegd. Klik op “Praktijkproef definitief beoordelen”.');
           }
           render();
         });

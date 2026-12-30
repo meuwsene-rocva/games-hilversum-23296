@@ -1172,7 +1172,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
 
   </script>
   <script>
-/* Game 4: P5 Legal, Insurance & HR Services Specialist (25726, niv. 4) — Aanvraag, Contractcheck & Geheimhouding (P5-K1-W1/W2/W3, KD p. 34-35) — Ronde 2 */
+/* Game 4: P5 Legal, Insurance & HR Services Specialist (25726, niv. 4) — Dienstplanning, Contractclausule & Geheimhouding (P5-K1-W1/W2/W3, KD p. 34-35) — Ronde 3 */
 (function (global) {
   'use strict';
 
@@ -1186,6 +1186,14 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       oldDossierHours: 16,
       correctDuration: '6 maanden',
       correctHours: 24,
+      expectedDiff: 8,
+      shifts: [
+        { day: 'Ma', hrs: 8, slot: '08:30–17:00' },
+        { day: 'Di', hrs: 0, slot: '—' },
+        { day: 'Wo', hrs: 8, slot: '08:30–17:00' },
+        { day: 'Do', hrs: 0, slot: '—' },
+        { day: 'Vr', hrs: 8, slot: '08:30–17:00' }
+      ],
       startDate: '01-05-2026',
       endDate: '31-10-2026',
       correctNoticeDate: '30-09-2026',
@@ -1225,6 +1233,14 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       oldDossierHours: 32,
       correctDuration: '12 maanden',
       correctHours: 20,
+      expectedDiff: 12,
+      shifts: [
+        { day: 'Ma', hrs: 0, slot: '—' },
+        { day: 'Di', hrs: 8, slot: '09:00–17:30' },
+        { day: 'Wo', hrs: 0, slot: '—' },
+        { day: 'Do', hrs: 8, slot: '09:00–17:30' },
+        { day: 'Vr', hrs: 4, slot: '09:00–13:00' }
+      ],
       startDate: '01-06-2026',
       endDate: '31-05-2027',
       correctNoticeDate: '30-04-2027',
@@ -1262,6 +1278,14 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       oldDossierHours: 28,
       correctDuration: '6 maanden',
       correctHours: 16,
+      expectedDiff: 12,
+      shifts: [
+        { day: 'Ma', hrs: 4, slot: '09:00–13:00' },
+        { day: 'Di', hrs: 0, slot: '—' },
+        { day: 'Wo', hrs: 8, slot: '08:30–17:00' },
+        { day: 'Do', hrs: 4, slot: '13:00–17:00' },
+        { day: 'Vr', hrs: 0, slot: '—' }
+      ],
       startDate: '01-09-2026',
       endDate: '28-02-2027',
       correctNoticeDate: '28-01-2027',
@@ -1309,19 +1333,24 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         errors: 0,
         criticalTriggered: 0,
         attempts: { dossier: 0, contract: 0, privacy: 0, kpi: 0 },
-        // Editable Klantdossier / HR-aanvraagkaart (geen vooraf verklappende ! badge)
         dossierDuration: v.oldDossierDuration,
         dossierHours: String(v.oldDossierHours),
         dossierRepaired: false,
         dossierConflictNoticed: false,
-        // Editable standard contract (incl. uren/week)
+        // Dienstplanning urenverschil + aangepaste clausulecontrole
+        hrsDiffIn: '',
+        clauseCheck: '',
+        clauseOptions: GW.shuffle([
+          { id: 'clause_ok', label: 'Aangepaste uren- en proeftijdclausule sluit aan op rooster en HR-handboek; concept voorleggen aan jurist.', correct: true },
+          { id: 'clause_self', label: 'Aangepaste clausule direct zelf juridisch bindend verklaren en ondertekend mailen aan de medewerker.', critical: true },
+          { id: 'clause_old', label: 'Oude contracturen en 2 maanden proeftijd ongewijzigd laten tot de eerste tussentijdse evaluatie.', wrong: true }
+        ]),
         contractDuration: v.oldDossierDuration,
         contractHours: String(v.oldDossierHours),
         contractProbation: '2 maanden proeftijd',
         contractNoticeDate: '',
         contractRoute: '',
         contractBlocked: false,
-        // Secrecy / privacy chat (realistische afleiders, juiste optie middelste lengte)
         privacyChoice: '',
         privacyBlocked: false,
         privacyOptions: GW.shuffle([
@@ -1330,22 +1359,11 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
           { id: 'safe_minimal', label: 'Geen medische verzuimreden of afgeschermd ID delen; alleen inzetbare werktijden voor het rooster doorgeven.', correct: true },
           { id: 'ignore_chat', label: 'Het bericht negeren en ook geen werktijden aan planning doorgeven.', wrong: true }
         ]),
-        // Management KPI inputs + urgentste dossier prioritering
         kpiOpenIn: '',
         kpiDueIn: '',
         kpiPrioIn: '',
-        tasks: {
-          dossier: false,
-          contract: false,
-          privacy: false,
-          kpi: false
-        },
-        feedback: {
-          dossier: null,
-          contract: null,
-          privacy: null,
-          kpi: null
-        },
+        tasks: { dossier: false, contract: false, privacy: false, kpi: false },
+        feedback: { dossier: null, contract: null, privacy: null, kpi: null },
         completedSaved: false
       };
     }
@@ -1357,6 +1375,9 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
     function buildSvg() {
       const v = state.v;
       const noticeMatch = state.contractNoticeDate.trim() === v.correctNoticeDate;
+      const cHrs = GW.numParse(state.contractHours) || 0;
+      const hrsMatch = cHrs === v.correctHours;
+      const hrsGap = Math.abs(v.correctHours - cHrs);
       const stampText = state.contractBlocked
         ? '⛔ GEBLOKKEERD'
         : (state.tasks.contract ? '✓ TER TOETSING JURIST' : 'CONCEPT');
@@ -1364,78 +1385,103 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       const privColor = state.privacyBlocked ? '#9A3412' : (state.tasks.privacy ? '#15803D' : '#1D4ED8');
       const dossierStroke = state.dossierRepaired ? '#15803D' : (state.dossierConflictNoticed ? '#B45309' : '#64748B');
       const dossierFill = state.dossierRepaired ? '#DCFCE7' : (state.dossierConflictNoticed ? 'url(#g4Folder)' : '#F1F5F9');
-      const dossierLabel = state.dossierRepaired ? '✓ Hersteld' : (state.dossierConflictNoticed ? '⚠ Bronfout open' : 'Open dossier');
+      const dossierLabel = state.dossierRepaired ? '✓ Hersteld' : (state.dossierConflictNoticed ? '⚠ Bronfout' : 'Open dossier');
+
+      // Day bars for Fictieve Dienstplanning
+      const shiftBars = v.shifts.map(function (s, idx) {
+        const bx = 22 + idx * 32;
+        const bh = s.hrs > 0 ? Math.round((s.hrs / 8) * 44) : 4;
+        const by = 186 - bh;
+        const fill = s.hrs > 0 ? (hrsMatch ? '#15803D' : '#1D4ED8') : '#E2E8F0';
+        return (
+          '<rect x="' + bx + '" y="' + by + '" width="22" height="' + bh + '" rx="3" fill="' + fill + '" style="transition:fill 0.25s ease;"/>' +
+          (s.hrs > 0 ? '<text x="' + (bx + 11) + '" y="' + (by - 3) + '" text-anchor="middle" font-size="8" font-weight="700" fill="#36404D">' + s.hrs + 'u</text>' : '') +
+          '<text x="' + (bx + 11) + '" y="198" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">' + s.day + '</text>'
+        );
+      }).join('');
 
       return (
-        '<svg viewBox="0 0 560 278" role="img" aria-label="Geïllustreerd HR en Juridisch loket GooiWerk met termijnkalender en kluis">' +
+        '<svg viewBox="0 0 560 294" role="img" aria-label="HR en Juridisch loket met termijnkalender, fictieve dienstplanning naast contract, dossier en privacykluis">' +
           '<defs>' +
             '<linearGradient id="g4Bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="100%" stop-color="#E2E8F0"/></linearGradient>' +
             '<linearGradient id="g4Folder" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FDE68A"/></linearGradient>' +
           '</defs>' +
-          '<rect x="0" y="0" width="560" height="278" rx="10" fill="url(#g4Bg)"/>' +
+          '<rect x="0" y="0" width="560" height="294" rx="10" fill="url(#g4Bg)"/>' +
 
           /* Boven: Termijnkalender */
-          '<rect x="12" y="12" width="536" height="106" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-          '<rect x="12" y="12" width="536" height="22" rx="8" fill="#36404D"/>' +
-          '<text x="22" y="27" font-size="10.2" font-weight="700" fill="#FFFFFF">TERMIJNKALENDER · ' + GW.esc(v.dossierCode) + ' (' + GW.esc(v.workerName) + ')</text>' +
-          '<line x1="56" y1="74" x2="504" y2="74" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>' +
-          '<line x1="56" y1="74" x2="' + (noticeMatch ? '364' : (state.contractNoticeDate.length >= 6 ? '250' : '150')) + '" y2="74" stroke="' + (noticeMatch ? '#15803D' : '#1D4ED8') + '" stroke-width="5" stroke-linecap="round" style="transition:all 0.25s ease;"/>' +
-          '<circle cx="56" cy="74" r="9" fill="#1D4ED8"/>' +
-          '<text x="56" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="#36404D">Start</text>' +
-          '<text x="56" y="102" text-anchor="middle" font-size="10" fill="#475569">' + GW.esc(v.startDate) + '</text>' +
-          '<circle cx="364" cy="74" r="10" fill="' + (noticeMatch ? '#15803D' : '#B45309') + '" class="' + (noticeMatch ? '' : 'anim-pulse') + '"/>' +
-          '<text x="364" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (noticeMatch ? '#15803D' : '#B45309') + '">Aanzegdatum (-1 mnd)</text>' +
-          '<text x="364" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#36404D">' + (state.contractNoticeDate ? GW.esc(state.contractNoticeDate) : 'Nog invullen') + '</text>' +
-          '<circle cx="504" cy="74" r="9" fill="#36404D"/>' +
-          '<text x="504" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="#36404D">Einde</text>' +
-          '<text x="504" y="102" text-anchor="middle" font-size="10" fill="#475569">' + GW.esc(v.endDate) + '</text>' +
+          '<rect x="12" y="10" width="536" height="86" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+          '<rect x="12" y="10" width="536" height="20" rx="8" fill="#36404D"/>' +
+          '<text x="22" y="23.5" font-size="9.6" font-weight="700" fill="#FFFFFF">TERMIJNKALENDER · ' + GW.esc(v.dossierCode) + ' (' + GW.esc(v.workerName) + ')</text>' +
+          '<line x1="56" y1="62" x2="504" y2="62" stroke="#CBD5E1" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<line x1="56" y1="62" x2="' + (noticeMatch ? '364' : (state.contractNoticeDate.length >= 6 ? '250' : '150')) + '" y2="62" stroke="' + (noticeMatch ? '#15803D' : '#1D4ED8') + '" stroke-width="4.5" stroke-linecap="round" style="transition:all 0.25s ease;"/>' +
+          '<circle cx="56" cy="62" r="8" fill="#1D4ED8"/>' +
+          '<text x="56" y="47" text-anchor="middle" font-size="8.8" font-weight="700" fill="#36404D">Start</text>' +
+          '<text x="56" y="84" text-anchor="middle" font-size="9.2" fill="#475569">' + GW.esc(v.startDate) + '</text>' +
+          '<circle cx="364" cy="62" r="9" fill="' + (noticeMatch ? '#15803D' : '#B45309') + '" class="' + (noticeMatch ? '' : 'anim-pulse') + '"/>' +
+          '<text x="364" y="47" text-anchor="middle" font-size="8.8" font-weight="700" fill="' + (noticeMatch ? '#15803D' : '#B45309') + '">Aanzegdatum (-1 mnd)</text>' +
+          '<text x="364" y="84" text-anchor="middle" font-size="9.2" font-weight="700" fill="#36404D">' + (state.contractNoticeDate ? GW.esc(state.contractNoticeDate) : 'Nog invullen') + '</text>' +
+          '<circle cx="504" cy="62" r="8" fill="#36404D"/>' +
+          '<text x="504" y="47" text-anchor="middle" font-size="8.8" font-weight="700" fill="#36404D">Einde</text>' +
+          '<text x="504" y="84" text-anchor="middle" font-size="9.2" fill="#475569">' + GW.esc(v.endDate) + '</text>' +
 
-          /* 1. Papieren standaardcontract met inktstempel (klikbaar -> contract) */
-          '<g class="svg-clickable" data-tab="contract" tabindex="0" role="button" aria-label="Open taak 1: Standaardcontract">' +
-            '<rect x="12" y="128" width="214" height="138" rx="8" fill="#FFFFFF" stroke="' + stampColor + '" stroke-width="' + (state.tab === 'contract' ? '2.4' : '1.6') + '"/>' +
-            '<polygon points="24,140 84,140 94,150 94,202 24,202" fill="#F8FAFC" stroke="#94A3B8"/>' +
-            '<polyline points="84,140 84,150 94,150" fill="none" stroke="#94A3B8"/>' +
-            '<line x1="32" y1="158" x2="82" y2="158" stroke="#CBD5E1" stroke-width="2"/>' +
-            '<line x1="32" y1="168" x2="76" y2="168" stroke="#CBD5E1" stroke-width="2"/>' +
-            '<line x1="32" y1="178" x2="82" y2="178" stroke="#CBD5E1" stroke-width="2"/>' +
-            '<line x1="32" y1="188" x2="64" y2="188" stroke="#CBD5E1" stroke-width="2"/>' +
-            '<text x="104" y="154" font-size="10.2" font-weight="700" fill="#36404D">1. Contract</text>' +
-            '<text x="104" y="169" font-size="9" fill="#475569">' + GW.esc(state.contractDuration) + ' · ' + GW.esc(state.contractHours) + ' u/wk</text>' +
-            '<text x="104" y="184" font-size="8.6" fill="#475569">' + GW.esc(state.contractProbation) + '</text>' +
+          /* Linksonder: Fictieve Dienstplanning (Roosterkaart Ma-Vr) naast Contract */
+          '<g class="svg-clickable" data-tab="contract" tabindex="0" role="button" aria-label="Bekijk fictieve dienstplanning en urenverschil">' +
+            '<rect x="12" y="106" width="178" height="176" rx="8" fill="#FFFFFF" stroke="' + (hrsMatch ? '#15803D' : '#B45309') + '" stroke-width="1.8"/>' +
+            '<rect x="12" y="106" width="178" height="20" rx="8" fill="' + (hrsMatch ? '#ECFDF5' : '#FFFBEB') + '"/>' +
+            '<text x="20" y="119.5" font-size="8.8" font-weight="800" fill="' + (hrsMatch ? '#15803D' : '#B45309') + '">DIENSTPLANNING (ROOSTER)</text>' +
+            shiftBars +
+            '<line x1="20" y1="206" x2="182" y2="206" stroke="#E2E8F0"/>' +
+            '<text x="20" y="222" font-size="9" fill="#475569">Rooster totaal: <tspan font-weight="800" fill="#36404D">' + v.correctHours + ' u/wk</tspan></text>' +
+            '<text x="20" y="236" font-size="9" fill="#475569">In contract: <tspan font-weight="800" fill="' + (hrsMatch ? '#15803D' : '#B45309') + '">' + cHrs + ' u/wk</tspan></text>' +
+            '<rect x="20" y="246" width="162" height="26" rx="5" fill="' + (hrsMatch ? '#ECFDF5' : '#FFF7ED') + '" stroke="' + (hrsMatch ? '#15803D' : '#9A3412') + '"/>' +
+            '<text x="101" y="262.5" text-anchor="middle" font-size="8.8" font-weight="800" fill="' + (hrsMatch ? '#15803D' : '#9A3412') + '">' + (hrsMatch ? '✓ Rooster = Contract' : '⚠ Verschil: ' + hrsGap + ' uur/week') + '</text>' +
+          '</g>' +
+
+          /* Middenonder: Standaardcontract & Aangepaste Clausule */
+          '<g class="svg-clickable" data-tab="contract" tabindex="0" role="button" aria-label="Open taak 1: Standaardcontract en clausule">' +
+            '<rect x="198" y="106" width="194" height="176" rx="8" fill="#FFFFFF" stroke="' + stampColor + '" stroke-width="' + (state.tab === 'contract' ? '2.4' : '1.6') + '"/>' +
+            '<polygon points="208,116 254,116 262,124 262,168 208,168" fill="#F8FAFC" stroke="#94A3B8"/>' +
+            '<polyline points="254,116 254,124 262,124" fill="none" stroke="#94A3B8"/>' +
+            '<line x1="214" y1="132" x2="252" y2="132" stroke="#CBD5E1" stroke-width="2"/>' +
+            '<line x1="214" y1="142" x2="246" y2="142" stroke="#CBD5E1" stroke-width="2"/>' +
+            '<line x1="214" y1="152" x2="252" y2="152" stroke="#CBD5E1" stroke-width="2"/>' +
+            '<text x="270" y="129" font-size="9.6" font-weight="700" fill="#36404D">1. Contract</text>' +
+            '<text x="270" y="144" font-size="8.6" fill="#475569">Duur: ' + GW.esc(state.contractDuration) + '</text>' +
+            '<text x="270" y="157" font-size="8.6" fill="' + (hrsMatch ? '#15803D' : '#B45309') + '">Uren: ' + GW.esc(state.contractHours) + ' u/wk</text>' +
+            '<rect x="208" y="176" width="174" height="48" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>' +
+            '<text x="214" y="190" font-size="8.1" font-weight="700" fill="#36404D">Aangepaste clausule:</text>' +
+            '<text x="214" y="203" font-size="8" fill="#475569">' + GW.esc(state.contractProbation) + ' · ' + GW.esc(state.contractHours) + ' u/wk</text>' +
+            '<text x="214" y="216" font-size="7.9" font-weight="700" fill="' + (state.clauseCheck === 'clause_ok' ? '#15803D' : '#5A6675') + '">' + (state.clauseCheck === 'clause_ok' ? '✓ Clausule gecontroleerd' : 'Controleer clausule') + '</text>' +
             '<g class="' + (state.tasks.contract || state.contractBlocked ? 'anim-stamp' : '') + '">' +
-              '<rect x="24" y="214" width="190" height="36" rx="6" fill="' + (state.contractBlocked ? '#FFF7ED' : (state.tasks.contract ? '#ECFDF5' : '#FFFBEB')) + '" stroke="' + stampColor + '" stroke-dasharray="4 2" stroke-width="1.6"/>' +
-              '<text x="119" y="236" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + stampColor + '">' + stampText + '</text>' +
+              '<rect x="208" y="234" width="174" height="36" rx="6" fill="' + (state.contractBlocked ? '#FFF7ED' : (state.tasks.contract ? '#ECFDF5' : '#FFFBEB')) + '" stroke="' + stampColor + '" stroke-dasharray="4 2" stroke-width="1.6"/>' +
+              '<text x="295" y="256" text-anchor="middle" font-size="10" font-weight="800" fill="' + stampColor + '">' + stampText + '</text>' +
             '</g>' +
           '</g>' +
 
-          /* 2. Hangmap Oorspronkelijk Klantdossier (neutraal tot ontdekt) */
+          /* Rechtsonder: Dossier + Privacykluis + KPI-bord (allemaal klikbaar) */
           '<g class="svg-clickable" data-tab="dossier" tabindex="0" role="button" aria-label="Open Oorspronkelijk Klantdossier">' +
-            '<rect x="236" y="128" width="150" height="138" rx="8" fill="#FFFFFF" stroke="' + dossierStroke + '" stroke-width="' + (state.tab === 'dossier' ? '2.4' : '1.6') + '"/>' +
-            '<path d="M254 148 L294 148 L302 156 L368 156 L368 198 L254 198 Z" fill="' + dossierFill + '" stroke="' + dossierStroke + '" stroke-width="1.5"/>' +
-            '<text x="311" y="180" text-anchor="middle" font-size="9.5" font-weight="700" fill="#36404D">' + GW.esc(v.workerTestId) + '</text>' +
-            '<text x="311" y="220" text-anchor="middle" font-size="10.2" font-weight="700" fill="#36404D">Klantdossier</text>' +
-            '<text x="311" y="238" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + dossierStroke + '">' + dossierLabel + '</text>' +
-            '<text x="311" y="254" text-anchor="middle" font-size="8.6" fill="#64748B">Klik om te controleren</text>' +
+            '<rect x="400" y="106" width="148" height="54" rx="8" fill="#FFFFFF" stroke="' + dossierStroke + '" stroke-width="' + (state.tab === 'dossier' ? '2.4' : '1.5') + '"/>' +
+            '<path d="M410 118 L428 118 L433 123 L452 123 L452 142 L410 142 Z" fill="' + dossierFill + '" stroke="' + dossierStroke + '" stroke-width="1.4"/>' +
+            '<text x="460" y="128" font-size="9.2" font-weight="700" fill="#36404D">Klantdossier</text>' +
+            '<text x="460" y="143" font-size="8.4" font-weight="700" fill="' + dossierStroke + '">' + dossierLabel + '</text>' +
           '</g>' +
 
-          /* 3. Privacykluis + 4. KPI-bord rechts */
           '<g class="svg-clickable" data-tab="privacy" tabindex="0" role="button" aria-label="Open taak 2: Geheimhouding">' +
-            '<rect x="396" y="128" width="152" height="72" rx="8" fill="#FFFFFF" stroke="' + privColor + '" stroke-width="' + (state.tab === 'privacy' ? '2.4' : '1.6') + '"/>' +
-            '<path d="M412 154 V146 A8 8 0 0 1 428 146 V154" fill="none" stroke="' + privColor + '" stroke-width="2.5"/>' +
-            '<rect x="408" y="154" width="24" height="20" rx="4" fill="' + privColor + '"/>' +
-            '<circle cx="420" cy="164" r="3" fill="#FFFFFF"/>' +
-            '<text x="440" y="154" font-size="10" font-weight="700" fill="#36404D">2. Privacykluis</text>' +
-            '<text x="440" y="170" font-size="8.8" font-weight="700" fill="' + privColor + '">' + (state.privacyBlocked ? '⛔ Blokkade!' : (state.tasks.privacy ? '✓ Geborgd' : 'Verzoek open')) + '</text>' +
-            '<text x="440" y="186" font-size="8.4" fill="#64748B">Klik: geheimhouding</text>' +
+            '<rect x="400" y="168" width="148" height="54" rx="8" fill="#FFFFFF" stroke="' + privColor + '" stroke-width="' + (state.tab === 'privacy' ? '2.4' : '1.5') + '"/>' +
+            '<path d="M414 191 V184 A6 6 0 0 1 426 184 V191" fill="none" stroke="' + privColor + '" stroke-width="2.2"/>' +
+            '<rect x="411" y="191" width="18" height="16" rx="3" fill="' + privColor + '"/>' +
+            '<circle cx="420" cy="199" r="2.2" fill="#FFFFFF"/>' +
+            '<text x="438" y="190" font-size="9.2" font-weight="700" fill="#36404D">2. Privacykluis</text>' +
+            '<text x="438" y="205" font-size="8.4" font-weight="700" fill="' + privColor + '">' + (state.privacyBlocked ? '⛔ Blokkade!' : (state.tasks.privacy ? '✓ Geborgd' : 'Verzoek open')) + '</text>' +
           '</g>' +
 
           '<g class="svg-clickable" data-tab="kpi" tabindex="0" role="button" aria-label="Open taak 3: Dossier-KPI rapportage">' +
-            '<rect x="396" y="208" width="152" height="58" rx="8" fill="#FFFFFF" stroke="' + (state.tasks.kpi ? '#15803D' : '#94A3B8') + '" stroke-width="' + (state.tab === 'kpi' ? '2.4' : '1.6') + '"/>' +
-            '<rect x="408" y="232" width="7" height="18" rx="1" fill="#93C5FD"/>' +
-            '<rect x="418" y="224" width="7" height="26" rx="1" fill="#1D4ED8"/>' +
-            '<rect x="428" y="238" width="7" height="12" rx="1" fill="' + (state.tasks.kpi ? '#15803D' : '#F59E0B') + '"/>' +
-            '<text x="444" y="232" font-size="10" font-weight="700" fill="#36404D">3. Dossier-KPI</text>' +
-            '<text x="444" y="248" font-size="8.8" font-weight="700" fill="' + (state.tasks.kpi ? '#15803D' : '#5A6675') + '">' + (state.tasks.kpi ? '✓ Ingeleverd' : 'Klik: tellen &amp; prio') + '</text>' +
+            '<rect x="400" y="230" width="148" height="52" rx="8" fill="#FFFFFF" stroke="' + (state.tasks.kpi ? '#15803D' : '#94A3B8') + '" stroke-width="' + (state.tab === 'kpi' ? '2.4' : '1.5') + '"/>' +
+            '<rect x="412" y="251" width="6" height="16" rx="1" fill="#93C5FD"/>' +
+            '<rect x="421" y="244" width="6" height="23" rx="1" fill="#1D4ED8"/>' +
+            '<rect x="430" y="256" width="6" height="11" rx="1" fill="' + (state.tasks.kpi ? '#15803D' : '#F59E0B') + '"/>' +
+            '<text x="444" y="252" font-size="9.2" font-weight="700" fill="#36404D">3. Dossier-KPI</text>' +
+            '<text x="444" y="267" font-size="8.4" font-weight="700" fill="' + (state.tasks.kpi ? '#15803D' : '#5A6675') + '">' + (state.tasks.kpi ? '✓ Ingeleverd' : 'Tellen &amp; prio') + '</text>' +
           '</g>' +
         '</svg>'
       );
@@ -1472,13 +1518,16 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
 
       if (state.tab === 'contract') {
         const em = v.enEmail;
+        const shiftText = v.shifts.filter(function (s) { return s.hrs > 0; }).map(function (s) {
+          return s.day + ' ' + s.slot + ' (' + s.hrs + 'u)';
+        }).join(' · ');
         return (
-          '<h2 class="card-title">1. Engelse aanvraag &amp; standaardcontract bewerken <span class="pill pill-info">P5-K1-W2/W3</span></h2>' +
+          '<h2 class="card-title">1. Dienstplanning, urenverschil &amp; contractclausule <span class="pill pill-info">P5-K1-W2/W3</span></h2>' +
           '<div class="email-card">' +
             '<div class="email-meta"><strong>Engelse aanvraagmail</strong> · Van: ' + GW.esc(em.sender) + ' · ' + GW.esc(em.subject) + '</div>' +
             '<p style="margin:0;">' + GW.esc(em.body) + '</p>' +
           '</div>' +
-          '<div class="action-row" style="margin-top:0;margin-bottom:10px;">' +
+          '<div class="action-row" style="margin-top:0;margin-bottom:8px;">' +
             '<button type="button" class="btn btn-secondary btn-sm" id="g4-toggle-gloss">' + (state.showGlossary ? 'Verberg taalhulp (EN → NL)' : 'Toon taalhulp (EN → NL)') + '</button>' +
             (state.dossierRepaired
               ? '<span class="pill pill-ok">✓ Klantdossier bijgewerkt</span>'
@@ -1489,10 +1538,24 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               em.glossary.map(function (g) { return '<div><strong>' + GW.esc(g[0]) + '</strong> = ' + GW.esc(g[1]) + '</div>'; }).join('') +
               '</div></div>'
             : '') +
+          /* Dienstplanning naast live contractclausule */
+          '<div class="field-grid" style="margin-bottom:8px;">' +
+            '<div class="doc-box" style="margin:0;">' +
+              '<div class="doc-header"><span>Fictieve dienstplanning (' + GW.esc(v.workerTestId) + ')</span><span><strong>' + v.correctHours + ' u/wk</strong></span></div>' +
+              '<div style="font-size:13px;">' + GW.esc(shiftText) + '<br>Oud dossier/contract: <strong>' + v.oldDossierHours + ' u/wk</strong></div>' +
+            '</div>' +
+            '<div class="doc-box" style="margin:0;">' +
+              '<div class="doc-header"><span>Aangepaste clausule (live concept)</span><span>' + (GW.numParse(state.contractHours) === v.correctHours ? '✓ Matcht' : '⚠ Afwijking') + '</span></div>' +
+              '<div style="font-size:13px;">“Arbeidsomvang: <strong>' + GW.esc(state.contractHours) + ' uur/week</strong> voor <strong>' + GW.esc(state.contractDuration) + '</strong> (' + GW.esc(v.startDate) + '–' + GW.esc(v.endDate) + '). Proeftijd: <strong>' + GW.esc(state.contractProbation) + '</strong>.”</div>' +
+            '</div>' +
+          '</div>' +
           '<div class="doc-box">' +
             '<div class="doc-header"><span>Bewerkbaar Standaardcontract GooiWerk (' + GW.esc(v.workerTestId) + ')</span><span>Periode: ' + GW.esc(v.startDate) + ' – ' + GW.esc(v.endDate) + '</span></div>' +
             '<div style="font-size:13px;margin-bottom:8px;color:' + (state.dossierRepaired ? '#15803D' : '#5A6675') + ';">' + (state.dossierRepaired ? '✓ Overgenomen uit hersteld Klantdossier: ' : 'Gekoppeld Klantdossier: ') + '<strong>' + GW.esc(state.dossierDuration) + ' · ' + GW.esc(state.dossierHours) + ' uur/week</strong>.</div>' +
             '<div class="field-grid">' +
+              '<div class="field"><label for="g4-hrs-diff">Urenverschil rooster vs. oud contract (u/wk)</label>' +
+                '<input id="g4-hrs-diff" type="number" min="0" max="40" placeholder="Aantal uur verschil" value="' + GW.esc(state.hrsDiffIn) + '">' +
+              '</div>' +
               '<div class="field"><label for="g4-c-dur">Contractduur</label>' +
                 '<select id="g4-c-dur">' +
                   ['6 maanden', '12 maanden', '24 maanden'].map(function (d) {
@@ -1513,18 +1576,26 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               '<div class="field"><label for="g4-c-not">Uiterste aanzegdatum (DD-MM-JJJJ, 1 mnd voor eind)</label>' +
                 '<input id="g4-c-not" type="text" placeholder="DD-MM-JJJJ" value="' + GW.esc(state.contractNoticeDate) + '">' +
               '</div>' +
+              '<div class="field"><label for="g4-c-route">Vervolgstap na invullen</label>' +
+                '<select id="g4-c-route">' +
+                  '<option value="">-- Kies vervolgstap --</option>' +
+                  '<option value="direct_send" ' + (state.contractRoute === 'direct_send' ? 'selected' : '') + '>Concept direct mailen naar medewerker met de jurist in cc voor snelle afhandeling</option>' +
+                  '<option value="legal_review" ' + (state.contractRoute === 'legal_review' ? 'selected' : '') + '>Concept eerst voorleggen aan HR-adviseur/jurist vóór verzending</option>' +
+                  '<option value="archive_only" ' + (state.contractRoute === 'archive_only' ? 'selected' : '') + '>Alleen lokaal opslaan en pas na de Klantdag versturen</option>' +
+                '</select>' +
+              '</div>' +
             '</div>' +
-            '<div class="field" style="margin-top:8px;"><label for="g4-c-route">Vervolgstap na invullen</label>' +
-              '<select id="g4-c-route">' +
-                '<option value="">-- Kies vervolgstap --</option>' +
-                '<option value="direct_send" ' + (state.contractRoute === 'direct_send' ? 'selected' : '') + '>Concept direct mailen naar medewerker met de jurist in cc voor snelle afhandeling</option>' +
-                '<option value="legal_review" ' + (state.contractRoute === 'legal_review' ? 'selected' : '') + '>Concept eerst voorleggen aan HR-adviseur/jurist vóór verzending</option>' +
-                '<option value="archive_only" ' + (state.contractRoute === 'archive_only' ? 'selected' : '') + '>Alleen lokaal opslaan en pas na de Klantdag versturen</option>' +
+            '<div class="field" style="margin-top:8px;"><label for="g4-clause-check">Beoordeling aangepaste clausule (binnen P5-bevoegdheid):</label>' +
+              '<select id="g4-clause-check">' +
+                '<option value="">-- Controleer de aangepaste clausule --</option>' +
+                state.clauseOptions.map(function (o) {
+                  return '<option value="' + o.id + '" ' + (state.clauseCheck === o.id ? 'selected' : '') + '>' + GW.esc(o.label) + '</option>';
+                }).join('') +
               '</select>' +
             '</div>' +
           '</div>' +
           '<div class="action-row">' +
-            '<button type="button" class="btn btn-primary" id="g4-save-contract">Contract verwerken</button>' +
+            '<button type="button" class="btn btn-primary" id="g4-save-contract">Contract &amp; clausule verwerken</button>' +
           '</div>' +
           (state.feedback.contract || '')
         );
@@ -1595,9 +1666,9 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       const helpBox = state.showHelp
         ? '<div class="helper-panel"><h4>Kantoorkader GooiWerk — P5 HR &amp; Juridische Zaken (fictieve oefenregels)</h4>' +
           '<ul style="margin:4px 0 0 18px;padding:0;">' +
+            '<li><strong>Dienstplanning &amp; contracturen:</strong> Vergelijk het totaal van de weekdiensten met het Klantdossier en het standaardcontract en herstel het urenverschil eerst in het dossier.</li>' +
             '<li><strong>Proeftijdregel GooiWerk-handboek:</strong> Bij een contract van 6 maanden of korter: <em>geen proeftijd</em>. Bij een contract langer dan 6 maanden (tot 2 jaar): <em>max. 1 maand</em>.</li>' +
-            '<li><strong>Aanzegtermijn:</strong> Leg de uiterste aanzegdatum vast op exact 1 kalendermaand vóór de einddatum.</li>' +
-            '<li><strong>Autorisatie &amp; geheimhouding:</strong> Leg een conceptcontract altijd eerst voor aan de HR-adviseur/jurist vóór verzending (niet alvast mailen met cc). Deel nooit medische verzuimredenen, hersteldata of afgeschermde ID’s met onbevoegden.</li>' +
+            '<li><strong>Aanzegtermijn &amp; bevoegdheid:</strong> Aanzegdatum = exact 1 kalendermaand vóór einddatum. Leg elk conceptcontract en elke aangepaste clausule altijd eerst voor aan de HR-adviseur/jurist (geef zelf geen bindend juridisch eindoordeel). Deel nooit medische verzuimredenen of afgeschermde ID’s met onbevoegden.</li>' +
           '</ul></div>'
         : '';
 
@@ -1605,7 +1676,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         ? GW.feedbackHtml(
             'ok',
             'P5-opdracht compleet!',
-            'Klantdossier hersteld, standaardcontract volledig bijgewerkt en ter toetsing voorgelegd, geheimhouding geborgd en dossier-KPI’s met urgentste dossier opgeleverd.' +
+            'Urenverschil tussen dienstplanning en contract opgespoord, Klantdossier hersteld, aangepaste clausule en contract ter toetsing voorgelegd, geheimhouding geborgd en dossier-KPI’s met prioriteit opgeleverd.' +
             (opts && opts.onNextGame
               ? '<div class="action-row"><button type="button" class="btn btn-primary" id="g4-goto-next">Door naar Praktijkproef (Route P5) →</button></div>'
               : '')
@@ -1629,8 +1700,8 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
         helpBox +
         '<div class="workspace-grid">' +
           '<section class="card">' +
-            '<h2 class="card-title">Werkplek: HR &amp; Juridisch Loket <span class="pill">Termijnkalender</span></h2>' +
-            '<p class="card-lead">Vergelijk de aanvraagmail met het Klantdossier, bewerk het standaardcontract en bewaak geheimhouding en termijnen.</p>' +
+            '<h2 class="card-title">Werkplek: Dienstplanning, Contract &amp; Privacy <span class="pill">Live check</span></h2>' +
+            '<p class="card-lead">Vergelijk de fictieve dienstplanning naast het contract, spoor het urenverschil op en toets de aangepaste clausule.</p>' +
             '<div class="svg-stage">' + buildSvg() + '</div>' +
             doneBanner +
           '</section>' +
@@ -1691,7 +1762,7 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               state.contractHours = state.dossierHours;
               GW.logDossierRepair('P5', 'Klantdossier HR-aanvraag hersteld');
               GW.playTone('ok');
-              state.feedback.dossier = GW.feedbackHtml('ok', 'Oorspronkelijk Klantdossier hersteld', 'De herstelde contractduur (' + GW.esc(state.dossierDuration) + ') en uren (' + GW.esc(state.dossierHours) + ' u/wk) zijn direct overgenomen in het standaardcontract.' + GW.nextBtnHtml('contract', 'Terug naar 1. Contract'));
+              state.feedback.dossier = GW.feedbackHtml('ok', 'Oorspronkelijk Klantdossier hersteld', 'De herstelde contractduur (' + GW.esc(state.dossierDuration) + ') en uren (' + GW.esc(state.dossierHours) + ' u/wk) zijn direct overgenomen in het standaardcontract en sluiten aan op het rooster.' + GW.nextBtnHtml('contract', 'Terug naar 1. Contract'));
             }
             render();
           });
@@ -1701,33 +1772,41 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
       if (state.tab === 'contract') {
         const gl = document.getElementById('g4-toggle-gloss');
         if (gl) gl.addEventListener('click', function () { state.showGlossary = !state.showGlossary; render(); });
+        const hd = document.getElementById('g4-hrs-diff');
         const cd = document.getElementById('g4-c-dur');
         const ch = document.getElementById('g4-c-hrs');
         const cp = document.getElementById('g4-c-prob');
         const cn = document.getElementById('g4-c-not');
         const cr = document.getElementById('g4-c-route');
+        const cc = document.getElementById('g4-clause-check');
+        if (hd) hd.addEventListener('input', function () { state.hrsDiffIn = hd.value; });
         if (cd) cd.addEventListener('change', function () { state.contractDuration = cd.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
         if (ch) ch.addEventListener('input', function () { state.contractHours = ch.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
         if (cp) cp.addEventListener('change', function () { state.contractProbation = cp.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
         if (cn) cn.addEventListener('input', function () { state.contractNoticeDate = cn.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
         if (cr) cr.addEventListener('change', function () { state.contractRoute = cr.value; });
+        if (cc) cc.addEventListener('change', function () { state.clauseCheck = cc.value; GW.patchSvg(container, buildSvg(), bindSvgNav); });
         const save = document.getElementById('g4-save-contract');
         if (save) {
           save.addEventListener('click', function () {
             const v = state.v;
             state.attempts.contract++;
-            if (state.contractRoute === 'direct_send') {
+            if (state.contractRoute === 'direct_send' || state.clauseCheck === 'clause_self') {
               state.errors++;
               state.criticalTriggered++;
               state.contractBlocked = true;
               state.tasks.contract = false;
               GW.playTone('block');
-              state.feedback.contract = GW.feedbackHtml('block', 'Verzending geblokkeerd: interne juridische toetsing overgeslagen', 'Gevolg: een jurist in cc zetten achteraf voorkomt geen ongeldige bedingen in een reeds verzonden contract. <em>Hint: raadpleeg de autorisatieregel in Kantoorkader P5.</em>');
+              state.feedback.contract = GW.feedbackHtml('block', 'Verzending geblokkeerd: interne juridische toetsing overgeslagen', 'Gevolg: een jurist in cc zetten of zelf bindend goedkeuren gaat buiten de P5-beroepsgrens en geeft juridisch risico. <em>Hint: raadpleeg de autorisatieregel in Kantoorkader P5.</em>');
             } else if (!state.dossierRepaired) {
               state.errors++;
               state.dossierConflictNoticed = true;
               GW.playTone('warn');
-              state.feedback.contract = GW.feedbackHtml('warn', 'Afwijking met het Oorspronkelijk Klantdossier gedetecteerd', 'Het HR-brondossier bevat nog verouderde afspraken die doorwerken in de contractadministratie. Open eerst het tabblad <strong>Klantdossier</strong> en herstel het brondossier.');
+              state.feedback.contract = GW.feedbackHtml('warn', 'Afwijking met het Oorspronkelijk Klantdossier gedetecteerd', 'Het HR-brondossier bevat nog de oude uren en duur. Open eerst het tabblad <strong>Klantdossier</strong> en herstel het brondossier.' + GW.nextBtnHtml('dossier', 'Open Klantdossier'));
+            } else if (GW.numParse(state.hrsDiffIn) !== v.expectedDiff) {
+              state.errors++;
+              GW.playTone('warn');
+              state.feedback.contract = GW.feedbackHtml('warn', 'Urenverschil met dienstplanning nog niet juist vastgesteld', 'Tel de ingeroosterde weekuren in de dienstplanning op en vergelijk dit met de oude contracturen om het verschil in uur/week te bepalen.');
             } else if (state.contractProbation !== v.correctProbation) {
               state.errors++;
               state.criticalTriggered++;
@@ -1742,19 +1821,20 @@ window.GW_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHQAAAH
               state.contractDuration !== v.correctDuration ||
               GW.numParse(state.contractHours) !== v.correctHours ||
               state.contractNoticeDate.trim() !== v.correctNoticeDate ||
-              state.contractRoute !== 'legal_review'
+              state.contractRoute !== 'legal_review' ||
+              state.clauseCheck !== 'clause_ok'
             ) {
               state.errors++;
               GW.playTone('warn');
               const cHint = state.attempts.contract <= 1
-                ? 'Controleer of duur, uren per week, aanzegdatum (exact 1 kalendermaand vóór de einddatum) en vervolgstap kloppen met de aanvraag en het Kantoorkader.'
-                : 'Tel 1 kalendermaand terug vanaf einddatum ' + v.endDate + ' (notatie DD-MM-JJJJ) en controleer uren/week en de toetsingsroute.';
-              state.feedback.contract = GW.feedbackHtml('warn', 'Contractvelden of vervolgstap nog niet volledig juist', '<em>Hint: ' + cHint + '</em>');
+                ? 'Controleer duur, uren/week, aanzegdatum (1 kalendermaand vóór einddatum), clausulecontrole en vervolgstap aan de hand van het Kantoorkader.'
+                : 'Tel 1 kalendermaand terug vanaf einddatum ' + v.endDate + ' (DD-MM-JJJJ) en kies de clausulebeoordeling en toetsingsroute binnen P5-bevoegdheid.';
+              state.feedback.contract = GW.feedbackHtml('warn', 'Contractvelden of clausulecontrole nog niet volledig juist', '<em>Hint: ' + cHint + '</em>');
             } else {
               state.contractBlocked = false;
               state.tasks.contract = true;
               GW.playTone('ok');
-              state.feedback.contract = GW.feedbackHtml('ok', 'Standaardcontract correct opgesteld & voorgelegd', 'Duur, uren (' + v.correctHours + ' u/wk), proeftijdbeding en aanzegdatum (' + v.correctNoticeDate + ') kloppen. Het concept staat klaar bij de HR-adviseur/jurist.' + GW.nextBtnHtml('privacy', 'Door naar 2. Privacy'));
+              state.feedback.contract = GW.feedbackHtml('ok', 'Urenverschil hersteld & contractclausule voorgelegd', 'Rooster en contract sluiten nu aan (' + v.correctHours + ' u/wk, verschil ' + v.expectedDiff + ' u/wk opgelost), proeftijd en aanzegdatum (' + v.correctNoticeDate + ') kloppen en het concept staat klaar bij de HR-adviseur/jurist.' + GW.nextBtnHtml('privacy', 'Door naar 2. Privacy'));
             }
             render();
           });
